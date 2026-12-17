@@ -1,8 +1,8 @@
-"""Dedicated 3-league Pinnacle Asian Handicap (spreads) fetcher with on-demand & 6h TTL cache."""
+"""Dedicated 3-league Pinnacle Asian Handicap (spreads) fetcher with fixed HKT schedule."""
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import logging
 import os
@@ -15,9 +15,10 @@ from src.mode1_odds.team_matcher import match_api_event, teams_match
 
 logger = logging.getLogger(__name__)
 
+_HKT = timezone(timedelta(hours=8))
 ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports"
 SHARP_CACHE_PATH = Path("data/history/sharp_odds_cache.json")
-DEFAULT_CACHE_TTL_HOURS = 6.0
+DEFAULT_SCHEDULE_HOURS_HKT = (18, 22)
 DEFAULT_MIN_CREDITS = 50
 
 DEFAULT_SHARP_LEAGUES = [
@@ -62,6 +63,25 @@ def get_sharp_leagues() -> list[str]:
         return list(DEFAULT_SHARP_LEAGUES)
     items = [part.strip() for part in raw.split(",") if part.strip()]
     return items or list(DEFAULT_SHARP_LEAGUES)
+
+
+def get_schedule_hours_hkt() -> list[int]:
+    """Read fixed HKT schedule hours from SHARP_SCHEDULE_HOURS_HKT (default [18, 22])."""
+    raw = os.getenv("SHARP_SCHEDULE_HOURS_HKT", "").strip()
+    if not raw:
+        return list(DEFAULT_SCHEDULE_HOURS_HKT)
+    hours: list[int] = []
+    for part in raw.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        try:
+            h = int(part)
+            if 0 <= h <= 23 and h not in hours:
+                hours.append(h)
+        except ValueError:
+            continue
+    return hours or list(DEFAULT_SCHEDULE_HOURS_HKT)
 
 
 def normalize_hkjc_league_to_sport_key(league_name: str) -> str | None:
@@ -232,17 +252,14 @@ def _parse_int_header(headers: Any, key: str) -> int | None:
     return None
 
 
-def _is_ttl_fresh(fetched_at: str | None, now: datetime, ttl_hours: float) -> bool:
-    if not fetched_at:
-        return False
-    try:
-        last_dt = datetime.fromisoformat(str(fetched_at).replace("Z", "+00:00"))
-        if last_dt.tzinfo is None:
-            last_dt = last_dt.replace(tzinfo=timezone.utc)
-        age_hours = (now - last_dt).total_seconds() / 3600.0
-        return age_hours < ttl_hours
-    except ValueError:
-        return False
+def _reuse_league_cache(
+    league_matches: list[dict[str, Any]],
+    lg_odds: dict[str, dict[str, Any]],
+    final_map: dict[str, dict[str, Any]],
+) -> None:
+    for m in league_matches:
+        if m["match_id"] in lg_odds:
+            final_map[m["match_id"]] = lg_odds[m["match_id"]]
 
 
 def fetch_sharp_odds_with_meta(
@@ -254,19 +271,25 @@ def fetch_sharp_odds_with_meta(
     ttl_hours: float | None = None,
     min_credits: int | None = None,
     sharp_leagues: list[str] | None = None,
+    schedule_hours_hkt: list[int] | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
-    """Fetch 3-league Pinnacle spreads (AH) with on-demand gating & per-league 6h TTL cache."""
+    """Fetch 3-league Pinnacle spreads (AH) on fixed HKT schedule slots with dedup."""
+    _ = ttl_hours  # Kept for signature backward-compatibility; gated by HKT schedule slots
     now = now_utc or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
     now_iso = now.isoformat()
+    hkt_now = now.astimezone(_HKT)
+
+    sched_hours = schedule_hours_hkt if schedule_hours_hkt is not None else get_schedule_hours_hkt()
+    sched_labels = [f"{h:02d}:00" for h in sched_hours]
+    in_slot = hkt_now.hour in sched_hours
+    slot_key = f"{hkt_now:%Y-%m-%d}_{hkt_now.hour:02d}" if in_slot else None
+
     api_key = os.getenv("ODDS_API_KEY", "").strip()
     allowed_leagues = sharp_leagues if sharp_leagues is not None else get_sharp_leagues()
     allowed_set = set(allowed_leagues)
 
-    if ttl_hours is None:
-        try:
-            ttl_hours = float(os.getenv("SHARP_CACHE_TTL_HOURS", str(DEFAULT_CACHE_TTL_HOURS)))
-        except ValueError:
-            ttl_hours = DEFAULT_CACHE_TTL_HOURS
     if min_credits is None:
         try:
             min_credits = int(os.getenv("SHARP_MIN_CREDITS", str(DEFAULT_MIN_CREDITS)))
@@ -284,6 +307,8 @@ def fetch_sharp_odds_with_meta(
     if use_mock:
         return _get_mock_sharp_odds(matches), {
             "sharp_mode": "pinnacle_ah_3leagues",
+            "sharp_schedule_hkt": sched_labels,
+            "sharp_last_slot": slot_key,
             "sharp_active_leagues": active_leagues,
             "sharp_fetched_leagues": [],
             "sharp_updated_at": now_iso,
@@ -295,6 +320,8 @@ def fetch_sharp_odds_with_meta(
     if not api_key or api_key.upper() == "MOCK":
         return {}, {
             "sharp_mode": "pinnacle_ah_3leagues",
+            "sharp_schedule_hkt": sched_labels,
+            "sharp_last_slot": None,
             "sharp_active_leagues": active_leagues,
             "sharp_fetched_leagues": [],
             "sharp_updated_at": None,
@@ -310,10 +337,13 @@ def fetch_sharp_odds_with_meta(
     cached_remaining = cache.get("remaining_credits")
     latest_remaining = cached_remaining
     latest_used = cache.get("used_credits")
+    prev_last_slot = cache.get("last_slot")
 
     if not active_leagues:
         return {}, {
             "sharp_mode": "pinnacle_ah_3leagues",
+            "sharp_schedule_hkt": sched_labels,
+            "sharp_last_slot": prev_last_slot,
             "sharp_active_leagues": [],
             "sharp_fetched_leagues": [],
             "sharp_updated_at": legacy_fetched_at,
@@ -328,18 +358,33 @@ def fetch_sharp_odds_with_meta(
     skip_reasons: set[str] = set()
     api_called = False
 
+    if not force_sharp and not in_slot:
+        for sport_key in active_leagues:
+            lg_entry = dict(by_league.get(sport_key) or {})
+            lg_odds = dict(lg_entry.get("odds_by_match") or legacy_odds)
+            _reuse_league_cache(matches_by_league[sport_key], lg_odds, final_map)
+            reused_leagues.append(sport_key)
+        return final_map, {
+            "sharp_mode": "pinnacle_ah_3leagues",
+            "sharp_schedule_hkt": sched_labels,
+            "sharp_last_slot": prev_last_slot,
+            "sharp_active_leagues": active_leagues,
+            "sharp_fetched_leagues": [],
+            "sharp_updated_at": legacy_fetched_at,
+            "sharp_cache_reused": bool(final_map),
+            "sharp_remaining_credits": cached_remaining,
+            "sharp_skip_reason": "outside_hkt_schedule",
+        }
+
     for sport_key in active_leagues:
         league_matches = matches_by_league[sport_key]
         lg_entry = dict(by_league.get(sport_key) or {})
-        lg_fetched_at = lg_entry.get("fetched_at") or legacy_fetched_at
         lg_odds = dict(lg_entry.get("odds_by_match") or legacy_odds)
 
-        if not force_sharp and _is_ttl_fresh(lg_fetched_at, now, ttl_hours):
+        if not force_sharp and slot_key and lg_entry.get("last_slot") == slot_key:
             reused_leagues.append(sport_key)
-            skip_reasons.add("ttl_valid")
-            for m in league_matches:
-                if m["match_id"] in lg_odds:
-                    final_map[m["match_id"]] = lg_odds[m["match_id"]]
+            skip_reasons.add("slot_already_fetched")
+            _reuse_league_cache(league_matches, lg_odds, final_map)
             continue
 
         if (
@@ -349,9 +394,7 @@ def fetch_sharp_odds_with_meta(
         ):
             reused_leagues.append(sport_key)
             skip_reasons.add("low_credits")
-            for m in league_matches:
-                if m["match_id"] in lg_odds:
-                    final_map[m["match_id"]] = lg_odds[m["match_id"]]
+            _reuse_league_cache(league_matches, lg_odds, final_map)
             continue
 
         url = f"{ODDS_API_BASE}/{sport_key}/odds"
@@ -379,9 +422,7 @@ def fetch_sharp_odds_with_meta(
                 events = raw_json
         except (requests.RequestException, ValueError) as exc:
             logger.warning("The Odds API failed for %s: %s", sport_key, exc)
-            for m in league_matches:
-                if m["match_id"] in lg_odds:
-                    final_map[m["match_id"]] = lg_odds[m["match_id"]]
+            _reuse_league_cache(league_matches, lg_odds, final_map)
             continue
 
         fresh_odds: dict[str, dict[str, Any]] = {}
@@ -393,8 +434,10 @@ def fetch_sharp_odds_with_meta(
                     fresh_odds[m["match_id"]] = parsed
                     final_map[m["match_id"]] = parsed
 
+        entry_slot = slot_key or f"{hkt_now:%Y-%m-%d}_{hkt_now.hour:02d}_forced"
         by_league[sport_key] = {
             "fetched_at": now_iso,
+            "last_slot": entry_slot,
             "odds_by_match": fresh_odds,
         }
 
@@ -416,11 +459,29 @@ def fetch_sharp_odds_with_meta(
         ]
         latest_ts = max(ts_list) if ts_list else None
 
+    current_last_slot = (
+        slot_key
+        if (api_called and slot_key)
+        else (
+            f"{hkt_now:%Y-%m-%d}_{hkt_now.hour:02d}_forced"
+            if (api_called and force_sharp)
+            else prev_last_slot
+        )
+    )
+    if not current_last_slot:
+        slot_list = [
+            str(v.get("last_slot"))
+            for v in by_league.values()
+            if isinstance(v, dict) and v.get("last_slot")
+        ]
+        current_last_slot = max(slot_list) if slot_list else None
+
     if api_called:
         _save_sharp_cache(
             cache_path,
             {
                 "fetched_at": now_iso,
+                "last_slot": current_last_slot,
                 "remaining_credits": latest_remaining,
                 "used_credits": latest_used,
                 "by_league": by_league,
@@ -434,6 +495,8 @@ def fetch_sharp_odds_with_meta(
 
     return final_map, {
         "sharp_mode": "pinnacle_ah_3leagues",
+        "sharp_schedule_hkt": sched_labels,
+        "sharp_last_slot": current_last_slot,
         "sharp_active_leagues": active_leagues,
         "sharp_fetched_leagues": fetched_leagues,
         "sharp_updated_at": latest_ts,
