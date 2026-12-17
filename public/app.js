@@ -4,6 +4,7 @@
   const state = {
     data: null,
     expandedIds: new Set(),
+    mode2Pos: "ALL",
   };
 
   const els = {
@@ -20,6 +21,13 @@
     filterLeague: document.getElementById("filter-league"),
     filterEv: document.getElementById("filter-ev"),
     filterSteam: document.getElementById("filter-steam"),
+    m2Updated: document.getElementById("m2-updated"),
+    m2Sources: document.getElementById("m2-sources"),
+    m2Matched: document.getElementById("m2-matched"),
+    m2PredBadge: document.getElementById("m2-pred-badge"),
+    m2PredictionsBody: document.getElementById("m2-predictions-body"),
+    m2PlayersBody: document.getElementById("m2-players-body"),
+    m2TeamsBody: document.getElementById("m2-teams-body"),
   };
 
   function escapeHtml(str) {
@@ -264,6 +272,183 @@
     });
   }
 
+  function formatPlayerMetrics(p) {
+    if (p.pos_group === "GK") {
+      const saves = p.saves != null ? p.saves : "--";
+      const gc = p.goals_conceded != null ? p.goals_conceded : "--";
+      const xgc = p.xgc != null ? Number(p.xgc).toFixed(1) : "--";
+      return `撲救 ${saves} / 失 ${gc} (xGC ${xgc})`;
+    }
+    if (p.pos_group === "DF") {
+      const dc = p.def_contrib_90 != null ? Number(p.def_contrib_90).toFixed(1) : "--";
+      const xa = p.xa_fpl != null ? Number(p.xa_fpl).toFixed(2) : "--";
+      const xgsXa = p.xa_xgstat != null ? ` / ${Number(p.xa_xgstat).toFixed(2)}` : "";
+      return `防貢/90 ${dc} · xA ${xa}${xgsXa}`;
+    }
+    const fplStr =
+      p.xg_fpl != null && p.xa_fpl != null
+        ? `FPL ${Number(p.xg_fpl).toFixed(2)}/${Number(p.xa_fpl).toFixed(2)}`
+        : "--";
+    const xgsStr =
+      p.xg_xgstat != null && p.xa_xgstat != null
+        ? ` · xGS ${Number(p.xg_xgstat).toFixed(2)}/${Number(p.xa_xgstat).toFixed(2)}`
+        : "";
+    return `${fplStr}${xgsStr}`;
+  }
+
+  function renderMode2Players() {
+    const epl = (state.data && state.data.mode2 && state.data.mode2.epl) || null;
+    const players = (epl && epl.top_players) || [];
+    const pos = state.mode2Pos;
+    const filtered = pos === "ALL" ? players : players.filter((p) => p.pos_group === pos);
+
+    if (!filtered.length) {
+      els.m2PlayersBody.innerHTML =
+        '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">尚無球員評分資料</td></tr>';
+      return;
+    }
+
+    const posColor = {
+      GK: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+      DF: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+      MF: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+      FW: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+    };
+
+    els.m2PlayersBody.innerHTML = filtered
+      .map((p) => {
+        const badgeCls = posColor[p.pos_group] || "bg-slate-800 text-slate-300 border-slate-700";
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-4 py-2.5">
+              <div class="font-medium text-slate-100">${escapeHtml(p.player_name)}</div>
+              <div class="text-xs text-slate-400">${escapeHtml(p.team_title)}</div>
+            </td>
+            <td class="px-3 py-2.5 text-center">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-mono border ${badgeCls}">${escapeHtml(p.pos_group)}</span>
+            </td>
+            <td class="px-3 py-2.5 text-right font-mono text-slate-300">${p.minutes != null ? p.minutes : "--"}</td>
+            <td class="px-3 py-2.5 text-right font-mono font-bold text-emerald-400">${Number(p.rating ?? 0).toFixed(2)}</td>
+            <td class="px-3 py-2.5 text-right font-mono text-slate-200">${Number(p.attack_score ?? 0).toFixed(1)}</td>
+            <td class="px-3 py-2.5 text-right font-mono text-slate-200">${Number(p.defense_score ?? 0).toFixed(1)}</td>
+            <td class="px-4 py-2.5 text-right font-mono text-xs text-slate-300">${escapeHtml(formatPlayerMetrics(p))}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderMode2(data) {
+    const m2 = data.mode2 || null;
+    const epl = (m2 && m2.epl) || null;
+    if (!m2 || !epl) {
+      els.m2Updated.textContent = "--";
+      els.m2Sources.textContent = "--";
+      els.m2Matched.textContent = "--";
+      els.m2PredBadge.textContent = "0 場";
+      els.m2PredictionsBody.innerHTML =
+        '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">尚未載入模式 2 資料</td></tr>';
+      els.m2TeamsBody.innerHTML =
+        '<tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">尚無球隊評分資料</td></tr>';
+      renderMode2Players();
+      return;
+    }
+
+    els.m2Updated.textContent = formatHKT(m2.updated_at);
+    const srcLabels = (epl.data_sources || []).map((s) =>
+      s === "xgstat" ? "xG Stat" : String(s).toUpperCase()
+    );
+    els.m2Sources.textContent = srcLabels.length ? srcLabels.join(" + ") : "--";
+
+    const ms = epl.match_stats || {};
+    if (ms.matched_count != null && ms.fpl_with_minutes) {
+      els.m2Matched.textContent = `${ms.matched_count} / ${ms.fpl_with_minutes} (${Number(ms.match_rate_pct ?? 0).toFixed(1)}%)`;
+    } else {
+      els.m2Matched.textContent = String(epl.ratings_count ?? 0);
+    }
+
+    const preds = epl.predictions || [];
+    els.m2PredBadge.textContent = `${preds.length} 場`;
+    if (!preds.length) {
+      els.m2PredictionsBody.innerHTML =
+        '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">目前無英超未來賽程預測</td></tr>';
+    } else {
+      els.m2PredictionsBody.innerHTML = preds
+        .map((pr) => {
+          const lineupBadge = pr.lineup_confirmed
+            ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">首發已確認</span>'
+            : '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-400 border border-slate-700">預計首發</span>';
+          const hr = pr.home_rating || {};
+          const ar = pr.away_rating || {};
+          const xg = pr.expected_goals || {};
+          const p1x2 = pr.probs_1x2 || {};
+          const bestVb = (pr.value_bets || [])[0];
+          const evHtml = bestVb
+            ? `<span class="font-bold text-emerald-400">${escapeHtml(bestVb.market)} ${escapeHtml(bestVb.selection)} +${Number(bestVb.ev_pct).toFixed(2)}%</span> <span class="text-amber-300">(${Number(bestVb.kelly_stake_pct).toFixed(2)}%)</span>`
+            : '<span class="text-slate-500">無 ≥2.5% 正 EV</span>';
+          return `
+            <tr class="hover:bg-slate-800/40">
+              <td class="px-4 py-2.5 font-mono text-xs text-slate-400 whitespace-nowrap">${formatHKT(pr.kickoff_utc)}</td>
+              <td class="px-4 py-2.5 font-medium text-slate-100">
+                ${escapeHtml(pr.home_team)} <span class="text-slate-500">vs</span> ${escapeHtml(pr.away_team)}
+                ${lineupBadge}
+              </td>
+              <td class="px-4 py-2.5 text-center font-mono text-xs text-slate-300">
+                ${Number(hr.attack ?? 50).toFixed(1)}/${Number(hr.defense ?? 50).toFixed(1)} vs ${Number(ar.attack ?? 50).toFixed(1)}/${Number(ar.defense ?? 50).toFixed(1)}
+              </td>
+              <td class="px-4 py-2.5 text-center font-mono text-slate-200">${Number(xg.home ?? 0).toFixed(2)} - ${Number(xg.away ?? 0).toFixed(2)}</td>
+              <td class="px-4 py-2.5 text-center font-mono text-xs text-slate-200">
+                ${(Number(p1x2.H ?? 0) * 100).toFixed(1)}% / ${(Number(p1x2.D ?? 0) * 100).toFixed(1)}% / ${(Number(p1x2.A ?? 0) * 100).toFixed(1)}%
+              </td>
+              <td class="px-4 py-2.5 text-center font-mono text-xs text-slate-200">${(Number(pr.prob_over25 ?? 0) * 100).toFixed(1)}%</td>
+              <td class="px-4 py-2.5 text-right font-mono text-xs">${evHtml}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    const teamsObj = epl.teams || {};
+    const teamRows = Object.entries(teamsObj).sort(
+      (a, b) => Number((b[1] || {}).overall ?? 0) - Number((a[1] || {}).overall ?? 0)
+    );
+    if (!teamRows.length) {
+      els.m2TeamsBody.innerHTML =
+        '<tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">尚無球隊評分資料</td></tr>';
+    } else {
+      els.m2TeamsBody.innerHTML = teamRows
+        .map(
+          ([name, r]) => `
+            <tr class="hover:bg-slate-800/40">
+              <td class="px-4 py-2 font-medium text-slate-200">${escapeHtml(name)}</td>
+              <td class="px-3 py-2 text-right font-mono text-emerald-300">${Number(r.attack ?? 0).toFixed(1)}</td>
+              <td class="px-3 py-2 text-right font-mono text-sky-300">${Number(r.defense ?? 0).toFixed(1)}</td>
+              <td class="px-4 py-2 text-right font-mono font-bold text-slate-100">${Number(r.overall ?? 0).toFixed(1)}</td>
+            </tr>
+          `
+        )
+        .join("");
+    }
+
+    renderMode2Players();
+  }
+
+  function setupMode2Filters() {
+    const btns = document.querySelectorAll(".m2-pos-btn");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode2Pos = btn.dataset.pos || "ALL";
+        btns.forEach((b) => {
+          const active = b.dataset.pos === state.mode2Pos;
+          b.className = active
+            ? "m2-pos-btn px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40"
+            : "m2-pos-btn px-2.5 py-1 rounded text-slate-400 border border-slate-800 hover:text-slate-200";
+        });
+        renderMode2Players();
+      });
+    });
+  }
+
   async function loadDashboard() {
     els.reloadBtn.disabled = true;
     els.reloadBtn.textContent = "載入中...";
@@ -286,6 +471,7 @@
       renderValueBets(data.value_bets || [], steamIds);
       populateLeagueFilter(data.matches || []);
       renderMatches();
+      renderMode2(data);
     } catch (err) {
       showBanner(`無法載入 dashboard_live.json（${err.message}）。請確認已執行管線或稍後重試。`, true);
     } finally {
@@ -295,6 +481,7 @@
   }
 
   setupTabs();
+  setupMode2Filters();
   els.reloadBtn.addEventListener("click", loadDashboard);
   els.filterLeague.addEventListener("change", renderMatches);
   els.filterEv.addEventListener("change", renderMatches);

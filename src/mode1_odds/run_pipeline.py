@@ -31,7 +31,28 @@ def _append_snapshot(
     return history
 
 
-def run_pipeline(use_mock: bool = False) -> dict[str, Any]:
+def _load_preserved_sections(dashboard_path: Path) -> dict[str, Any]:
+    """Preserve mode2/mode3/confluence sections when Mode 1 refreshes dashboard_live.json."""
+    if not dashboard_path.exists():
+        return {}
+    try:
+        existing = json.loads(dashboard_path.read_text(encoding="utf-8"))
+        if not isinstance(existing, dict):
+            return {}
+        return {
+            k: existing[k]
+            for k in ("mode2", "mode3", "confluence")
+            if k in existing
+        }
+    except (OSError, ValueError):
+        return {}
+
+
+def run_pipeline(
+    use_mock: bool = False,
+    dashboard_path: Path = DASHBOARD_OUTPUT_PATH,
+    snapshots_dir: Path = SNAPSHOTS_DIR,
+) -> dict[str, Any]:
     """Execute end-to-end Mode 1 pipeline and write public/data/dashboard_live.json."""
     now_utc = datetime.now(timezone.utc)
     now_iso = now_utc.isoformat()
@@ -47,7 +68,7 @@ def run_pipeline(use_mock: bool = False) -> dict[str, Any]:
         used_mock_fallback = True
     sharp_map = fetch_sharp_odds(matches, use_mock=is_mock_sharp, now_utc=now_utc)
 
-    snapshot_path = SNAPSHOTS_DIR / f"{today_str}.json"
+    snapshot_path = snapshots_dir / f"{today_str}.json"
     history = _append_snapshot(snapshot_path, now_iso, matches)
 
     analysis = analyze_matches(matches, sharp_map, history)
@@ -55,15 +76,17 @@ def run_pipeline(use_mock: bool = False) -> dict[str, Any]:
         analysis["value_bets"], sharp_map, now_utc=now_utc
     )
     is_mock_mode = use_mock or is_mock_sharp or used_mock_fallback
+    preserved = _load_preserved_sections(dashboard_path)
     dashboard = {
         "updated_at": now_iso,
         "mode": "MOCK" if is_mock_mode else "LIVE",
         "clv_summary": clv_summary,
         **analysis,
+        **preserved,
     }
 
-    DASHBOARD_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    DASHBOARD_OUTPUT_PATH.write_text(
+    dashboard_path.parent.mkdir(parents=True, exist_ok=True)
+    dashboard_path.write_text(
         json.dumps(dashboard, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )

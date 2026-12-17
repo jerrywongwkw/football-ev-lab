@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: dashboard-deploy
+  cancel-in-progress: false
+
 jobs:
   track-and-deploy:
     runs-on: ubuntu-latest
@@ -39,6 +43,7 @@ jobs:
           git add data/snapshots/ public/data/dashboard_live.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update odds snapshots and dashboard_live.json"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit."

@@ -19,7 +19,7 @@
           模式 1：賠率異動（啟用中）
         </button>
         <button type="button" data-tab="mode2" class="tab-btn px-3 py-1.5 rounded text-slate-400 border border-slate-800 hover:text-slate-200 whitespace-nowrap">
-          模式 2：球員評分（開發中）
+          模式 2：球員評分（啟用中）
         </button>
         <button type="button" data-tab="mode3" class="tab-btn px-3 py-1.5 rounded text-slate-400 border border-slate-800 hover:text-slate-200 whitespace-nowrap">
           模式 3：AI 自我優化（開發中）
@@ -122,11 +122,118 @@
       </section>
     </section>
 
-    <!-- Mode 2 & 3 Placeholders -->
-    <section id="panel-mode2" class="hidden bg-slate-900 border border-slate-800 rounded-lg p-8 text-center space-y-2">
-      <div class="text-sm font-semibold text-slate-200">模式 2：球員與陣容評分模型（開發中）</div>
-      <p class="text-xs text-slate-400">將整合先發陣容、傷停影響與 xG/xA 球員預期貢獻。</p>
+    <!-- Mode 2 View -->
+    <section id="panel-mode2" class="hidden space-y-6">
+      <!-- Mode 2 Summary Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">評分更新 (HKT)</div>
+          <div id="m2-updated" class="font-mono text-sm font-semibold text-slate-100 mt-1">--</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">聯賽範圍</div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] font-mono">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">EPL 啟用中</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800/70 text-slate-500 border border-slate-800">德甲（預留）</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800/70 text-slate-500 border border-slate-800">西甲（預留）</span>
+          </div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">生效數據源</div>
+          <div id="m2-sources" class="font-mono text-sm font-semibold text-sky-300 mt-1">--</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">雙源對齊球員數</div>
+          <div id="m2-matched" class="font-mono text-lg font-bold text-emerald-400 mt-1">--</div>
+        </div>
+      </div>
+
+      <!-- Mode 2 Dixon-Coles Predictions -->
+      <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider">Dixon-Coles 賽程預測與 Mode 2 EV</h2>
+            <p class="text-xs text-slate-400 mt-0.5">首發／傷停調整後之 1X2 與大小球 2.5 模型機率，對比馬會賠率（無 ≥2.5% 正 EV 時顯示中性提示）</p>
+          </div>
+          <span id="m2-pred-badge" class="font-mono text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">0 場</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">開賽 (HKT)</th>
+                <th class="px-4 py-2.5">對賽隊伍 / 首發</th>
+                <th class="px-4 py-2.5 text-center">攻防評分 (主 vs 客)</th>
+                <th class="px-4 py-2.5 text-center">預期進球 λ</th>
+                <th class="px-4 py-2.5 text-center">1X2 機率 (H/D/A)</th>
+                <th class="px-4 py-2.5 text-center">O/U 2.5</th>
+                <th class="px-4 py-2.5 text-right">Mode 2 EV / 1/4 Kelly</th>
+              </tr>
+            </thead>
+            <tbody id="m2-predictions-body" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Player Ratings & Team Ratings Grid -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <!-- Player Ratings Leaderboard -->
+        <section class="xl:col-span-2 bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">球員評分榜（Top 代表）</h2>
+              <p class="text-xs text-slate-400 mt-0.5">貝氏收縮 + 同位置 Z-Score 平滑映射（0–99.5）</p>
+            </div>
+            <div id="m2-pos-filters" class="flex items-center gap-1.5 text-xs font-mono">
+              <button type="button" data-pos="ALL" class="m2-pos-btn px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">ALL</button>
+              <button type="button" data-pos="GK" class="m2-pos-btn px-2.5 py-1 rounded text-slate-400 border border-slate-800 hover:text-slate-200">GK</button>
+              <button type="button" data-pos="DF" class="m2-pos-btn px-2.5 py-1 rounded text-slate-400 border border-slate-800 hover:text-slate-200">DF</button>
+              <button type="button" data-pos="MF" class="m2-pos-btn px-2.5 py-1 rounded text-slate-400 border border-slate-800 hover:text-slate-200">MF</button>
+              <button type="button" data-pos="FW" class="m2-pos-btn px-2.5 py-1 rounded text-slate-400 border border-slate-800 hover:text-slate-200">FW</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+                <tr>
+                  <th class="px-4 py-2.5">球員 / 球隊</th>
+                  <th class="px-3 py-2.5 text-center">位置</th>
+                  <th class="px-3 py-2.5 text-right">分鐘</th>
+                  <th class="px-3 py-2.5 text-right">總評分</th>
+                  <th class="px-3 py-2.5 text-right">進攻</th>
+                  <th class="px-3 py-2.5 text-right">防守</th>
+                  <th class="px-4 py-2.5 text-right">雙源 xG/xA 或防線指標</th>
+                </tr>
+              </thead>
+              <tbody id="m2-players-body" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Team Attack/Defense Ratings -->
+        <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-800">
+            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">球隊攻防評分</h2>
+            <p class="text-xs text-slate-400 mt-0.5">預計首發 XI 加權彙總</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+                <tr>
+                  <th class="px-4 py-2.5">球隊</th>
+                  <th class="px-3 py-2.5 text-right">進攻</th>
+                  <th class="px-3 py-2.5 text-right">防守</th>
+                  <th class="px-4 py-2.5 text-right">綜合</th>
+                </tr>
+              </thead>
+              <tbody id="m2-teams-body" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </section>
+
+    <!-- Mode 3 Placeholder -->
     <section id="panel-mode3" class="hidden bg-slate-900 border border-slate-800 rounded-lg p-8 text-center space-y-2">
       <div class="text-sm font-semibold text-slate-200">模式 3：AI 自我優化與 CLV 回測（開發中）</div>
       <p class="text-xs text-slate-400">將追蹤 Brier Score、Log Loss 與長期 Closing Line Value 表現。</p>
