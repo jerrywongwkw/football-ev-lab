@@ -12,6 +12,7 @@ DEFAULT_REPORT_DIR = Path("report")
 DEFAULT_MODE1_JSON = Path("data/history/mode1_proxy_backtest.json")
 DEFAULT_LIVE_JSON = Path("public/data/dashboard_live.json")
 DEFAULT_MODE3_JSON = Path("data/history/mode3_baseline.json")
+DEFAULT_MODE2_JSON = Path("data/history/mode2_backtest_2627.json")
 DEFAULT_EVO_JSON = Path("data/history/ai_evolution_log.json")
 
 _HKT = timezone(timedelta(hours=8))
@@ -57,6 +58,28 @@ MODE3_CSV_HEADERS = [
     "ROI%",
     "平均CLV%",
     "異常跳過",
+]
+
+MODE2_CSV_HEADERS = [
+    "類別",
+    "市場",
+    "分層",
+    "LogLoss",
+    "Brier",
+    "準確率/勝率%",
+    "注數",
+    "ROI%",
+]
+
+DB_SETTLE_CSV_HEADERS = [
+    "模式",
+    "總筆數",
+    "已結算",
+    "新增結算",
+    "勝/贏半數",
+    "走盤數",
+    "總損益(unit)",
+    "ROI%",
 ]
 
 
@@ -124,6 +147,10 @@ def ensure_report_readme(report_dir: Path = DEFAULT_REPORT_DIR) -> Path:
 | `mode1_live_fair_odds_latest.csv` | `src/mode1_odds/proxy_backtest.py` / 手動匯出 | 有傳入 `dashboard_live.json` 時輸出 | 全場馬會 1X2 賠率 vs 應有公平賠率、各方向 EV%、馬會抽水%、最佳方向與參考來源 |
 | `mode3_backtest_latest.md` | `src/mode3_ai/run_mode3.py` / `self_optimize.py` | 執行 Mode 3 回測或每週自我優化後自動覆寫 | Nested Walk-Forward CV 內外層切分、外層獨立驗收區 vs Pinnacle、完整 `pinnacle_subset` 模型與同口徑分層 EV、進化紀錄 |
 | `mode3_backtest_latest.csv` | `src/mode3_ai/run_mode3.py` / `self_optimize.py` | 執行 Mode 3 回測或每週自我優化後自動覆寫 | 結構化模型與分層 EV 指標（`類別`、`子集`、`名稱`、`LogLoss`、`Brier`、`注數`、`ROI%`、`平均CLV%`、`異常跳過`） |
+| `mode2_backtest_latest.md` | `src/mode2_players/backtest_mode2.py` | 執行 Mode 2 當季逐輪無洩漏回測後自動覆寫 | 當季逐輪（GW 1..k-1 無洩漏）1X2 LogLoss/Brier vs 市場基準、O/U 2.5 準確率與 ROI、上下盤 AH 勝率與 ROI、`EV >= 0%/3%/5%` 分層回測 |
+| `mode2_backtest_latest.csv` | `src/mode2_players/backtest_mode2.py` | 執行 Mode 2 當季逐輪無洩漏回測後自動覆寫 | 結構化 Mode 2 回測指標（`類別`、`市場`、`分層`、`LogLoss`、`Brier`、`準確率/勝率%`、`注數`、`ROI%`） |
+| `db_settlement_summary_latest.md` | `src/mode3_ai/settlement.py` | 每日賽果統一結算後自動覆寫 | `data/db/matches_results.csv` 場數與讓球覆蓋率，及 Mode 1 / Mode 2 / Mode 3 帳本實盤結算損益與 ROI |
+| `db_settlement_summary_latest.csv` | `src/mode3_ai/settlement.py` | 每日賽果統一結算後自動覆寫 | 結構化帳本結算表（`模式`、`總筆數`、`已結算`、`新增結算`、`勝/贏半數`、`走盤數`、`總損益(unit)`、`ROI%`） |
 
 ## 手動從現有本地快照重建報表
 
@@ -638,8 +665,129 @@ def export_mode3_report(
     return {"readme": readme_path, "md": md_path, "csv": csv_path}
 
 
+def export_mode2_report(
+    backtest_data: dict[str, Any],
+    report_dir: Path = DEFAULT_REPORT_DIR,
+) -> dict[str, Path]:
+    """Export Mode 2 current-season GW-by-GW zero-leakage backtest report."""
+    report_dir.mkdir(parents=True, exist_ok=True)
+    readme_path = ensure_report_readme(report_dir)
+
+    updated_utc = str(backtest_data.get("updated_at") or "")
+    updated_hkt = _to_hkt_str(updated_utc)
+    gw_range = backtest_data.get("gw_range") or "--"
+    m1x2 = backtest_data.get("metrics_1x2") or {}
+    mou = backtest_data.get("metrics_ou25") or {}
+    mah = backtest_data.get("metrics_ah") or {}
+    strat = backtest_data.get("stratified_ev") or {}
+
+    md_lines: list[str] = [
+        "# Mode 2 當季（2627）逐輪無洩漏回測報告",
+        "",
+        f"- **更新時間**：`{updated_hkt} HKT`（`{updated_utc}`）",
+        f"- **賽季 / 評估輪次**：`{backtest_data.get('season', '2627')}` / `{gw_range}`（暖機前 `{backtest_data.get('warmup_gws', 5)}` 輪）",
+        f"- **評估對齊場數**：`{backtest_data.get('evaluated_matches', 0)}` 場（嚴格僅用 `1 .. k-1` 輪累計數據：`{backtest_data.get('zero_leakage_verified', True)}`）",
+        "",
+        "## 1. 核心市場表現（1X2 / 大小球 2.5 / 上下盤讓球）",
+        "",
+        "| 市場 / 模型 | LogLoss | Brier | 準確率/勝率% | 注數 | ROI% |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: |",
+        f"| 1X2 Mode 2 (Dixon-Coles) | {_fmt_num(m1x2.get('model_log_loss'), 4)} | {_fmt_num(m1x2.get('model_brier'), 4)} | {_fmt_num(m1x2.get('accuracy_pct'), 2)}% | {m1x2.get('matches', 0)} | -- |",
+        f"| 1X2 市場基準 (Power 去水) | {_fmt_num(m1x2.get('market_log_loss'), 4)} | {_fmt_num(m1x2.get('market_brier'), 4)} | -- | {m1x2.get('market_matches', 0)} | -- |",
+        f"| O/U 2.5 方向預測 | -- | -- | {_fmt_num(mou.get('accuracy_pct'), 2)}% | {mou.get('matches', 0)} | {_fmt_num(mou.get('flat_best_ev_roi_pct'), 2)}% |",
+        f"| 上下盤讓球 (AH) 方向 | -- | -- | {_fmt_num(mah.get('win_or_half_win_rate_pct'), 2)}% | {mah.get('matches', 0)} | {_fmt_num(mah.get('flat_best_ev_roi_pct'), 2)}% |",
+        "",
+        "## 2. 分層 EV 回測（`EV >= 0% / 3% / 5%`）",
+        "",
+        "| 市場 | EV 門檻 | 勝率/贏半% | 注數 | ROI% |",
+        "| :--- | :--- | ---: | ---: | ---: |",
+    ]
+
+    csv_rows: list[list[Any]] = [
+        ["core", "1X2", "mode2", _fmt_num(m1x2.get("model_log_loss"), 4, ""), _fmt_num(m1x2.get("model_brier"), 4, ""), _fmt_num(m1x2.get("accuracy_pct"), 2, ""), m1x2.get("matches", 0), ""],
+        ["core", "1X2", "market_baseline", _fmt_num(m1x2.get("market_log_loss"), 4, ""), _fmt_num(m1x2.get("market_brier"), 4, ""), "", m1x2.get("market_matches", 0), ""],
+        ["core", "OU25", "direction", "", "", _fmt_num(mou.get("accuracy_pct"), 2, ""), mou.get("matches", 0), _fmt_num(mou.get("flat_best_ev_roi_pct"), 2, "")],
+        ["core", "AH", "direction", "", "", _fmt_num(mah.get("win_or_half_win_rate_pct"), 2, ""), mah.get("matches", 0), _fmt_num(mah.get("flat_best_ev_roi_pct"), 2, "")],
+    ]
+
+    for mkt_key, mkt_label in (("had_1x2", "1X2"), ("ou25", "O/U 2.5"), ("ah", "上下盤 AH"), ("combined", "全市場合計")):
+        tier_map = strat.get(mkt_key) or {}
+        for ev_key in ("ev_0", "ev_3", "ev_5"):
+            t = tier_map.get(ev_key) or {}
+            ev_label = f"EV >= {ev_key.replace('ev_', '')}%"
+            md_lines.append(
+                f"| {mkt_label} | {ev_label} | {_fmt_num(t.get('win_rate_pct'), 2)}% | {t.get('bets', 0)} | {_fmt_num(t.get('roi_pct'), 2)}% |"
+            )
+            csv_rows.append(
+                [
+                    "stratified_ev",
+                    mkt_key,
+                    ev_key,
+                    "",
+                    "",
+                    _fmt_num(t.get("win_rate_pct"), 2, ""),
+                    t.get("bets", 0),
+                    _fmt_num(t.get("roi_pct"), 2, ""),
+                ]
+            )
+
+    md_path = report_dir / "mode2_backtest_latest.md"
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    csv_path = _write_csv(report_dir / "mode2_backtest_latest.csv", MODE2_CSV_HEADERS, csv_rows)
+    return {"readme": readme_path, "md": md_path, "csv": csv_path}
+
+
+def export_db_settlement_report(
+    db_summary: dict[str, Any],
+    report_dir: Path = DEFAULT_REPORT_DIR,
+) -> dict[str, Path]:
+    """Export unified 3-mode ledger settlement summary (.md + utf-8-sig .csv)."""
+    report_dir.mkdir(parents=True, exist_ok=True)
+    readme_path = ensure_report_readme(report_dir)
+
+    updated_utc = str(db_summary.get("updated_at") or "")
+    updated_hkt = _to_hkt_str(updated_utc)
+    modes = db_summary.get("modes") or {}
+
+    md_lines: list[str] = [
+        "# 三模式統一賽果與帳本結算摘要",
+        "",
+        f"- **更新時間**：`{updated_hkt} HKT`（`{updated_utc}`）",
+        f"- **已收錄賽果總場數**：`{db_summary.get('results_total', 0)}` 場（含讓球盤口 `{db_summary.get('ah_covered', 0)}` 場）",
+        "",
+        "| 模式 | 總筆數 | 已結算 | 新增結算 | 勝/贏半數 | 走盤數 | 總損益(unit) | ROI% |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+
+    csv_rows: list[list[Any]] = []
+    for mode_key in ("mode1", "mode2", "mode3"):
+        m = modes.get(mode_key) or {}
+        md_lines.append(
+            f"| {mode_key.upper()} | {m.get('total', 0)} | {m.get('settled', 0)} | "
+            f"{m.get('newly_settled', 0)} | {m.get('wins_or_half_wins', 0)} | "
+            f"{m.get('pushes', 0)} | {_fmt_num(m.get('total_pnl_unit'), 4)} | {_fmt_num(m.get('roi_pct'), 2)}% |"
+        )
+        csv_rows.append(
+            [
+                mode_key.upper(),
+                m.get("total", 0),
+                m.get("settled", 0),
+                m.get("newly_settled", 0),
+                m.get("wins_or_half_wins", 0),
+                m.get("pushes", 0),
+                _fmt_num(m.get("total_pnl_unit"), 4, ""),
+                _fmt_num(m.get("roi_pct"), 2, ""),
+            ]
+        )
+
+    md_path = report_dir / "db_settlement_summary_latest.md"
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    csv_path = _write_csv(report_dir / "db_settlement_summary_latest.csv", DB_SETTLE_CSV_HEADERS, csv_rows)
+    return {"readme": readme_path, "md": md_path, "csv": csv_path}
+
+
 def export_all_from_disk(report_dir: Path = DEFAULT_REPORT_DIR) -> dict[str, Path]:
-    """Generate Mode 1 and Mode 3 reports from existing local history & dashboard JSONs."""
+    """Generate Mode 1, Mode 2, and Mode 3 reports from existing local history JSONs."""
     exported: dict[str, Path] = {"readme": ensure_report_readme(report_dir)}
     m1 = _load_json_safe(DEFAULT_MODE1_JSON)
     live = _load_json_safe(DEFAULT_LIVE_JSON)
@@ -648,6 +796,13 @@ def export_all_from_disk(report_dir: Path = DEFAULT_REPORT_DIR) -> dict[str, Pat
         for k, v in res1.items():
             if k != "readme":
                 exported[f"mode1_{k}"] = v
+
+    m2 = _load_json_safe(DEFAULT_MODE2_JSON)
+    if isinstance(m2, dict):
+        res2 = export_mode2_report(m2, report_dir=report_dir)
+        for k, v in res2.items():
+            if k != "readme":
+                exported[f"mode2_{k}"] = v
 
     m3 = _load_json_safe(DEFAULT_MODE3_JSON)
     evo = _load_json_safe(DEFAULT_EVO_JSON)

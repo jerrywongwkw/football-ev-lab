@@ -10,6 +10,7 @@ from typing import Any
 
 from src.common.confluence import compute_confluence
 from src.common.leagues_config import LEAGUES, get_enabled_leagues, get_league_config
+from src.common.match_db import upsert_ledger_entries
 from src.mode2_players.espn_fetcher import fetch_espn_fixtures
 from src.mode2_players.fpl_fetcher import fetch_fpl_players
 from src.mode2_players.match_predictor import predict_fixtures
@@ -225,6 +226,31 @@ def run_mode2(
         json.dumps(dashboard, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    if dashboard_path == DASHBOARD_PATH and not use_mock:
+        m2_rows: list[dict[str, Any]] = []
+        for code_lower in (k.lower() for k in targets):
+            block = mode2_block.get(code_lower) or {}
+            for pred in block.get("predictions") or []:
+                for cand in pred.get("ev_candidates") or []:
+                    mkt = str(cand.get("market") or "").upper()
+                    m2_rows.append(
+                        {
+                            "recorded_at": now_iso,
+                            "league": block.get("league", "EPL"),
+                            "match_date": str(pred.get("kickoff_utc") or "")[:10],
+                            "home_team": pred.get("home_team"),
+                            "away_team": pred.get("away_team"),
+                            "market": mkt,
+                            "selection": cand.get("selection"),
+                            "line": 2.5 if mkt == "HILO" else "",
+                            "odds": cand.get("hkjc_odds"),
+                            "model_prob": round(float(cand["model_prob_pct"]) / 100.0, 4) if cand.get("model_prob_pct") is not None else "",
+                            "ev_pct": cand.get("ev_pct"),
+                            "kelly_pct": cand.get("kelly_stake_pct"),
+                        }
+                    )
+        if m2_rows:
+            upsert_ledger_entries(2, m2_rows)
     return mode2_block
 
 

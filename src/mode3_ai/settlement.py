@@ -15,6 +15,13 @@ import requests
 from src.common.confluence import compute_confluence
 from src.common.devig import calc_ev, calc_kelly
 from src.common.leagues_config import get_league_config
+from src.common.match_db import (
+    make_match_key,
+    settle_all_ledgers,
+    upsert_ledger_entries,
+    upsert_match_results,
+)
+from src.common.report_exporter import export_db_settlement_report
 from src.mode1_odds.clv_tracker import load_signals_log, save_signals_log
 from src.mode1_odds.team_matcher import teams_match
 
@@ -324,6 +331,34 @@ def merge_mode3_into_dashboard(
         json.dumps(dashboard, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    if dashboard_path == DASHBOARD_PATH and mode3_block.get("predictions"):
+        hkjc_by_id = {
+            m.get("match_id"): m for m in (dashboard.get("matches") or []) if m.get("match_id")
+        }
+        m3_rows: list[dict[str, Any]] = []
+        for p in mode3_block["predictions"]:
+            sel = p.get("best_selection")
+            if not sel:
+                continue
+            odds = ((hkjc_by_id.get(p.get("match_id")) or {}).get("hkjc_had") or {}).get(sel)
+            m3_rows.append(
+                {
+                    "recorded_at": mode3_block["updated_at"],
+                    "league": "EPL",
+                    "match_date": str(p.get("kickoff_utc") or "")[:10],
+                    "home_team": p.get("home_team"),
+                    "away_team": p.get("away_team"),
+                    "market": "HAD",
+                    "selection": sel,
+                    "line": "",
+                    "odds": odds or "",
+                    "model_prob": (p.get("probs_1x2") or {}).get(sel, ""),
+                    "ev_pct": p.get("best_ev_pct"),
+                    "kelly_pct": p.get("kelly_stake_pct"),
+                }
+            )
+        if m3_rows:
+            upsert_ledger_entries(3, m3_rows)
     return mode3_block
 
 
@@ -340,6 +375,30 @@ def run_settlement(
     if not use_mock:
         results.extend(_load_csv_results(history_csv))
     summary = settle_signals(results, log_path=log_path, summary_path=summary_path)
+    if not use_mock and dashboard_path == DASHBOARD_PATH:
+        db_rows = [
+            {
+                "match_key": make_match_key(str(r.get("date") or ""), str(r.get("home_team") or ""), str(r.get("away_team") or "")),
+                "season": "2627",
+                "match_date": str(r.get("date") or "")[:10],
+                "league": league_code,
+                "home_team": str(r.get("home_team") or ""),
+                "away_team": str(r.get("away_team") or ""),
+                "home_goals": int(r["fthg"]),
+                "away_goals": int(r["ftag"]),
+                "total_goals": int(r["fthg"]) + int(r["ftag"]),
+                "result_1x2": str(r.get("ftr") or ""),
+                "ou25_result": "OVER" if (int(r["fthg"]) + int(r["ftag"])) >= 3 else "UNDER",
+                "btts": "Y" if (int(r["fthg"]) > 0 and int(r["ftag"]) > 0) else "N",
+                "result_source": "espn-settlement",
+            }
+            for r in results
+            if r.get("home_team") and r.get("away_team") and r.get("fthg") is not None and r.get("ftag") is not None
+        ]
+        if db_rows:
+            upsert_match_results(db_rows)
+        db_summary = settle_all_ledgers()
+        export_db_settlement_report(db_summary)
     merge_mode3_into_dashboard(
         settlement_summary=summary, dashboard_path=dashboard_path, summary_path=summary_path
     )

@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from src.common.confluence import compute_confluence
+from src.common.match_db import upsert_ledger_entries
 from src.mode1_odds.analyzer import analyze_matches, load_snapshots
 from src.mode1_odds.clv_tracker import update_signals_and_clv
 from src.mode1_odds.hkjc_fetcher import fetch_hkjc_matches
@@ -119,6 +120,25 @@ def run_pipeline(
         json.dumps(dashboard, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    if dashboard_path == DASHBOARD_OUTPUT_PATH and not is_mock_all and analysis["value_bets"]:
+        ledger_rows = [
+            {
+                "recorded_at": now_iso,
+                "league": b.get("league"),
+                "match_date": str(b.get("kickoff_utc") or "")[:10],
+                "home_team": b.get("home_team"),
+                "away_team": b.get("away_team"),
+                "market": b.get("market"),
+                "selection": b.get("selection"),
+                "line": 2.5 if str(b.get("market") or "").upper() == "HILO" else "",
+                "odds": b.get("hkjc_odds"),
+                "model_prob": round(float(b["true_prob_pct"]) / 100.0, 4) if b.get("true_prob_pct") is not None else "",
+                "ev_pct": b.get("ev_pct"),
+                "kelly_pct": b.get("kelly_stake_pct"),
+            }
+            for b in analysis["value_bets"]
+        ]
+        upsert_ledger_entries(1, ledger_rows)
     return dashboard
 
 

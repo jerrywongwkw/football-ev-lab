@@ -1,0 +1,109 @@
+{
+  "updated_at": "2026-12-17T16:15:31.930319+00:00",
+  "season": "2627",
+  "warmup_gws": 5,
+  "gw_range": "GW 6..15",
+  "evaluated_gws": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "evaluated_matches": 100,
+  "zero_leakage_verified": true,
+  "metrics_1x2": {
+    "matches": 100,
+    "model_log_loss": 1.057,
+    "model_brier": 0.6361,
+    "accuracy_pct": 50.0,
+    "market_matches": 100,
+    "market_log_loss": 1.0392,
+    "market_brier": 0.6249
+  },
+  "metrics_ou25": {
+    "matches": 100,
+    "accuracy_pct": 57.0,
+    "flat_best_ev_roi_pct": 19.69
+  },
+  "metrics_ah": {
+    "matches": 100,
+    "win_or_half_win_rate_pct": 53.0,
+    "flat_best_ev_roi_pct": 2.56
+  },
+  "stratified_ev": {
+    "had_1x2": {
+      "ev_0": {
+        "bets": 90,
+        "win_rate_pct": 26.67,
+        "roi_pct": 2.79
+      },
+      "ev_3": {
+        "bets": 85,
+        "win_rate_pct": 27.06,
+        "roi_pct": 4.66
+      },
+      "ev_5": {
+        "bets": 83,
+        "win_rate_pct": 25.3,
+        "roi_pct": 0.1
+      }
+    },
+    "ou25": {
+      "ev_0": {
+        "bets": 62,
+        "win_rate_pct": 54.84,
+        "roi_pct": 15.29
+      },
+      "ev_3": {
+        "bets": 48,
+        "win_rate_pct": 56.25,
+        "roi_pct": 20.44
+      },
+      "ev_5": {
+        "bets": 36,
+        "win_rate_pct": 55.56,
+        "roi_pct": 21.81
+      }
+    },
+    "ah": {
+      "ev_0": {
+        "bets": 86,
+        "win_rate_pct": 55.81,
+        "roi_pct": 8.81
+      },
+      "ev_3": {
+        "bets": 81,
+        "win_rate_pct": 55.56,
+        "roi_pct": 6.43
+      },
+      "ev_5": {
+        "bets": 77,
+        "win_rate_pct": 58.44,
+        "roi_pct": 11.95
+      }
+    },
+    "combined": {
+      "ev_0": {
+        "bets": 238,
+        "win_rate_pct": 44.54,
+        "roi_pct": 8.22
+      },
+      "ev_3": {
+        "bets": 214,
+        "win_rate_pct": 44.39,
+        "roi_pct": 8.87
+      },
+      "ev_5": {
+        "bets": 196,
+        "win_rate_pct": 43.88,
+        "roi_pct": 8.74
+      }
+    }
+  }
+}

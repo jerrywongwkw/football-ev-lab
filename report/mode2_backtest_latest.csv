@@ -1,0 +1,17 @@
+﻿類別,市場,分層,LogLoss,Brier,準確率/勝率%,注數,ROI%
+core,1X2,mode2,1.0570,0.6361,50.00,100,
+core,1X2,market_baseline,1.0392,0.6249,,100,
+core,OU25,direction,,,57.00,100,19.69
+core,AH,direction,,,53.00,100,2.56
+stratified_ev,had_1x2,ev_0,,,26.67,90,2.79
+stratified_ev,had_1x2,ev_3,,,27.06,85,4.66
+stratified_ev,had_1x2,ev_5,,,25.30,83,0.10
+stratified_ev,ou25,ev_0,,,54.84,62,15.29
+stratified_ev,ou25,ev_3,,,56.25,48,20.44
+stratified_ev,ou25,ev_5,,,55.56,36,21.81
+stratified_ev,ah,ev_0,,,55.81,86,8.81
+stratified_ev,ah,ev_3,,,55.56,81,6.43
+stratified_ev,ah,ev_5,,,58.44,77,11.95
+stratified_ev,combined,ev_0,,,44.54,238,8.22
+stratified_ev,combined,ev_3,,,44.39,214,8.87
+stratified_ev,combined,ev_5,,,43.88,196,8.74

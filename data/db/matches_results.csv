@@ -1,0 +1,151 @@
+﻿match_key,season,match_date,league,home_team,away_team,home_goals,away_goals,total_goals,result_1x2,ou25_result,btts,ah_line,ah_outcome,ref_h,ref_d,ref_a,ref_o25,ref_u25,ref_ahh,ref_aha,result_source
+2026-08-21|arsenal|coventry city,2627,2026-08-21,EPL,Arsenal,Coventry,3,0,3,H,OVER,N,-2.0,HOME_WIN,1.19,6.77,14.19,1.55,2.38,1.99,1.76,football-data:E0/2627
+2026-08-22|brentford|tottenham hotspur,2627,2026-08-22,EPL,Brentford,Tottenham,3,0,3,H,OVER,N,0.0,HOME_WIN,2.48,3.58,2.69,1.69,2.14,1.76,1.99,football-data:E0/2627
+2026-08-22|everton|crystal palace,2627,2026-08-22,EPL,Everton,Crystal Palace,2,0,2,H,UNDER,N,-0.25,HOME_WIN,2.23,3.4,3.24,1.93,1.83,1.83,1.91,football-data:E0/2627
+2026-08-22|hull city|manchester united,2627,2026-08-22,EPL,Hull,Man United,2,0,2,H,UNDER,N,1.5,HOME_WIN,8.37,4.93,1.36,1.64,2.2,1.76,1.98,football-data:E0/2627
+2026-08-22|ipswich town|sunderland,2627,2026-08-22,EPL,Ipswich,Sunderland,2,1,3,H,OVER,Y,0.0,HOME_WIN,2.69,3.29,2.6,1.93,1.81,1.9,1.84,football-data:E0/2627
+2026-08-22|nottingham forest|leeds united,2627,2026-08-22,EPL,Nott'm Forest,Leeds,0,1,1,A,UNDER,N,-0.25,AWAY_WIN,2.27,3.35,3.1,1.91,1.83,1.91,1.84,football-data:E0/2627
+2026-08-23|brighton and hove albion|aston villa,2627,2026-08-23,EPL,Brighton,Aston Villa,4,0,4,H,OVER,N,-0.25,HOME_WIN,2.19,3.54,3.08,1.66,2.15,1.88,1.87,football-data:E0/2627
+2026-08-23|manchester city|bournemouth,2627,2026-08-23,EPL,Man City,Bournemouth,2,1,3,H,OVER,Y,-1.25,AWAY_HALF_WIN,1.45,4.72,5.93,1.41,2.78,1.93,1.81,football-data:E0/2627
+2026-08-23|newcastle united|liverpool,2627,2026-08-23,EPL,Newcastle,Liverpool,2,2,4,D,OVER,Y,0.5,HOME_WIN,3.57,3.85,1.92,1.51,2.53,1.89,1.84,football-data:E0/2627
+2026-08-24|fulham|chelsea,2627,2026-08-24,EPL,Fulham,Chelsea,2,3,5,A,OVER,Y,0.5,AWAY_WIN,3.66,3.76,1.89,1.61,2.22,1.87,1.84,football-data:E0/2627
+2026-08-28|crystal palace|manchester city,2627,2026-08-28,EPL,Crystal Palace,Man City,1,4,5,A,OVER,Y,0.75,AWAY_WIN,4.83,3.95,1.67,1.68,2.12,1.93,1.82,football-data:E0/2627
+2026-08-29|bournemouth|everton,2627,2026-08-29,EPL,Bournemouth,Everton,1,1,2,D,UNDER,Y,-0.5,AWAY_WIN,2.1,3.5,3.41,1.88,1.87,2.01,1.74,football-data:E0/2627
+2026-08-29|coventry city|hull city,2627,2026-08-29,EPL,Coventry,Hull,0,1,1,A,UNDER,N,-0.5,AWAY_WIN,1.87,3.53,4.19,1.84,1.9,1.82,1.91,football-data:E0/2627
+2026-08-29|liverpool|nottingham forest,2627,2026-08-29,EPL,Liverpool,Nott'm Forest,2,2,4,D,OVER,Y,-1.0,AWAY_WIN,1.57,4.39,5.53,1.63,2.24,1.79,1.96,football-data:E0/2627
+2026-08-29|tottenham hotspur|newcastle united,2627,2026-08-29,EPL,Tottenham,Newcastle,0,2,2,A,UNDER,N,-0.25,AWAY_WIN,2.25,3.65,2.88,1.64,2.19,1.93,1.81,football-data:E0/2627
+2026-08-30|chelsea|brighton and hove albion,2627,2026-08-30,EPL,Chelsea,Brighton,4,3,7,H,OVER,Y,-0.5,HOME_WIN,1.82,3.85,3.93,1.64,2.22,1.78,1.95,football-data:E0/2627
+2026-08-30|leeds united|brentford,2627,2026-08-30,EPL,Leeds,Brentford,1,1,2,D,UNDER,Y,0.0,PUSH,2.58,3.36,2.67,1.86,1.88,1.82,1.92,football-data:E0/2627
+2026-08-30|manchester united|ipswich town,2627,2026-08-30,EPL,Man United,Ipswich,5,2,7,H,OVER,Y,-1.25,HOME_WIN,1.4,4.82,6.94,1.57,2.29,1.86,1.89,football-data:E0/2627
+2026-08-30|sunderland|fulham,2627,2026-08-30,EPL,Sunderland,Fulham,1,0,1,H,UNDER,N,-0.25,HOME_WIN,2.39,3.24,2.96,2.01,1.74,2.01,1.75,football-data:E0/2627
+2026-08-31|aston villa|arsenal,2627,2026-08-31,EPL,Aston Villa,Arsenal,0,1,1,A,UNDER,N,1.0,PUSH,5.99,4.11,1.52,1.75,2.0,1.87,1.86,football-data:E0/2627
+2026-09-04|ipswich town|liverpool,2627,2026-09-04,EPL,Ipswich,Liverpool,0,2,2,A,UNDER,N,1.25,AWAY_WIN,5.48,4.8,1.5,1.37,2.99,1.77,1.99,football-data:E0/2627
+2026-09-05|brentford|sunderland,2627,2026-09-05,EPL,Brentford,Sunderland,1,1,2,D,UNDER,Y,-0.75,AWAY_WIN,1.62,3.9,5.29,1.82,1.93,1.78,1.98,football-data:E0/2627
+2026-09-05|brighton and hove albion|leeds united,2627,2026-09-05,EPL,Brighton,Leeds,1,1,2,D,UNDER,Y,-0.5,AWAY_WIN,1.98,3.52,3.68,1.85,1.89,1.9,1.83,football-data:E0/2627
+2026-09-05|fulham|crystal palace,2627,2026-09-05,EPL,Fulham,Crystal Palace,2,3,5,A,OVER,Y,-0.25,AWAY_WIN,2.32,3.37,3.03,1.89,1.86,1.93,1.81,football-data:E0/2627
+2026-09-05|hull city|aston villa,2627,2026-09-05,EPL,Hull,Aston Villa,0,0,0,D,UNDER,N,0.5,HOME_WIN,4.04,3.62,1.86,1.83,1.91,1.91,1.82,football-data:E0/2627
+2026-09-05|manchester city|coventry city,2627,2026-09-05,EPL,Man City,Coventry,1,0,1,H,UNDER,N,-2.25,AWAY_WIN,1.17,7.64,13.85,1.34,3.17,1.97,1.77,football-data:E0/2627
+2026-09-05|newcastle united|bournemouth,2627,2026-09-05,EPL,Newcastle,Bournemouth,2,2,4,D,OVER,Y,-0.25,AWAY_HALF_WIN,2.1,3.64,3.19,1.55,2.37,1.8,1.95,football-data:E0/2627
+2026-09-05|nottingham forest|tottenham hotspur,2627,2026-09-05,EPL,Nott'm Forest,Tottenham,0,0,0,D,UNDER,N,-0.25,AWAY_HALF_WIN,2.4,3.36,2.86,1.91,1.83,2.0,1.75,football-data:E0/2627
+2026-09-06|arsenal|chelsea,2627,2026-09-06,EPL,Arsenal,Chelsea,2,1,3,H,OVER,Y,-0.75,HOME_HALF_WIN,1.69,3.8,4.82,1.73,2.03,1.84,1.9,football-data:E0/2627
+2026-09-06|everton|manchester united,2627,2026-09-06,EPL,Everton,Man United,2,2,4,D,OVER,Y,0.25,HOME_HALF_WIN,3.21,3.54,2.12,1.67,2.12,1.93,1.81,football-data:E0/2627
+2026-09-12|aston villa|nottingham forest,2627,2026-09-12,EPL,Aston Villa,Nott'm Forest,1,2,3,A,OVER,Y,-0.25,AWAY_WIN,2.22,3.39,3.17,1.89,1.83,1.9,1.84,football-data:E0/2627
+2026-09-12|bournemouth|brentford,2627,2026-09-12,EPL,Bournemouth,Brentford,2,2,4,D,OVER,Y,0.0,PUSH,2.45,3.58,2.68,1.67,2.2,1.78,1.96,football-data:E0/2627
+2026-09-12|chelsea|hull city,2627,2026-09-12,EPL,Chelsea,Hull,2,2,4,D,OVER,Y,-2.0,AWAY_WIN,1.21,6.5,11.92,1.39,2.83,1.99,1.77,football-data:E0/2627
+2026-09-12|crystal palace|ipswich town,2627,2026-09-12,EPL,Crystal Palace,Ipswich,2,3,5,A,OVER,Y,-0.5,AWAY_WIN,1.84,3.74,3.98,1.76,1.99,1.8,1.93,football-data:E0/2627
+2026-09-12|liverpool|fulham,2627,2026-09-12,EPL,Liverpool,Fulham,0,0,0,D,UNDER,N,-1.25,AWAY_WIN,1.44,4.85,6.37,1.5,2.59,1.88,1.87,football-data:E0/2627
+2026-09-12|sunderland|arsenal,2627,2026-09-12,EPL,Sunderland,Arsenal,0,2,2,A,UNDER,N,1.0,AWAY_WIN,7.36,4.12,1.46,2.02,1.74,1.96,1.78,football-data:E0/2627
+2026-09-12|tottenham hotspur|everton,2627,2026-09-12,EPL,Tottenham,Everton,0,0,0,D,UNDER,N,-0.5,AWAY_WIN,2.02,3.53,3.55,1.9,1.84,1.96,1.78,football-data:E0/2627
+2026-09-13|coventry city|brighton and hove albion,2627,2026-09-13,EPL,Coventry,Brighton,0,5,5,A,OVER,N,0.5,AWAY_WIN,3.91,3.73,1.85,1.72,2.03,1.91,1.81,football-data:E0/2627
+2026-09-13|manchester united|manchester city,2627,2026-09-13,EPL,Man United,Man City,0,1,1,A,UNDER,N,0.25,AWAY_WIN,3.08,3.78,2.1,1.5,2.49,1.93,1.81,football-data:E0/2627
+2026-09-14|leeds united|newcastle united,2627,2026-09-14,EPL,Leeds,Newcastle,4,1,5,H,OVER,Y,-0.25,HOME_WIN,2.38,3.45,2.81,1.75,2.0,2.02,1.73,football-data:E0/2627
+2026-09-18|brentford|chelsea,2627,2026-09-18,EPL,Brentford,Chelsea,3,0,3,H,OVER,N,0.0,HOME_WIN,2.62,3.7,2.48,1.48,2.59,1.91,1.84,football-data:E0/2627
+2026-09-19|brighton and hove albion|arsenal,2627,2026-09-19,EPL,Brighton,Arsenal,3,0,3,H,OVER,N,0.75,HOME_WIN,4.77,3.89,1.68,1.71,2.06,1.92,1.83,football-data:E0/2627
+2026-09-19|everton|ipswich town,2627,2026-09-19,EPL,Everton,Ipswich,1,0,1,H,UNDER,N,-0.75,HOME_HALF_WIN,1.76,3.79,4.36,1.7,2.08,1.93,1.81,football-data:E0/2627
+2026-09-19|newcastle united|hull city,2627,2026-09-19,EPL,Newcastle,Hull,2,1,3,H,OVER,Y,-1.0,PUSH,1.58,4.26,5.1,1.59,2.27,1.93,1.81,football-data:E0/2627
+2026-09-19|nottingham forest|coventry city,2627,2026-09-19,EPL,Nott'm Forest,Coventry,0,1,1,A,UNDER,N,-1.0,AWAY_WIN,1.58,4.02,5.54,1.75,2.01,1.95,1.8,football-data:E0/2627
+2026-09-19|tottenham hotspur|aston villa,2627,2026-09-19,EPL,Tottenham,Aston Villa,2,3,5,A,OVER,Y,-0.5,AWAY_WIN,1.99,3.59,3.62,1.78,1.98,1.93,1.8,football-data:E0/2627
+2026-09-20|bournemouth|liverpool,2627,2026-09-20,EPL,Bournemouth,Liverpool,0,1,1,A,UNDER,N,0.25,AWAY_WIN,3.05,3.78,2.13,1.52,2.53,1.89,1.85,football-data:E0/2627
+2026-09-20|fulham|manchester united,2627,2026-09-20,EPL,Fulham,Man United,1,1,2,D,UNDER,Y,0.5,HOME_WIN,3.36,3.71,2.0,1.55,2.35,1.77,1.96,football-data:E0/2627
+2026-09-20|leeds united|crystal palace,2627,2026-09-20,EPL,Leeds,Crystal Palace,0,0,0,D,UNDER,N,-0.75,AWAY_WIN,1.74,3.79,4.49,1.73,2.03,1.89,1.86,football-data:E0/2627
+2026-09-20|manchester city|sunderland,2627,2026-09-20,EPL,Man City,Sunderland,5,3,8,H,OVER,Y,-1.5,HOME_WIN,1.29,5.56,9.39,1.56,2.32,1.8,1.92,football-data:E0/2627
+2026-10-10|arsenal|leeds united,2627,2026-10-10,EPL,Arsenal,Leeds,2,1,3,H,OVER,Y,-1.25,AWAY_HALF_WIN,1.38,4.78,7.89,1.79,1.96,1.86,1.89,football-data:E0/2627
+2026-10-10|aston villa|brentford,2627,2026-10-10,EPL,Aston Villa,Brentford,2,2,4,D,OVER,Y,0.0,PUSH,2.62,3.5,2.54,1.67,2.11,1.9,1.85,football-data:E0/2627
+2026-10-10|chelsea|bournemouth,2627,2026-10-10,EPL,Chelsea,Bournemouth,5,1,6,H,OVER,Y,-0.75,HOME_WIN,1.66,4.21,4.53,1.47,2.58,1.79,1.95,football-data:E0/2627
+2026-10-10|ipswich town|fulham,2627,2026-10-10,EPL,Ipswich,Fulham,2,1,3,H,OVER,Y,0.0,HOME_WIN,2.75,3.48,2.42,1.71,2.05,1.99,1.76,football-data:E0/2627
+2026-10-10|manchester united|tottenham hotspur,2627,2026-10-10,EPL,Man United,Tottenham,1,1,2,D,UNDER,Y,-0.75,AWAY_WIN,1.69,4.16,4.37,1.49,2.52,1.82,1.92,football-data:E0/2627
+2026-10-10|sunderland|brighton and hove albion,2627,2026-10-10,EPL,Sunderland,Brighton,0,2,2,A,UNDER,N,0.25,AWAY_WIN,2.94,3.47,2.3,1.77,1.99,1.81,1.93,football-data:E0/2627
+2026-10-11|crystal palace|nottingham forest,2627,2026-10-11,EPL,Crystal Palace,Nott'm Forest,3,1,4,H,OVER,Y,0.0,HOME_WIN,2.59,3.33,2.64,1.86,1.87,1.86,1.89,football-data:E0/2627
+2026-10-11|hull city|everton,2627,2026-10-11,EPL,Hull,Everton,2,2,4,D,OVER,Y,0.5,HOME_WIN,3.58,3.4,2.04,1.96,1.78,1.76,1.98,football-data:E0/2627
+2026-10-11|liverpool|manchester city,2627,2026-10-11,EPL,Liverpool,Man City,0,3,3,A,OVER,N,0.0,AWAY_WIN,2.62,3.64,2.44,1.54,2.37,1.93,1.8,football-data:E0/2627
+2026-10-12|coventry city|newcastle united,2627,2026-10-12,EPL,Coventry,Newcastle,4,1,5,H,OVER,Y,0.5,HOME_WIN,3.25,3.58,2.08,1.63,2.19,1.71,2.03,football-data:E0/2627
+2026-10-17|brentford|liverpool,2627,2026-10-17,EPL,Brentford,Liverpool,1,2,3,A,OVER,Y,0.0,AWAY_WIN,2.34,3.62,2.76,1.55,2.35,1.72,2.03,football-data:E0/2627
+2026-10-17|everton|chelsea,2627,2026-10-17,EPL,Everton,Chelsea,0,2,2,A,UNDER,N,0.25,AWAY_WIN,3.13,3.62,2.12,1.64,2.17,1.93,1.81,football-data:E0/2627
+2026-10-17|fulham|hull city,2627,2026-10-17,EPL,Fulham,Hull,1,0,1,H,UNDER,N,-0.75,HOME_HALF_WIN,1.7,3.89,4.51,1.71,2.06,1.88,1.87,football-data:E0/2627
+2026-10-17|manchester city|ipswich town,2627,2026-10-17,EPL,Man City,Ipswich,3,2,5,H,OVER,Y,-1.75,AWAY_WIN,1.24,6.47,10.08,1.36,2.96,1.8,1.95,football-data:E0/2627
+2026-10-17|newcastle united|aston villa,2627,2026-10-17,EPL,Newcastle,Aston Villa,0,1,1,A,UNDER,N,-0.25,AWAY_WIN,2.22,3.63,2.93,1.58,2.28,1.92,1.82,football-data:E0/2627
+2026-10-18|bournemouth|sunderland,2627,2026-10-18,EPL,Bournemouth,Sunderland,2,0,2,H,UNDER,N,-0.5,HOME_WIN,2.04,3.51,3.44,1.77,1.96,2.0,1.74,football-data:E0/2627
+2026-10-18|brighton and hove albion|crystal palace,2627,2026-10-18,EPL,Brighton,Crystal Palace,5,0,5,H,OVER,N,-1.0,HOME_WIN,1.53,4.42,5.35,1.54,2.37,1.83,1.91,football-data:E0/2627
+2026-10-18|leeds united|manchester united,2627,2026-10-18,EPL,Leeds,Man United,1,1,2,D,UNDER,Y,-0.25,AWAY_HALF_WIN,2.32,3.55,2.82,1.62,2.21,2.0,1.76,football-data:E0/2627
+2026-10-18|nottingham forest|arsenal,2627,2026-10-18,EPL,Nott'm Forest,Arsenal,0,1,1,A,UNDER,N,0.75,AWAY_HALF_WIN,5.59,3.82,1.6,1.86,1.86,2.02,1.74,football-data:E0/2627
+2026-10-19|tottenham hotspur|coventry city,2627,2026-10-19,EPL,Tottenham,Coventry,3,1,4,H,OVER,Y,-1.25,HOME_WIN,1.46,4.55,6.23,1.55,2.34,1.96,1.78,football-data:E0/2627
+2026-10-23|ipswich town|nottingham forest,2627,2026-10-23,EPL,Ipswich,Nott'm Forest,1,1,2,D,UNDER,Y,0.25,HOME_HALF_WIN,3.01,3.44,2.28,1.72,2.06,1.81,1.93,football-data:E0/2627
+2026-10-24|arsenal|everton,2627,2026-10-24,EPL,Arsenal,Everton,2,0,2,H,UNDER,N,-1.25,HOME_WIN,1.43,4.41,7.27,1.8,1.94,1.95,1.8,football-data:E0/2627
+2026-10-24|aston villa|manchester city,2627,2026-10-24,EPL,Aston Villa,Man City,2,1,3,H,OVER,Y,1.0,HOME_WIN,4.73,4.26,1.62,1.5,2.49,1.78,1.99,football-data:E0/2627
+2026-10-24|chelsea|tottenham hotspur,2627,2026-10-24,EPL,Chelsea,Tottenham,0,2,2,A,UNDER,N,-0.75,AWAY_WIN,1.69,4.12,4.35,1.5,2.5,1.86,1.88,football-data:E0/2627
+2026-10-24|coventry city|fulham,2627,2026-10-24,EPL,Coventry,Fulham,0,1,1,A,UNDER,N,0.25,AWAY_WIN,3.04,3.46,2.23,1.7,2.07,1.83,1.92,football-data:E0/2627
+2026-10-25|crystal palace|newcastle united,2627,2026-10-25,EPL,Crystal Palace,Newcastle,0,2,2,A,UNDER,N,0.25,AWAY_WIN,2.86,3.58,2.28,1.57,2.3,1.79,1.96,football-data:E0/2627
+2026-10-25|hull city|brentford,2627,2026-10-25,EPL,Hull,Brentford,1,1,2,D,UNDER,Y,0.75,HOME_WIN,4.6,3.92,1.69,1.63,2.19,1.92,1.82,football-data:E0/2627
+2026-10-25|liverpool|brighton and hove albion,2627,2026-10-25,EPL,Liverpool,Brighton,2,0,2,H,UNDER,N,-0.25,HOME_WIN,2.09,3.76,3.13,1.53,2.41,1.8,1.93,football-data:E0/2627
+2026-10-25|manchester united|bournemouth,2627,2026-10-25,EPL,Man United,Bournemouth,0,3,3,A,OVER,N,-0.25,AWAY_WIN,2.1,3.63,3.19,1.6,2.26,1.81,1.93,football-data:E0/2627
+2026-10-25|sunderland|leeds united,2627,2026-10-25,EPL,Sunderland,Leeds,0,0,0,D,UNDER,N,0.0,PUSH,3.04,3.21,2.35,2.07,1.7,2.09,1.69,football-data:E0/2627
+2026-10-31|aston villa|fulham,2627,2026-10-31,EPL,Aston Villa,Fulham,1,1,2,D,UNDER,Y,-0.5,AWAY_WIN,1.93,3.7,3.61,1.66,2.14,1.89,1.84,football-data:E0/2627
+2026-10-31|bournemouth|leeds united,2627,2026-10-31,EPL,Bournemouth,Leeds,2,0,2,H,UNDER,N,-0.25,HOME_WIN,2.11,3.38,3.36,1.83,1.9,1.8,1.94,football-data:E0/2627
+2026-10-31|brentford|nottingham forest,2627,2026-10-31,EPL,Brentford,Nott'm Forest,2,0,2,H,UNDER,N,-0.25,HOME_WIN,2.04,3.64,3.36,1.69,2.09,1.75,1.99,football-data:E0/2627
+2026-10-31|chelsea|manchester united,2627,2026-10-31,EPL,Chelsea,Man United,2,0,2,H,UNDER,N,-0.5,HOME_WIN,1.81,3.88,3.93,1.55,2.35,1.77,1.97,football-data:E0/2627
+2026-10-31|coventry city|sunderland,2627,2026-10-31,EPL,Coventry,Sunderland,3,1,4,H,OVER,Y,0.25,HOME_WIN,3.05,3.32,2.28,1.92,1.82,1.8,1.95,football-data:E0/2627
+2026-10-31|hull city|ipswich town,2627,2026-10-31,EPL,Hull,Ipswich,2,2,4,D,OVER,Y,0.0,PUSH,2.58,3.39,2.62,1.8,1.94,1.85,1.9,football-data:E0/2627
+2026-10-31|manchester city|brighton and hove albion,2627,2026-10-31,EPL,Man City,Brighton,0,1,1,A,UNDER,N,-1.0,AWAY_WIN,1.62,4.37,4.58,1.39,2.84,1.96,1.79,football-data:E0/2627
+2026-10-31|tottenham hotspur|crystal palace,2627,2026-10-31,EPL,Tottenham,Crystal Palace,2,0,2,H,UNDER,N,-1.0,HOME_WIN,1.53,4.35,5.5,1.56,2.31,1.86,1.88,football-data:E0/2627
+2026-11-01|liverpool|arsenal,2627,2026-11-01,EPL,Liverpool,Arsenal,0,1,1,A,UNDER,N,0.25,AWAY_WIN,2.91,3.4,2.33,1.82,1.92,1.76,1.99,football-data:E0/2627
+2026-11-02|newcastle united|everton,2627,2026-11-02,EPL,Newcastle,Everton,0,1,1,A,UNDER,N,-0.25,AWAY_WIN,2.28,3.53,2.89,1.67,2.12,1.95,1.79,football-data:E0/2627
+2026-11-06|everton|coventry city,2627,2026-11-06,EPL,Everton,Coventry,3,1,4,H,OVER,Y,-0.75,HOME_WIN,1.67,3.95,4.79,1.69,2.09,1.82,1.92,espn-settlement
+2026-11-07|arsenal|hull city,2627,2026-11-07,EPL,Arsenal,Hull,1,0,1,H,UNDER,N,-2.0,AWAY_WIN,1.15,7.42,16.19,1.5,2.5,1.79,1.96,espn-settlement
+2026-11-07|fulham|newcastle united,2627,2026-11-07,EPL,Fulham,Newcastle,1,1,2,D,UNDER,Y,-0.5,AWAY_WIN,2.05,3.63,3.33,1.63,2.2,2.0,1.74,espn-settlement
+2026-11-07|leeds united|tottenham hotspur,2627,2026-11-07,EPL,Leeds,Tottenham,1,0,1,H,UNDER,N,0.0,HOME_WIN,2.69,3.33,2.54,1.91,1.83,1.92,1.82,espn-settlement
+2026-11-07|nottingham forest|manchester city,2627,2026-11-07,EPL,Nott'm Forest,Man City,3,1,4,H,OVER,Y,0.75,HOME_WIN,4.54,3.94,1.69,1.6,2.24,1.92,1.82,espn-settlement
+2026-11-08|brighton and hove albion|brentford,2627,2026-11-08,EPL,Brighton,Brentford,2,0,2,H,UNDER,N,-0.5,HOME_WIN,1.9,3.82,3.59,1.57,2.3,1.86,1.86,espn-settlement
+2026-11-08|crystal palace|liverpool,2627,2026-11-08,EPL,Crystal Palace,Liverpool,1,3,4,A,OVER,Y,1.0,AWAY_WIN,5.15,4.27,1.57,1.54,2.38,1.82,1.91,espn-settlement
+2026-11-08|ipswich town|bournemouth,2627,2026-11-08,EPL,Ipswich,Bournemouth,1,2,3,A,OVER,Y,0.5,AWAY_WIN,3.72,3.69,1.9,1.67,2.12,1.86,1.86,espn-settlement
+2026-11-08|manchester united|aston villa,2627,2026-11-08,EPL,Man United,Aston Villa,4,4,8,D,OVER,Y,-0.25,AWAY_HALF_WIN,2.13,3.68,3.07,1.55,2.34,1.83,1.91,espn-settlement
+2026-11-08|sunderland|chelsea,2627,2026-11-08,EPL,Sunderland,Chelsea,1,0,1,H,UNDER,N,0.5,HOME_WIN,3.68,3.6,1.93,1.77,1.97,1.83,1.89,espn-settlement
+2026-11-21|aston villa|sunderland,2627,2026-11-21,EPL,Aston Villa,Sunderland,0,0,0,D,UNDER,N,-0.75,AWAY_WIN,1.76,3.77,4.34,1.75,2.01,1.94,1.8,espn-settlement
+2026-11-21|bournemouth|nottingham forest,2627,2026-11-21,EPL,Bournemouth,Nott'm Forest,2,0,2,H,UNDER,N,-0.5,HOME_WIN,1.93,3.54,3.78,1.81,1.93,1.87,1.85,espn-settlement
+2026-11-21|chelsea|leeds united,2627,2026-11-21,EPL,Chelsea,Leeds,1,4,5,A,OVER,Y,-0.5,AWAY_WIN,1.87,3.66,3.89,1.75,2.0,1.81,1.92,espn-settlement
+2026-11-21|coventry city|crystal palace,2627,2026-11-21,EPL,Coventry,Crystal Palace,3,2,5,H,OVER,Y,0.0,HOME_WIN,2.42,3.5,2.73,1.66,2.14,1.78,1.96,espn-settlement
+2026-11-21|manchester city|fulham,2627,2026-11-21,EPL,Man City,Fulham,1,1,2,D,UNDER,Y,-1.5,AWAY_WIN,1.37,5.13,7.17,1.46,2.6,1.97,1.78,espn-settlement
+2026-11-21|newcastle united|arsenal,2627,2026-11-21,EPL,Newcastle,Arsenal,2,2,4,D,OVER,Y,1.0,HOME_WIN,5.46,4.12,1.57,1.69,2.08,1.82,1.92,espn-settlement
+2026-11-21|tottenham hotspur|ipswich town,2627,2026-11-21,EPL,Tottenham,Ipswich,2,0,2,H,UNDER,N,-1.0,HOME_WIN,1.52,4.42,5.49,1.56,2.33,1.82,1.92,espn-settlement
+2026-11-22|hull city|brighton and hove albion,2627,2026-11-22,EPL,Hull,Brighton,2,0,2,H,UNDER,N,1.0,HOME_WIN,6.22,4.41,1.48,1.64,2.19,2.0,1.75,espn-settlement
+2026-11-22|liverpool|manchester united,2627,2026-11-22,EPL,Liverpool,Man United,4,0,4,H,OVER,N,-0.75,HOME_WIN,1.74,4.14,4.08,1.46,2.6,1.87,1.87,espn-settlement
+2026-11-23|brentford|everton,2627,2026-11-23,EPL,Brentford,Everton,4,0,4,H,OVER,N,-0.25,HOME_WIN,2.12,3.51,3.26,1.71,2.05,1.81,1.94,espn-settlement
+2026-11-27|nottingham forest|chelsea,2627,2026-11-27,EPL,Nott'm Forest,Chelsea,3,2,5,H,OVER,Y,-0.25,HOME_WIN,2.41,3.34,2.88,1.86,1.87,2.04,1.74,espn-settlement
+2026-11-28|ipswich town|aston villa,2627,2026-11-28,EPL,Ipswich,Aston Villa,2,2,4,D,OVER,Y,0.5,HOME_WIN,3.49,3.77,1.96,1.53,2.4,1.82,1.91,espn-settlement
+2026-11-28|leeds united|coventry city,2627,2026-11-28,EPL,Leeds,Coventry,3,0,3,H,OVER,N,-1.25,HOME_WIN,1.46,4.44,6.36,1.65,2.16,1.99,1.76,espn-settlement
+2026-11-28|manchester united|brentford,2627,2026-11-28,EPL,Man United,Brentford,0,4,4,A,OVER,N,-0.25,AWAY_WIN,2.09,3.7,3.17,1.54,2.37,1.8,1.95,espn-settlement
+2026-11-29|arsenal|manchester city,2627,2026-11-29,EPL,Arsenal,Man City,2,2,4,D,OVER,Y,-0.5,AWAY_WIN,1.97,3.65,3.55,1.71,2.07,1.92,1.8,espn-settlement
+2026-11-29|brighton and hove albion|newcastle united,2627,2026-11-29,EPL,Brighton,Newcastle,0,1,1,A,UNDER,N,-1.0,AWAY_WIN,1.56,4.4,5.15,1.51,2.46,1.87,1.88,espn-settlement
+2026-11-29|crystal palace|hull city,2627,2026-11-29,EPL,Crystal Palace,Hull,2,3,5,A,OVER,Y,-0.5,AWAY_WIN,1.87,3.69,3.85,1.71,2.06,1.83,1.9,espn-settlement
+2026-11-29|everton|liverpool,2627,2026-11-29,EPL,Everton,Liverpool,1,1,2,D,UNDER,Y,0.75,HOME_WIN,4.33,3.78,1.76,1.64,2.17,1.81,1.93,espn-settlement
+2026-11-29|fulham|bournemouth,2627,2026-11-29,EPL,Fulham,Bournemouth,1,2,3,A,OVER,Y,0.0,AWAY_WIN,2.73,3.42,2.46,1.73,2.02,1.97,1.78,espn-settlement
+2026-11-29|sunderland|tottenham hotspur,2627,2026-11-29,EPL,Sunderland,Tottenham,0,2,2,A,UNDER,N,0.5,AWAY_WIN,3.62,3.36,2.04,1.93,1.81,1.75,1.99,espn-settlement
+2026-12-01|coventry city|ipswich town,2627,2026-12-01,EPL,Coventry,Ipswich,2,0,2,H,UNDER,N,0.0,HOME_WIN,2.39,3.47,2.82,1.68,2.12,1.75,2.02,espn-settlement
+2026-12-02|aston villa|everton,2627,2026-12-02,EPL,Aston Villa,Everton,2,1,3,H,OVER,Y,-0.5,HOME_WIN,1.95,3.64,3.59,1.68,2.1,1.91,1.83,espn-settlement
+2026-12-02|bournemouth|brighton and hove albion,2627,2026-12-02,EPL,Bournemouth,Brighton,0,0,0,D,UNDER,N,-0.25,AWAY_HALF_WIN,2.13,3.53,3.14,1.67,2.13,1.84,1.9,espn-settlement
+2026-12-02|brentford|arsenal,2627,2026-12-02,EPL,Brentford,Arsenal,1,1,2,D,UNDER,Y,0.5,HOME_WIN,3.76,3.59,1.91,1.76,2.0,1.86,1.87,espn-settlement
+2026-12-02|chelsea|crystal palace,2627,2026-12-02,EPL,Chelsea,Crystal Palace,2,1,3,H,OVER,Y,-1.0,PUSH,1.55,4.33,5.07,1.47,2.58,1.87,1.87,espn-settlement
+2026-12-02|hull city|nottingham forest,2627,2026-12-02,EPL,Hull,Nott'm Forest,1,1,2,D,UNDER,Y,0.5,HOME_WIN,3.8,3.48,1.93,1.88,1.85,1.84,1.89,espn-settlement
+2026-12-02|liverpool|sunderland,2627,2026-12-02,EPL,Liverpool,Sunderland,2,1,3,H,OVER,Y,-1.5,AWAY_WIN,1.3,5.51,9.25,1.55,2.37,1.82,1.92,espn-settlement
+2026-12-02|manchester city|leeds united,2627,2026-12-02,EPL,Man City,Leeds,2,0,2,H,UNDER,N,-1.0,HOME_WIN,1.63,4.14,4.75,1.56,2.34,2.02,1.73,espn-settlement
+2026-12-02|newcastle united|manchester united,2627,2026-12-02,EPL,Newcastle,Man United,2,1,3,H,OVER,Y,-0.25,HOME_WIN,2.26,3.8,2.77,1.45,2.62,1.97,1.78,espn-settlement
+2026-12-03|tottenham hotspur|fulham,2627,2026-12-03,EPL,Tottenham,Fulham,1,1,2,D,UNDER,Y,-0.75,AWAY_WIN,1.71,3.79,4.5,1.73,2.03,1.89,1.86,espn-settlement
+2026-12-05|aston villa|crystal palace,2627,2026-12-05,EPL,Aston Villa,Crystal Palace,3,3,6,D,OVER,Y,-0.75,AWAY_WIN,1.67,4.09,4.58,1.55,2.36,1.8,1.94,espn-settlement
+2026-12-05|bournemouth|hull city,2627,2026-12-05,EPL,Bournemouth,Hull,0,2,2,A,UNDER,N,-1.25,AWAY_WIN,1.38,4.92,7.28,1.59,2.25,1.8,1.94,espn-settlement
+2026-12-05|brentford|manchester city,2627,2026-12-05,EPL,Brentford,Man City,1,1,2,D,UNDER,Y,0.5,HOME_WIN,3.28,3.87,2.0,1.5,2.48,1.79,1.94,espn-settlement
+2026-12-05|chelsea|liverpool,2627,2026-12-05,EPL,Chelsea,Liverpool,3,0,3,H,OVER,N,0.5,HOME_WIN,3.26,3.79,2.03,1.48,2.56,1.77,1.99,espn-settlement
+2026-12-05|leeds united|ipswich town,2627,2026-12-05,EPL,Leeds,Ipswich,2,1,3,H,OVER,Y,-1.25,AWAY_HALF_WIN,1.44,4.62,6.57,1.67,2.12,1.94,1.79,espn-settlement
+2026-12-05|manchester united|coventry city,2627,2026-12-05,EPL,Man United,Coventry,3,1,4,H,OVER,Y,-1.0,HOME_WIN,1.52,4.53,5.48,1.45,2.63,1.78,1.97,espn-settlement
+2026-12-05|nottingham forest|brighton and hove albion,2627,2026-12-05,EPL,Nott'm Forest,Brighton,0,0,0,D,UNDER,N,0.25,HOME_HALF_WIN,2.86,3.38,2.39,1.82,1.92,1.74,2.02,espn-settlement
+2026-12-06|everton|fulham,2627,2026-12-06,EPL,Everton,Fulham,2,2,4,D,OVER,Y,-0.25,AWAY_HALF_WIN,2.31,3.31,3.02,1.89,1.85,1.96,1.79,espn-settlement
+2026-12-06|newcastle united|sunderland,2627,2026-12-06,EPL,Newcastle,Sunderland,0,1,1,A,UNDER,N,-0.5,AWAY_WIN,1.76,3.74,4.35,1.78,1.96,1.73,2.03,espn-settlement
+2026-12-06|tottenham hotspur|arsenal,2627,2026-12-06,EPL,Tottenham,Arsenal,1,1,2,D,UNDER,Y,0.5,HOME_WIN,3.83,3.46,1.94,1.84,1.89,1.82,1.9,espn-settlement
+2026-12-12|fulham|brentford,2627,2026-12-12,EPL,Fulham,Brentford,0,2,2,A,UNDER,N,0.25,AWAY_WIN,3.01,3.48,2.25,1.71,2.06,1.82,1.92,espn-settlement
+2026-12-12|ipswich town|newcastle united,2627,2026-12-12,EPL,Ipswich,Newcastle,0,3,3,A,OVER,N,0.5,AWAY_WIN,3.51,3.57,2.0,1.66,2.14,1.79,1.96,espn-settlement
+2026-12-12|liverpool|leeds united,2627,2026-12-12,EPL,Liverpool,Leeds,0,0,0,D,UNDER,N,-0.5,AWAY_WIN,1.83,3.71,3.96,1.71,2.06,1.79,1.95,espn-settlement
+2026-12-12|manchester city|chelsea,2627,2026-12-12,EPL,Man City,Chelsea,3,3,6,D,OVER,Y,-1.0,AWAY_WIN,1.59,4.43,4.77,1.41,2.76,1.95,1.8,espn-settlement
+2026-12-13|arsenal|bournemouth,2627,2026-12-13,EPL,Arsenal,Bournemouth,4,1,5,H,OVER,Y,-1.0,HOME_WIN,1.58,4.03,5.42,1.75,2.01,1.99,1.77,espn-settlement
+2026-12-13|brighton and hove albion|everton,2627,2026-12-13,EPL,Brighton,Everton,2,1,3,H,OVER,Y,-0.75,HOME_HALF_WIN,1.69,3.92,4.6,1.68,2.11,1.85,1.89,espn-settlement
+2026-12-13|coventry city|aston villa,2627,2026-12-13,EPL,Coventry,Aston Villa,0,6,6,A,OVER,N,0.5,AWAY_WIN,3.63,3.56,1.96,1.61,2.23,1.81,1.92,espn-settlement
+2026-12-13|crystal palace|manchester united,2627,2026-12-13,EPL,Crystal Palace,Man United,2,1,3,H,OVER,Y,0.25,HOME_WIN,3.08,3.74,2.11,1.51,2.47,1.92,1.83,espn-settlement
+2026-12-13|sunderland|nottingham forest,2627,2026-12-13,EPL,Sunderland,Nott'm Forest,2,2,4,D,OVER,Y,0.25,HOME_HALF_WIN,3.68,3.11,2.12,2.32,1.56,1.99,1.77,espn-settlement
+2026-12-14|hull city|tottenham hotspur,2627,2026-12-14,EPL,Hull,Tottenham,2,0,2,H,UNDER,N,0.75,HOME_WIN,4.51,3.69,1.74,1.87,1.86,1.81,1.92,espn-settlement
