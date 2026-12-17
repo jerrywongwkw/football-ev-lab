@@ -73,17 +73,17 @@ def run_pipeline(
     if not matches and not use_mock and api_key.upper() == "MOCK":
         matches = fetch_hkjc_matches(use_mock=True)
         used_mock_fallback = True
+    is_mock_all = use_mock or used_mock_fallback
     sharp_map, sharp_meta = fetch_sharp_odds_with_meta(
         matches,
-        use_mock=is_mock_sharp,
+        use_mock=is_mock_all,
         now_utc=now_utc,
         force_sharp=force_sharp,
         cache_path=sharp_cache_path,
     )
-    is_mock_all = use_mock or used_mock_fallback
     consensus_map, free_diag = build_consensus_sharp_map(
         matches,
-        sharp_map if (not is_mock_sharp or is_mock_all) else {},
+        sharp_map,
         use_mock=is_mock_all,
     )
 
@@ -95,9 +95,19 @@ def run_pipeline(
         analysis["value_bets"], consensus_map, now_utc=now_utc
     )
     preserved = _load_preserved_sections(dashboard_path)
+    sharp_ah_matched_count = sum(
+        1
+        for m in analysis["matches"]
+        if m.get("fair_ah")
+        and any(
+            s in {"pinnacle", "mock_pinnacle", "odds_api"}
+            for s in (m.get("ah_ref_sources") or [])
+        )
+    )
     refresh_meta = {
         "hkjc_updated_at": now_iso,
         **sharp_meta,
+        "sharp_ah_matched_count": sharp_ah_matched_count,
         "free_sources": free_diag,
     }
     dashboard = {

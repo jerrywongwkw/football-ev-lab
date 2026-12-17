@@ -39,6 +39,7 @@ KALSHI_SERIES = [
 ]
 
 SOURCE_WEIGHTS = {
+    "pinnacle": 0.50,
     "odds_api": 0.50,
     "polymarket": 0.25,
     "kalshi": 0.15,
@@ -406,7 +407,8 @@ def build_consensus_sharp_map(
 
         oa = odds_api_map.get(mid)
         if oa:
-            raw_hits.append(("odds_api", oa))
+            oa_name = "pinnacle" if oa.get("source") == "pinnacle" else "odds_api"
+            raw_hits.append((oa_name, oa))
 
         for src_name, ev_pool in (
             ("polymarket", poly_evs),
@@ -475,7 +477,7 @@ def build_consensus_sharp_map(
             fair_probs_ou, ou_odds, ou_sources = _fuse_two_way(ou_entries, ("O", "U"))
             ref_ou = {"line": 2.5, **ou_odds}
 
-        hilo_choice = next((h["hilo"] for n, h in raw_hits if n == "odds_api" and h.get("hilo")), None)
+        hilo_choice = next((h["hilo"] for n, h in raw_hits if n in ("pinnacle", "odds_api") and h.get("hilo")), None)
         if hilo_choice is None:
             hilo_choice = next((h["hilo"] for _, h in raw_hits if h.get("hilo")), None)
 

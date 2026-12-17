@@ -41,8 +41,9 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           FORCE_SHARP: ${{ inputs.force_sharp || 'false' }}
-          SHARP_CACHE_TTL_HOURS: "4"
+          SHARP_CACHE_TTL_HOURS: "6"
           SHARP_MIN_CREDITS: "50"
+          SHARP_LEAGUES: "soccer_epl,soccer_spain_la_liga,soccer_germany_bundesliga"
         run: python -m src.mode1_odds.run_pipeline
 
       - name: Commit and push snapshots, cache, and dashboard JSON
