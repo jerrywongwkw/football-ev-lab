@@ -1,0 +1,52 @@
+{
+  "updated_at": "2026-12-17T14:24:33.630441+00:00",
+  "league": "EPL",
+  "history_matches": 1670,
+  "seasons": [
+    "2223",
+    "2324",
+    "2425",
+    "2526",
+    "2627"
+  ],
+  "fetch_warning": null,
+  "tree_backend": "lightgbm",
+  "dc_weight": 0.35,
+  "avg_temperature": 1.3273,
+  "folds_count": 7,
+  "oos_matches": 1290,
+  "oos_start_date": "2023-08-11",
+  "oos_end_date": "2026-12-14",
+  "metrics": {
+    "model_a_dc": {
+      "log_loss": 1.0257,
+      "brier_score": 0.6127,
+      "sim_bets": 1180,
+      "sim_roi_pct": -6.6
+    },
+    "model_b_tree": {
+      "log_loss": 1.0379,
+      "brier_score": 0.6188,
+      "sim_bets": 1222,
+      "sim_roi_pct": -7.69
+    },
+    "ensemble_raw": {
+      "log_loss": 1.0074,
+      "brier_score": 0.6014,
+      "sim_bets": 1180,
+      "sim_roi_pct": -6.63
+    },
+    "ensemble_calibrated": {
+      "log_loss": 1.0032,
+      "brier_score": 0.5995,
+      "sim_bets": 1192,
+      "sim_roi_pct": -8.8
+    },
+    "market_baseline": {
+      "log_loss": 0.9698,
+      "brier_score": 0.577,
+      "sim_bets": 0,
+      "sim_roi_pct": 0.0
+    }
+  }
+}

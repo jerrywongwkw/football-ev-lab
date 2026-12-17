@@ -3,4 +3,6 @@ curl_cffi
 pandas
 numpy
 scipy
+scikit-learn
+lightgbm
 pytest

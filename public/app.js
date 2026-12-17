@@ -297,6 +297,7 @@
   }
 
   function renderMode2Players() {
+    if (!els.m2PlayersBody) return;
     const epl = (state.data && state.data.mode2 && state.data.mode2.epl) || null;
     const players = (epl && epl.top_players) || [];
     const pos = state.mode2Pos;
@@ -339,6 +340,7 @@
   }
 
   function renderMode2(data) {
+    if (!els.m2Updated || !els.m2PredictionsBody || !els.m2TeamsBody) return;
     const m2 = data.mode2 || null;
     const epl = (m2 && m2.epl) || null;
     if (!m2 || !epl) {
@@ -471,7 +473,11 @@
       renderValueBets(data.value_bets || [], steamIds);
       populateLeagueFilter(data.matches || []);
       renderMatches();
-      renderMode2(data);
+      try {
+        renderMode2(data);
+      } catch (m2Err) {
+        showBanner(`模式 2 資料渲染失敗（${m2Err.message}），請重新整理或檢查資料格式。`, true);
+      }
     } catch (err) {
       showBanner(`無法載入 dashboard_live.json（${err.message}）。請確認已執行管線或稍後重試。`, true);
     } finally {

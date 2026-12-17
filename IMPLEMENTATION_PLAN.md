@@ -43,18 +43,17 @@
 ## 3. Phase 3：模式 3（AI 自主預測與自我優化系統）
 
 ### 3.1 免費數據源與無洩漏原則
-- [ ] **歷史訓練集**：下載 `football-data.co.uk` 免費歷史 CSV（先用 `E0`，預留 `D1` / `SP1`）。
-- [ ] **跨模式特徵**：整合 Mode 1 變盤／去水隱含機率特徵 + Mode 2 首發攻防評分差。
-- [ ] **Walk-Forward 時間序列切分**：嚴格依時間滾動切分訓練與驗證，禁止數據洩漏或隨機 K-Fold。
+- [x] **歷史訓練集**：下載 `football-data.co.uk` 免費歷史 CSV（先用 `E0`，預留 `D1` / `SP1`）。
+- [x] **跨模式特徵**：整合 Mode 1 變盤／去水隱含機率特徵 + Mode 2 首發攻防評分差。
+- [x] **Walk-Forward 時間序列切分**：嚴格依時間滾動切分訓練與驗證，禁止數據洩漏或隨機 K-Fold。
 
 ### 3.2 核心模組與自動閉環
-- [ ] `src/mode3_ai/dataset_builder.py`：清洗 `football-data.co.uk` CSV（`E0` 起步）與建構時間序列特徵表。
-- [ ] `src/mode3_ai/base_models.py`：異質基模型（Dixon-Coles + LightGBM/XGBoost）。
-- [ ] `src/mode3_ai/calibrator.py`：溫度校準（Temperature Scaling）與 `Log Loss / Brier Score` 評估。
-- [ ] `src/mode3_ai/backtest.py`：滾動回測引擎，統計樣本外 `Log Loss / Brier Score / CLV / ROI`。
+- [x] `src/mode3_ai/history_loader.py`：清洗 `football-data.co.uk` CSV（`E0` 起步，近 5 季）並快取至 `data/history/matches_epl.csv`。
+- [x] `src/mode3_ai/features_and_models.py`：賽前滾動無洩漏特徵、異質基模型（Dixon-Coles + LightGBM/sklearn）與 Temperature Scaling 校準及 Walk-Forward 回測。
+- [x] `src/mode3_ai/settlement.py` & `src/mode3_ai/run_mode3.py`：每日賽果結算（`Log Loss / Brier Score / CLV / ROI`）與輸出 `mode3_baseline.json` / `settlement_summary.json`。
 - [ ] `src/mode3_ai/optimizer.py`：指數衰減動態權重 + Optuna **Champion vs. Challenger 守門員**（Challenger 須於樣本外同時擊敗現役模型的 Log Loss 與模擬 ROI 才自動升級，並記錄至 `data/history/ai_evolution_log.json`）。
-- [ ] `src/mode3_ai/run_mode3.py` 與 `tests/test_mode3_pipeline.py`：每日推論與無洩漏／校準／守門員單元測試。
-- [ ] `.github/workflows/daily_settlement.yml`：每日自動結算前日賽果並更新 `Log Loss / Brier Score / CLV / ROI`。
+- [x] `tests/test_mode3_pipeline.py`：無時間洩漏、溫度校準與結算／防覆蓋單元測試。
+- [x] `.github/workflows/daily_settlement.yml`：每日自動結算前日賽果並更新 `Log Loss / Brier Score / CLV / ROI`。
 - [ ] `.github/workflows/mode3_self_optimize.yml`：每週自動執行動態權重調整與 Optuna Champion/Challenger 升級守門。
 
 ---
@@ -78,7 +77,7 @@
   - 驗收：`pytest`（含 `test_mode2_ratings.py`）全數通過；FPL + xG Stat 雙源對齊與 ESPN 抓取無崩潰並產出 `data/history/player_ratings_epl.json`。
 - [x] **Phase 2B（Mode 2 前端分頁與排程）**
   - 驗收：`.github/workflows/mode2_player_ratings.yml` 就緒；`dashboard_live.json` 含 `mode2.epl` 且總大小 `< 150 KB`，前端正確渲染英超球員評分與預留聯賽槽位。
-- [ ] **Phase 3A（Mode 3 英超歷史回測與自動結算）**
+- [x] **Phase 3A（Mode 3 英超歷史回測與自動結算）**
   - 驗收：`pytest`（`test_mode3_pipeline.py`）驗證無時間洩漏與溫度校準有效；`E0` 歷史 Walk-Forward 回測輸出完整 `Log Loss / Brier Score / CLV / ROI`，`daily_settlement.yml` 就緒。
 - [ ] **Phase 3B（自我優化閉環與三模式共振前端）**
   - 驗收：Champion/Challenger 守門員測試通過並寫入 `ai_evolution_log.json`；`mode3_self_optimize.yml` 與三模式共振前端解鎖完成，單檔 `dashboard_live.json < 150 KB`。

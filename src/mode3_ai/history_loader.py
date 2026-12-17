@@ -1,0 +1,232 @@
+"""Historical match & closing odds loader (football-data.co.uk)."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta
+import io
+import logging
+from pathlib import Path
+import time
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import requests
+
+from src.common.leagues_config import get_league_config
+
+logger = logging.getLogger(__name__)
+
+SEASONS = ["2223", "2324", "2425", "2526", "2627"]
+BASE_URL = "https://www.football-data.co.uk/mmz4281"
+HISTORY_DIR = Path("data/history")
+
+_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; FootballEVLab/1.0)"}
+
+
+def _pick_first_numeric(df: pd.DataFrame, candidates: list[str]) -> pd.Series:
+    out = pd.Series(np.nan, index=df.index, dtype=float)
+    for col in candidates:
+        if col in df.columns:
+            vals = pd.to_numeric(df[col], errors="coerce")
+            out = out.fillna(vals)
+    return out
+
+
+def _parse_dates(series: pd.Series) -> pd.Series:
+    s = series.astype(str).str.strip()
+    d1 = pd.to_datetime(s, format="%d/%m/%Y", errors="coerce")
+    d2 = pd.to_datetime(s, format="%d/%m/%y", errors="coerce")
+    d3 = pd.to_datetime(s, format="%Y-%m-%d", errors="coerce")
+    return d1.fillna(d2).fillna(d3)
+
+
+def normalize_football_data_df(raw: pd.DataFrame, season: str) -> pd.DataFrame:
+    """Normalize raw football-data.co.uk CSV columns into unified schema."""
+    if raw.empty or not {"Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "FTR"} <= set(raw.columns):
+        return pd.DataFrame()
+
+    df = raw.copy()
+    df["date_dt"] = _parse_dates(df["Date"])
+    df["fthg"] = pd.to_numeric(df["FTHG"], errors="coerce")
+    df["ftag"] = pd.to_numeric(df["FTAG"], errors="coerce")
+    df["ftr"] = df["FTR"].astype(str).str.strip().str.upper()
+
+    df = df.dropna(subset=["date_dt", "fthg", "ftag"])
+    df = df[df["ftr"].isin(["H", "D", "A"])].copy()
+    if df.empty:
+        return pd.DataFrame()
+
+    open_h = _pick_first_numeric(df, ["PSH", "B365H", "AvgH"])
+    open_d = _pick_first_numeric(df, ["PSD", "B365D", "AvgD"])
+    open_a = _pick_first_numeric(df, ["PSA", "B365A", "AvgA"])
+
+    close_h = _pick_first_numeric(df, ["PSCH", "B365CH", "AvgCH"]).fillna(open_h)
+    close_d = _pick_first_numeric(df, ["PSCD", "B365CD", "AvgCD"]).fillna(open_d)
+    close_a = _pick_first_numeric(df, ["PSCA", "B365CA", "AvgCA"]).fillna(open_a)
+
+    close_o25 = _pick_first_numeric(df, ["PC>2.5", "P>2.5", "B365C>2.5", "B365>2.5", "AvgC>2.5"])
+    close_u25 = _pick_first_numeric(df, ["PC<2.5", "P<2.5", "B365C<2.5", "B365<2.5", "AvgC<2.5"])
+
+    out = pd.DataFrame(
+        {
+            "season": season,
+            "date": df["date_dt"].dt.strftime("%Y-%m-%d"),
+            "home_team": df["HomeTeam"].astype(str).str.strip(),
+            "away_team": df["AwayTeam"].astype(str).str.strip(),
+            "fthg": df["fthg"].astype(int),
+            "ftag": df["ftag"].astype(int),
+            "ftr": df["ftr"],
+            "open_h": open_h.round(3),
+            "open_d": open_d.round(3),
+            "open_a": open_a.round(3),
+            "close_h": close_h.round(3),
+            "close_d": close_d.round(3),
+            "close_a": close_a.round(3),
+            "close_o25": close_o25.round(3),
+            "close_u25": close_u25.round(3),
+        }
+    )
+    out = out.dropna(subset=["open_h", "open_d", "open_a", "close_h", "close_d", "close_a"])
+    return out
+
+
+def get_mock_history_df(n_matches: int = 240) -> pd.DataFrame:
+    """Generate deterministic chronological mock match history for tests/--mock."""
+    rng = np.random.default_rng(42)
+    teams = [
+        "Arsenal",
+        "Man City",
+        "Liverpool",
+        "Chelsea",
+        "Newcastle",
+        "Aston Villa",
+        "Tottenham",
+        "Brighton",
+        "Man United",
+        "West Ham",
+    ]
+    strength = {t: 1.0 - idx * 0.08 for idx, t in enumerate(teams)}
+    start = datetime(2024, 8, 15)
+    rows: list[dict[str, Any]] = []
+
+    for i in range(n_matches):
+        h_idx = i % len(teams)
+        a_idx = (i + 1 + (i // len(teams)) % (len(teams) - 1)) % len(teams)
+        ht, at = teams[h_idx], teams[a_idx]
+        dt = start + timedelta(days=(i // 5) * 7)
+
+        lam_h = max(0.5, 1.35 * (1.1 + strength[ht] - strength[at] * 0.6))
+        lam_a = max(0.4, 1.15 * (1.0 + strength[at] - strength[ht] * 0.6))
+        fthg = int(rng.poisson(lam_h))
+        ftag = int(rng.poisson(lam_a))
+        ftr = "H" if fthg > ftag else ("D" if fthg == ftag else "A")
+
+        # True-ish odds + 4% overround
+        p_h = min(0.75, max(0.15, 0.42 + 0.25 * (strength[ht] - strength[at])))
+        p_d = 0.26
+        p_a = max(0.10, 1.0 - p_h - p_d)
+        oh = round(1.0 / (p_h * 1.04), 2)
+        od = round(1.0 / (p_d * 1.04), 2)
+        oa = round(1.0 / (p_a * 1.04), 2)
+        ch = round(max(1.15, oh * float(rng.uniform(0.95, 1.05))), 2)
+        cd = round(max(1.50, od * float(rng.uniform(0.96, 1.04))), 2)
+        ca = round(max(1.15, oa * float(rng.uniform(0.95, 1.05))), 2)
+
+        rows.append(
+            {
+                "season": "2425" if i < 120 else "2526",
+                "date": dt.strftime("%Y-%m-%d"),
+                "home_team": ht,
+                "away_team": at,
+                "fthg": fthg,
+                "ftag": ftag,
+                "ftr": ftr,
+                "open_h": oh,
+                "open_d": od,
+                "open_a": oa,
+                "close_h": ch,
+                "close_d": cd,
+                "close_a": ca,
+                "close_o25": 1.88,
+                "close_u25": 1.98,
+            }
+        )
+
+    return pd.DataFrame(rows).sort_values("date").reset_index(drop=True)
+
+
+def load_or_fetch_history(
+    league_code: str = "EPL",
+    seasons: list[str] | None = None,
+    use_mock: bool = False,
+    history_dir: Path = HISTORY_DIR,
+) -> tuple[pd.DataFrame, str | None]:
+    """Fetch football-data.co.uk seasons and cache to data/history/matches_{league}.csv.
+
+    Never overwrites an existing valid cache with an empty DataFrame on network failure.
+    """
+    cfg = get_league_config(league_code)
+    fd_code = cfg["football_data"]
+    cache_path = history_dir / f"matches_{league_code.lower()}.csv"
+
+    if use_mock:
+        df_mock = get_mock_history_df()
+        return df_mock, None
+
+    target_seasons = seasons or SEASONS
+    frames: list[pd.DataFrame] = []
+    errors: list[str] = []
+
+    for idx, season in enumerate(target_seasons):
+        if idx > 0:
+            time.sleep(0.4)
+        url = f"{BASE_URL}/{season}/{fd_code}.csv"
+        try:
+            resp = requests.get(url, headers=_HEADERS, timeout=20)
+            resp.raise_for_status()
+            text = resp.content.decode("utf-8-sig", errors="replace")
+            raw = pd.read_csv(io.StringIO(text))
+            norm = normalize_football_data_df(raw, season)
+            if not norm.empty:
+                frames.append(norm)
+        except Exception as exc:  # noqa: BLE001
+            err = f"Season {season} ({url}): {exc}"
+            logger.warning(err)
+            errors.append(err)
+
+    if frames:
+        merged = (
+            pd.concat(frames, ignore_index=True)
+            .drop_duplicates(subset=["date", "home_team", "away_team"], keep="last")
+            .sort_values(["date", "home_team"])
+            .reset_index(drop=True)
+        )
+        history_dir.mkdir(parents=True, exist_ok=True)
+        merged.to_csv(cache_path, index=False, encoding="utf-8")
+        return merged, ("; ".join(errors) if errors else None)
+
+    if cache_path.exists():
+        try:
+            cached = pd.read_csv(cache_path)
+            if not cached.empty:
+                return cached, f"Network failed, loaded cached CSV ({'; '.join(errors)})"
+        except Exception:  # noqa: BLE001
+            pass
+
+    return pd.DataFrame(), "; ".join(errors) or "No historical data fetched."
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Fetch football-data.co.uk history.")
+    parser.add_argument("--league", default="EPL")
+    parser.add_argument("--mock", action="store_true")
+    args = parser.parse_args()
+    df, err = load_or_fetch_history(args.league, use_mock=args.mock)
+    seasons_found = sorted(df["season"].astype(str).unique().tolist()) if not df.empty else []
+    print(f"Loaded {len(df)} matches for {args.league}, seasons={seasons_found}, err={err}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,13 @@
+{
+  "updated_at": "2026-12-17T14:24:37.041293+00:00",
+  "total_signals": 0,
+  "settled_bets": 0,
+  "newly_settled": 0,
+  "wins": 0,
+  "win_rate_pct": 0.0,
+  "total_pnl_units": 0,
+  "roi_pct": 0.0,
+  "avg_clv_pct": 0.0,
+  "log_loss": null,
+  "brier_score": null
+}
