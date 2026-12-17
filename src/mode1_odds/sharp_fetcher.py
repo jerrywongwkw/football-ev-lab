@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import json
 import logging
 import os
+from pathlib import Path
 from typing import Any
 
 import requests
@@ -14,6 +16,9 @@ from src.mode1_odds.team_matcher import match_api_event
 logger = logging.getLogger(__name__)
 
 ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports"
+SHARP_CACHE_PATH = Path("data/history/sharp_odds_cache.json")
+DEFAULT_CACHE_TTL_HOURS = 4.0
+DEFAULT_MIN_CREDITS = 50
 
 TARGET_LEAGUE_KEYS = {
     "EPL": "soccer_epl",
@@ -123,25 +128,112 @@ def _extract_pinnacle_markets(event: dict[str, Any]) -> dict[str, Any] | None:
     return {"source": "pinnacle", "had": had, "hilo": hilo}
 
 
-def fetch_sharp_odds(
+def _load_sharp_cache(cache_path: Path) -> dict[str, Any]:
+    if not cache_path.exists():
+        return {}
+    try:
+        data = json.loads(cache_path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_sharp_cache(cache_path: Path, payload: dict[str, Any]) -> None:
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+
+def _parse_int_header(headers: Any, key: str) -> int | None:
+    if not headers:
+        return None
+    for k, v in headers.items():
+        if str(k).lower() == key.lower():
+            try:
+                return int(float(v))
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
+def fetch_sharp_odds_with_meta(
     matches: list[dict[str, Any]],
     use_mock: bool = False,
     now_utc: datetime | None = None,
-) -> dict[str, dict[str, Any]]:
-    """Fetch sharp (Pinnacle) odds for eligible matches.
+    force_sharp: bool = False,
+    cache_path: Path = SHARP_CACHE_PATH,
+    ttl_hours: float | None = None,
+    min_credits: int | None = None,
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+    """Fetch sharp (Pinnacle) odds with TTL cache and remaining-credits circuit breaker.
 
-    Returns mock Pinnacle odds when ODDS_API_KEY is empty or 'MOCK'.
-    In live mode, only calls The Odds API for target leagues with at least one
-    match inside the 2h or 30m pre-kickoff window.
+    Returns (sharp_map, refresh_meta).
     """
-    api_key = os.getenv("ODDS_API_KEY", "").strip()
-    if use_mock or not api_key or api_key.upper() == "MOCK":
-        return _get_mock_sharp_odds(matches)
-
     now = now_utc or datetime.now(timezone.utc)
+    now_iso = now.isoformat()
+    api_key = os.getenv("ODDS_API_KEY", "").strip()
+
+    if ttl_hours is None:
+        try:
+            ttl_hours = float(os.getenv("SHARP_CACHE_TTL_HOURS", str(DEFAULT_CACHE_TTL_HOURS)))
+        except ValueError:
+            ttl_hours = DEFAULT_CACHE_TTL_HOURS
+    if min_credits is None:
+        try:
+            min_credits = int(os.getenv("SHARP_MIN_CREDITS", str(DEFAULT_MIN_CREDITS)))
+        except ValueError:
+            min_credits = DEFAULT_MIN_CREDITS
+
+    if use_mock or not api_key or api_key.upper() == "MOCK":
+        return _get_mock_sharp_odds(matches), {
+            "sharp_updated_at": now_iso,
+            "sharp_cache_reused": False,
+            "sharp_remaining_credits": None,
+            "sharp_skip_reason": "mock",
+        }
+
+    cache = _load_sharp_cache(cache_path)
+    cached_odds: dict[str, dict[str, Any]] = cache.get("odds_by_match") or {}
+    cached_fetched_at = cache.get("fetched_at")
+    cached_remaining = cache.get("remaining_credits")
+
+    if not force_sharp and cached_fetched_at:
+        try:
+            last_dt = datetime.fromisoformat(str(cached_fetched_at).replace("Z", "+00:00"))
+            if last_dt.tzinfo is None:
+                last_dt = last_dt.replace(tzinfo=timezone.utc)
+            age_hours = (now - last_dt).total_seconds() / 3600.0
+            if age_hours < ttl_hours:
+                return (
+                    {m["match_id"]: cached_odds[m["match_id"]] for m in matches if m["match_id"] in cached_odds},
+                    {
+                        "sharp_updated_at": cached_fetched_at,
+                        "sharp_cache_reused": True,
+                        "sharp_remaining_credits": cached_remaining,
+                        "sharp_skip_reason": "ttl_valid",
+                    },
+                )
+        except ValueError:
+            pass
+
+    if (
+        not force_sharp
+        and cached_remaining is not None
+        and int(cached_remaining) < min_credits
+    ):
+        return (
+            {m["match_id"]: cached_odds[m["match_id"]] for m in matches if m["match_id"] in cached_odds},
+            {
+                "sharp_updated_at": cached_fetched_at,
+                "sharp_cache_reused": True,
+                "sharp_remaining_credits": int(cached_remaining),
+                "sharp_skip_reason": "low_credits",
+            },
+        )
+
     leagues_needed: set[str] = set()
     eligible_matches: list[dict[str, Any]] = []
-
     for m in matches:
         sport_key = TARGET_LEAGUE_KEYS.get(m.get("league", ""))
         if sport_key and is_within_fetch_window(m.get("kickoff_utc", ""), now):
@@ -149,9 +241,21 @@ def fetch_sharp_odds(
             eligible_matches.append(m)
 
     if not leagues_needed:
-        return {}
+        return (
+            {m["match_id"]: cached_odds[m["match_id"]] for m in matches if m["match_id"] in cached_odds},
+            {
+                "sharp_updated_at": cached_fetched_at,
+                "sharp_cache_reused": bool(cached_odds),
+                "sharp_remaining_credits": cached_remaining,
+                "sharp_skip_reason": "outside_window",
+            },
+        )
 
     events_by_sport: dict[str, list[dict[str, Any]]] = {}
+    latest_remaining = cached_remaining
+    latest_used = cache.get("used_credits")
+    api_called = False
+
     for sport_key in sorted(leagues_needed):
         url = f"{ODDS_API_BASE}/{sport_key}/odds"
         params = {
@@ -163,6 +267,13 @@ def fetch_sharp_odds(
         }
         try:
             resp = requests.get(url, params=params, timeout=15)
+            api_called = True
+            rem = _parse_int_header(resp.headers, "x-requests-remaining")
+            used = _parse_int_header(resp.headers, "x-requests-used")
+            if rem is not None:
+                latest_remaining = rem
+            if used is not None:
+                latest_used = used
             resp.raise_for_status()
             events_by_sport[sport_key] = resp.json()
         except (requests.RequestException, ValueError) as exc:
@@ -177,4 +288,44 @@ def fetch_sharp_odds(
             parsed = _extract_pinnacle_markets(ev)
             if parsed:
                 sharp_map[m["match_id"]] = parsed
+
+    merged_cache_odds = {**cached_odds, **sharp_map}
+    # Keep cache compact by retaining only current matches
+    active_ids = {m["match_id"] for m in matches}
+    trimmed_cache = {mid: val for mid, val in merged_cache_odds.items() if mid in active_ids}
+    updated_ts = now_iso if api_called else cached_fetched_at
+
+    if api_called:
+        _save_sharp_cache(
+            cache_path,
+            {
+                "fetched_at": updated_ts,
+                "remaining_credits": latest_remaining,
+                "used_credits": latest_used,
+                "odds_by_match": trimmed_cache,
+            },
+        )
+
+    final_map = {m["match_id"]: trimmed_cache[m["match_id"]] for m in matches if m["match_id"] in trimmed_cache}
+    return final_map, {
+        "sharp_updated_at": updated_ts,
+        "sharp_cache_reused": False,
+        "sharp_remaining_credits": latest_remaining,
+        "sharp_skip_reason": None,
+    }
+
+
+def fetch_sharp_odds(
+    matches: list[dict[str, Any]],
+    use_mock: bool = False,
+    now_utc: datetime | None = None,
+    force_sharp: bool = False,
+) -> dict[str, dict[str, Any]]:
+    """Backward-compatible wrapper returning only sharp_map."""
+    sharp_map, _ = fetch_sharp_odds_with_meta(
+        matches,
+        use_mock=use_mock,
+        now_utc=now_utc,
+        force_sharp=force_sharp,
+    )
     return sharp_map

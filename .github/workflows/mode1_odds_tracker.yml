@@ -2,8 +2,14 @@ name: Mode 1 Odds Tracker
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
+    inputs:
+      force_sharp:
+        description: '強制更新外圍盤口（耗 credits）'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,13 +40,19 @@ jobs:
       - name: Run Mode 1 Odds Pipeline
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          FORCE_SHARP: ${{ inputs.force_sharp || 'false' }}
+          SHARP_CACHE_TTL_HOURS: "4"
+          SHARP_MIN_CREDITS: "50"
         run: python -m src.mode1_odds.run_pipeline
 
-      - name: Commit and push snapshots and dashboard JSON
+      - name: Commit and push snapshots, cache, and dashboard JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/snapshots/ public/data/dashboard_live.json
+          if [ -f data/history/sharp_odds_cache.json ]; then
+            git add data/history/sharp_odds_cache.json
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: update odds snapshots and dashboard_live.json"
             git pull --rebase origin main

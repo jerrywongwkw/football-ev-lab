@@ -9,10 +9,23 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
   <!-- Top Navigation -->
   <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 flex-wrap">
         <span class="font-mono font-bold text-emerald-400 tracking-tight text-base">FOOTBALL EV LAB</span>
         <span id="mode-badge" class="hidden text-xs font-mono px-2 py-0.5 rounded border"></span>
+        <button id="top-refresh-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-100 transition-colors disabled:opacity-50">
+          <svg id="top-refresh-spinner" class="hidden animate-spin h-3.5 w-3.5 text-emerald-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <span id="top-refresh-label">手動更新</span>
+        </button>
+        <button id="cloud-dispatch-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-medium text-emerald-300 transition-colors disabled:opacity-50">
+          觸發雲端重抓
+        </button>
+        <button id="settings-btn" type="button" title="雲端更新設定" class="px-2 py-1 rounded bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300">
+          ⚙️
+        </button>
       </div>
       <nav class="flex items-center gap-2 text-xs sm:text-sm overflow-x-auto">
         <button type="button" data-tab="mode1" class="tab-btn px-3 py-1.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-medium whitespace-nowrap">
@@ -29,6 +42,11 @@
   </header>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Lightweight Refresh Toast -->
+    <div id="refresh-toast" class="hidden rounded-lg border border-slate-800 bg-slate-900/90 px-4 py-2 text-xs font-mono text-slate-300 flex items-center justify-between gap-2">
+      <span id="refresh-toast-text"></span>
+      <button id="refresh-toast-close" type="button" class="text-slate-500 hover:text-slate-200">✕</button>
+    </div>
     <!-- Mode 1 View -->
     <section id="panel-mode1" class="space-y-6">
       <!-- Summary Bar -->
@@ -246,6 +264,38 @@
     </section>
   </main>
 
-  <script src="./app.js?v=20261217b"></script>
+  <!-- Settings Modal (PAT stored strictly in localStorage) -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-slate-100">⚙️ 雲端觸發設定（純靜態安全方案）</h3>
+        <button id="settings-close-btn" type="button" class="text-slate-400 hover:text-slate-100 text-sm">✕</button>
+      </div>
+      <div class="space-y-2">
+        <label for="pat-input" class="block text-xs text-slate-300">GitHub Fine-Grained PAT（需含 Actions: Write 權限）</label>
+        <input id="pat-input" type="password" autocomplete="off" placeholder="github_pat_..." class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-xs font-mono text-slate-100 focus:outline-none focus:border-emerald-500" />
+        <p class="text-[11px] text-amber-300/90">僅存於本機瀏覽器 localStorage，不會上傳或寫入程式碼。</p>
+      </div>
+      <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+        <input id="force-sharp-checkbox" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-emerald-500" />
+        預設強制更新外圍盤口（耗 credits）
+      </label>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+        <a href="https://github.com/jerrywongwkw/football-ev-lab/actions/workflows/mode1_odds_tracker.yml" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400 hover:underline">
+          開啟 GitHub Actions ↗
+        </a>
+        <div class="flex items-center gap-2">
+          <button id="pat-clear-btn" type="button" class="px-3 py-1.5 rounded border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">
+            清除
+          </button>
+          <button id="pat-save-btn" type="button" class="px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-xs font-medium text-white">
+            儲存設定
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=20261217d"></script>
 </body>
 </html>

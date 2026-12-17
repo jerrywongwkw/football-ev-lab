@@ -12,7 +12,7 @@ from typing import Any
 from src.mode1_odds.analyzer import analyze_matches, load_snapshots
 from src.mode1_odds.clv_tracker import update_signals_and_clv
 from src.mode1_odds.hkjc_fetcher import fetch_hkjc_matches
-from src.mode1_odds.sharp_fetcher import fetch_sharp_odds
+from src.mode1_odds.sharp_fetcher import SHARP_CACHE_PATH, fetch_sharp_odds_with_meta
 
 SNAPSHOTS_DIR = Path("data/snapshots")
 DASHBOARD_OUTPUT_PATH = Path("public/data/dashboard_live.json")
@@ -52,6 +52,8 @@ def run_pipeline(
     use_mock: bool = False,
     dashboard_path: Path = DASHBOARD_OUTPUT_PATH,
     snapshots_dir: Path = SNAPSHOTS_DIR,
+    force_sharp: bool | None = None,
+    sharp_cache_path: Path = SHARP_CACHE_PATH,
 ) -> dict[str, Any]:
     """Execute end-to-end Mode 1 pipeline and write public/data/dashboard_live.json."""
     now_utc = datetime.now(timezone.utc)
@@ -60,13 +62,21 @@ def run_pipeline(
 
     api_key = os.getenv("ODDS_API_KEY", "").strip()
     is_mock_sharp = use_mock or not api_key or api_key.upper() == "MOCK"
+    if force_sharp is None:
+        force_sharp = os.getenv("FORCE_SHARP", "").strip().lower() in {"1", "true", "yes"}
 
     matches = fetch_hkjc_matches(use_mock=use_mock)
     used_mock_fallback = False
     if not matches and not use_mock and api_key.upper() == "MOCK":
         matches = fetch_hkjc_matches(use_mock=True)
         used_mock_fallback = True
-    sharp_map = fetch_sharp_odds(matches, use_mock=is_mock_sharp, now_utc=now_utc)
+    sharp_map, sharp_meta = fetch_sharp_odds_with_meta(
+        matches,
+        use_mock=is_mock_sharp,
+        now_utc=now_utc,
+        force_sharp=force_sharp,
+        cache_path=sharp_cache_path,
+    )
 
     snapshot_path = snapshots_dir / f"{today_str}.json"
     history = _append_snapshot(snapshot_path, now_iso, matches)
@@ -77,9 +87,14 @@ def run_pipeline(
     )
     is_mock_mode = use_mock or is_mock_sharp or used_mock_fallback
     preserved = _load_preserved_sections(dashboard_path)
+    refresh_meta = {
+        "hkjc_updated_at": now_iso,
+        **sharp_meta,
+    }
     dashboard = {
         "updated_at": now_iso,
         "mode": "MOCK" if is_mock_mode else "LIVE",
+        "refresh_meta": refresh_meta,
         "clv_summary": clv_summary,
         **analysis,
         **preserved,
@@ -100,8 +115,16 @@ def main() -> None:
         action="store_true",
         help="Run with offline mock HKJC & Pinnacle data.",
     )
+    parser.add_argument(
+        "--force-sharp",
+        action="store_true",
+        help="Bypass sharp TTL cache and remaining-credits guard.",
+    )
     args = parser.parse_args()
-    result = run_pipeline(use_mock=args.mock)
+    result = run_pipeline(
+        use_mock=args.mock,
+        force_sharp=True if args.force_sharp else None,
+    )
     summary = result["summary"]
     print(
         f"Pipeline complete ({result['mode']}): "

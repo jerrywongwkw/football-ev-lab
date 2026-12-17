@@ -1,14 +1,35 @@
 (() => {
   "use strict";
 
+  const LS_PAT_KEY = "fel_gh_pat";
+  const LS_FORCE_KEY = "fel_force_sharp";
+  const LS_COOLDOWN_KEY = "fel_dispatch_cooldown_until";
+  const DISPATCH_URL =
+    "https://api.github.com/repos/jerrywongwkw/football-ev-lab/actions/workflows/mode1_odds_tracker.yml/dispatches";
+
   const state = {
     data: null,
     expandedIds: new Set(),
     mode2Pos: "ALL",
+    pollTimerId: null,
   };
 
   const els = {
     modeBadge: document.getElementById("mode-badge"),
+    topRefreshBtn: document.getElementById("top-refresh-btn"),
+    topRefreshSpinner: document.getElementById("top-refresh-spinner"),
+    topRefreshLabel: document.getElementById("top-refresh-label"),
+    cloudDispatchBtn: document.getElementById("cloud-dispatch-btn"),
+    settingsBtn: document.getElementById("settings-btn"),
+    settingsModal: document.getElementById("settings-modal"),
+    settingsCloseBtn: document.getElementById("settings-close-btn"),
+    patInput: document.getElementById("pat-input"),
+    forceSharpCheckbox: document.getElementById("force-sharp-checkbox"),
+    patSaveBtn: document.getElementById("pat-save-btn"),
+    patClearBtn: document.getElementById("pat-clear-btn"),
+    refreshToast: document.getElementById("refresh-toast"),
+    refreshToastText: document.getElementById("refresh-toast-text"),
+    refreshToastClose: document.getElementById("refresh-toast-close"),
     statUpdated: document.getElementById("stat-updated"),
     statTotal: document.getElementById("stat-total"),
     statValueCount: document.getElementById("stat-value-count"),
@@ -451,9 +472,161 @@
     });
   }
 
-  async function loadDashboard() {
-    els.reloadBtn.disabled = true;
-    els.reloadBtn.textContent = "載入中...";
+  function showRefreshToast(text, isWarning = false) {
+    if (!els.refreshToast || !els.refreshToastText) return;
+    els.refreshToastText.textContent = text;
+    els.refreshToast.className = isWarning
+      ? "rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-mono text-amber-200 flex items-center justify-between gap-2"
+      : "rounded-lg border border-slate-800 bg-slate-900/90 px-4 py-2 text-xs font-mono text-slate-300 flex items-center justify-between gap-2";
+    els.refreshToast.classList.remove("hidden");
+  }
+
+  function formatRefreshSummary(data) {
+    const timeStr = formatHKT(data.updated_at);
+    const meta = data.refresh_meta || {};
+    let sharpDesc = "外圍狀態未知";
+    if (meta.sharp_skip_reason === "mock") {
+      sharpDesc = "外圍模擬模式";
+    } else if (meta.sharp_cache_reused) {
+      const credits =
+        meta.sharp_remaining_credits != null
+          ? ` / 剩餘 ${meta.sharp_remaining_credits} credits`
+          : "";
+      sharpDesc = `外圍快取${credits}`;
+    } else if (meta.sharp_updated_at) {
+      const credits =
+        meta.sharp_remaining_credits != null
+          ? ` / 剩餘 ${meta.sharp_remaining_credits} credits`
+          : "";
+      sharpDesc = `外圍即時更新${credits}`;
+    }
+    return `已更新（HKT ${timeStr}）· ${sharpDesc}`;
+  }
+
+  function updateCloudControls() {
+    if (!els.cloudDispatchBtn) return;
+    const pat = (localStorage.getItem(LS_PAT_KEY) || "").trim();
+    els.cloudDispatchBtn.classList.toggle("hidden", !pat);
+    const until = Number(localStorage.getItem(LS_COOLDOWN_KEY) || 0);
+    const remainingSec = Math.ceil((until - Date.now()) / 1000);
+    if (remainingSec > 0) {
+      els.cloudDispatchBtn.disabled = true;
+      els.cloudDispatchBtn.textContent = `冷卻中 (${remainingSec}s)`;
+    } else {
+      els.cloudDispatchBtn.disabled = false;
+      els.cloudDispatchBtn.textContent = "觸發雲端重抓";
+    }
+  }
+
+  function setupCloudSettingsModal() {
+    if (!els.settingsBtn || !els.settingsModal) return;
+    els.settingsBtn.addEventListener("click", () => {
+      els.patInput.value = localStorage.getItem(LS_PAT_KEY) || "";
+      els.forceSharpCheckbox.checked = localStorage.getItem(LS_FORCE_KEY) === "true";
+      els.settingsModal.classList.remove("hidden");
+    });
+    const closeModal = () => els.settingsModal.classList.add("hidden");
+    els.settingsCloseBtn.addEventListener("click", closeModal);
+    els.settingsModal.addEventListener("click", (e) => {
+      if (e.target === els.settingsModal) closeModal();
+    });
+    els.patSaveBtn.addEventListener("click", () => {
+      const val = els.patInput.value.trim();
+      if (val) {
+        localStorage.setItem(LS_PAT_KEY, val);
+      } else {
+        localStorage.removeItem(LS_PAT_KEY);
+      }
+      localStorage.setItem(LS_FORCE_KEY, String(els.forceSharpCheckbox.checked));
+      updateCloudControls();
+      closeModal();
+      showRefreshToast(val ? "已於本機 localStorage 儲存雲端觸發設定。" : "已清除本機 PAT。");
+    });
+    els.patClearBtn.addEventListener("click", () => {
+      localStorage.removeItem(LS_PAT_KEY);
+      localStorage.removeItem(LS_FORCE_KEY);
+      els.patInput.value = "";
+      els.forceSharpCheckbox.checked = false;
+      updateCloudControls();
+      closeModal();
+      showRefreshToast("已清除本機瀏覽器內的 PAT 與設定。");
+    });
+    if (els.refreshToastClose) {
+      els.refreshToastClose.addEventListener("click", () => {
+        els.refreshToast.classList.add("hidden");
+      });
+    }
+  }
+
+  async function triggerCloudDispatch() {
+    const pat = (localStorage.getItem(LS_PAT_KEY) || "").trim();
+    if (!pat) return;
+    const until = Number(localStorage.getItem(LS_COOLDOWN_KEY) || 0);
+    if (Date.now() < until) {
+      updateCloudControls();
+      return;
+    }
+
+    const forceSharp = localStorage.getItem(LS_FORCE_KEY) === "true";
+    const prevUpdatedAt = state.data ? state.data.updated_at : null;
+    els.cloudDispatchBtn.disabled = true;
+    els.cloudDispatchBtn.textContent = "送出中...";
+
+    try {
+      const resp = await fetch(DISPATCH_URL, {
+        method: "POST",
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: `Bearer ${pat}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ref: "main",
+          inputs: { force_sharp: String(forceSharp) },
+        }),
+      });
+      if (resp.status !== 204) {
+        throw new Error(`GitHub API HTTP ${resp.status}`);
+      }
+
+      localStorage.setItem(LS_COOLDOWN_KEY, String(Date.now() + 60000));
+      updateCloudControls();
+      showRefreshToast("已送出雲端更新，約 60–90 秒完成，將自動輪詢最新資料...");
+
+      if (state.pollTimerId) clearInterval(state.pollTimerId);
+      let attempts = 0;
+      state.pollTimerId = setInterval(async () => {
+        attempts += 1;
+        updateCloudControls();
+        const latest = await loadDashboard(false);
+        if (latest && prevUpdatedAt && latest.updated_at !== prevUpdatedAt) {
+          clearInterval(state.pollTimerId);
+          state.pollTimerId = null;
+          showRefreshToast(`雲端更新完成！${formatRefreshSummary(latest)}`);
+          return;
+        }
+        if (attempts >= 12) {
+          clearInterval(state.pollTimerId);
+          state.pollTimerId = null;
+          showRefreshToast("雲端任務仍在排隊或無賠率變動，可稍後手動更新。", true);
+        }
+      }, 15000);
+    } catch (err) {
+      showRefreshToast(`雲端觸發失敗（${err.message}），請檢查 PAT 權限。`, true);
+      updateCloudControls();
+    }
+  }
+
+  async function loadDashboard(showToastOnDone = false) {
+    if (els.reloadBtn) {
+      els.reloadBtn.disabled = true;
+      els.reloadBtn.textContent = "載入中...";
+    }
+    if (els.topRefreshBtn) {
+      els.topRefreshBtn.disabled = true;
+      if (els.topRefreshSpinner) els.topRefreshSpinner.classList.remove("hidden");
+      if (els.topRefreshLabel) els.topRefreshLabel.textContent = "更新中...";
+    }
     hideBanner();
 
     try {
@@ -478,20 +651,36 @@
       } catch (m2Err) {
         showBanner(`模式 2 資料渲染失敗（${m2Err.message}），請重新整理或檢查資料格式。`, true);
       }
+      if (showToastOnDone) {
+        showRefreshToast(formatRefreshSummary(data));
+      }
+      return data;
     } catch (err) {
       showBanner(`無法載入 dashboard_live.json（${err.message}）。請確認已執行管線或稍後重試。`, true);
+      return null;
     } finally {
-      els.reloadBtn.disabled = false;
-      els.reloadBtn.textContent = "手動重新載入";
+      if (els.reloadBtn) {
+        els.reloadBtn.disabled = false;
+        els.reloadBtn.textContent = "手動重新載入";
+      }
+      if (els.topRefreshBtn) {
+        els.topRefreshBtn.disabled = false;
+        if (els.topRefreshSpinner) els.topRefreshSpinner.classList.add("hidden");
+        if (els.topRefreshLabel) els.topRefreshLabel.textContent = "手動更新";
+      }
     }
   }
 
   setupTabs();
   setupMode2Filters();
-  els.reloadBtn.addEventListener("click", loadDashboard);
+  setupCloudSettingsModal();
+  updateCloudControls();
+  if (els.reloadBtn) els.reloadBtn.addEventListener("click", () => loadDashboard(true));
+  if (els.topRefreshBtn) els.topRefreshBtn.addEventListener("click", () => loadDashboard(true));
+  if (els.cloudDispatchBtn) els.cloudDispatchBtn.addEventListener("click", triggerCloudDispatch);
   els.filterLeague.addEventListener("change", renderMatches);
   els.filterEv.addEventListener("change", renderMatches);
   els.filterSteam.addEventListener("change", renderMatches);
 
-  loadDashboard();
+  loadDashboard(false);
 })();
