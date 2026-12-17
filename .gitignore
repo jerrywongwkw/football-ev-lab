@@ -6,3 +6,4 @@ serviceAccountKey.json
 __pycache__/
 *.pyc
 .pytest_cache/
+data/history/proxy_cache/

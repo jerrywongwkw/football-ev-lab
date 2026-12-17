@@ -132,17 +132,26 @@
         </div>
       </section>
 
-      <!-- All Matches Monitor Table -->
+      <!-- All Matches Comparison Table -->
       <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
         <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">全部賽事監控表</h2>
-          <div class="flex flex-wrap items-center gap-3 text-xs">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">全場賠率對照（應有公平賠率 vs 馬會實際賠率）</h2>
+            <p class="text-xs text-slate-400 mt-0.5">以多源共識 Power 去水算出應有公平賠率，依最佳 EV% 由高至低排序</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <select id="filter-view" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-slate-200">
+              <option value="MATCHED">全部已配對</option>
+              <option value="ALL">全部馬會賽事</option>
+              <option value="POS_EV">僅正 EV (≥ 0%)</option>
+              <option value="NEAR_FAIR">接近公平 (≥ -3%)</option>
+            </select>
             <select id="filter-league" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-slate-200">
               <option value="ALL">全部聯賽</option>
             </select>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300">
               <input id="filter-ev" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-emerald-500" />
-              只看正 EV
+              只看推薦 (≥2.5%)
             </label>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300">
               <input id="filter-steam" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-amber-500" />
@@ -156,9 +165,10 @@
               <tr>
                 <th class="px-4 py-2.5">聯賽 / 開賽 (HKT)</th>
                 <th class="px-4 py-2.5">對賽隊伍</th>
-                <th class="px-4 py-2.5 text-center">馬會 HAD (主/和/客)</th>
-                <th class="px-4 py-2.5 text-center">馬會大小球</th>
-                <th class="px-4 py-2.5 text-center">狀態標籤</th>
+                <th class="px-3 py-2.5 text-center">主 (H) 馬會 vs 公平</th>
+                <th class="px-3 py-2.5 text-center">和 (D) 馬會 vs 公平</th>
+                <th class="px-3 py-2.5 text-center">客 (A) 馬會 vs 公平</th>
+                <th class="px-3 py-2.5 text-center">抽水% / 來源</th>
                 <th class="px-4 py-2.5 text-right">明細</th>
               </tr>
             </thead>
@@ -433,6 +443,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261217e"></script>
+  <script src="./app.js?v=20261217f"></script>
 </body>
 </html>

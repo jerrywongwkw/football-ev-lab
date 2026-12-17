@@ -39,6 +39,7 @@
     vbBadge: document.getElementById("vb-badge"),
     valueBetsBody: document.getElementById("value-bets-body"),
     matchesBody: document.getElementById("matches-body"),
+    filterView: document.getElementById("filter-view"),
     filterLeague: document.getElementById("filter-league"),
     filterEv: document.getElementById("filter-ev"),
     filterSteam: document.getElementById("filter-steam"),
@@ -199,36 +200,92 @@
     `;
   }
 
+  function formatFairCell(hkjcOdd, fairOdd, evPct, isBest) {
+    if (hkjcOdd == null) return '<span class="text-slate-600">--</span>';
+    const hkStr = Number(hkjcOdd).toFixed(2);
+    if (fairOdd == null || evPct == null) {
+      return `<div class="font-mono text-slate-200">${hkStr}</div><div class="text-[10px] font-mono text-slate-500">公平 --</div>`;
+    }
+    const ev = Number(evPct);
+    const evSign = ev > 0 ? "+" : "";
+    const evCls =
+      ev >= 0
+        ? "text-emerald-400 font-bold"
+        : ev >= -3.0
+        ? "text-amber-300"
+        : "text-rose-400/80";
+    const ringCls = isBest && ev >= 0 ? "bg-emerald-500/10 rounded px-1.5 py-0.5" : "";
+    return `
+      <div class="font-mono ${ringCls}">
+        <div class="text-slate-100">${hkStr} <span class="text-slate-500">/</span> <span class="text-sky-300">${Number(fairOdd).toFixed(2)}</span></div>
+        <div class="text-[11px] ${evCls}">${evSign}${ev.toFixed(2)}%</div>
+      </div>
+    `;
+  }
+
   function renderMatches() {
-    if (!state.data) return;
+    if (!state.data || !els.matchesBody) return;
     const matches = state.data.matches || [];
     const valueIds = new Set((state.data.value_bets || []).map((v) => v.match_id));
 
+    const viewMode = els.filterView ? els.filterView.value : "ALL";
     const league = els.filterLeague.value;
     const onlyEv = els.filterEv.checked;
     const onlySteam = els.filterSteam.checked;
 
     const filtered = matches.filter((m) => {
+      const hasFair = Boolean(m.fair_1x2);
+      const bestEv = m.best_ev_pct;
+      if (viewMode === "MATCHED" && !hasFair) return false;
+      if (viewMode === "POS_EV" && (bestEv == null || Number(bestEv) < 0.0)) return false;
+      if (viewMode === "NEAR_FAIR" && (bestEv == null || Number(bestEv) < -3.0)) return false;
       if (league !== "ALL" && m.league !== league) return false;
       if (onlyEv && !valueIds.has(m.match_id)) return false;
       if (onlySteam && !m.steam_alert) return false;
       return true;
     });
 
+    filtered.sort((a, b) => {
+      const aHas = a.best_ev_pct != null;
+      const bHas = b.best_ev_pct != null;
+      if (aHas && !bHas) return -1;
+      if (!aHas && bHas) return 1;
+      if (aHas && bHas) return Number(b.best_ev_pct) - Number(a.best_ev_pct);
+      return String(a.kickoff_utc || "").localeCompare(String(b.kickoff_utc || ""));
+    });
+
     if (!filtered.length) {
       els.matchesBody.innerHTML =
-        '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">無符合篩選條件的賽事</td></tr>';
+        '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">無符合篩選條件的賽事（可切換「全部馬會賽事」查看所有盤口）</td></tr>';
       return;
     }
 
+    const srcLabels = {
+      odds_api: "OddsAPI",
+      polymarket: "Poly",
+      kalshi: "Kalshi",
+      espn: "ESPN",
+      mock_pinnacle: "Mock",
+    };
+
     els.matchesBody.innerHTML = filtered
       .map((m) => {
-        const had = m.hkjc_had
-          ? `${Number(m.hkjc_had.H).toFixed(2)} / ${Number(m.hkjc_had.D).toFixed(2)} / ${Number(m.hkjc_had.A).toFixed(2)}`
-          : "--";
-        const hilo = m.hkjc_hilo
-          ? `[${m.hkjc_hilo.line}] ${Number(m.hkjc_hilo.O).toFixed(2)} / ${Number(m.hkjc_hilo.U).toFixed(2)}`
-          : "--";
+        const hk = m.hkjc_1x2 || m.hkjc_had || {};
+        const fair = m.fair_1x2 || {};
+        const ev = m.ev_1x2 || {};
+        const bestSide = m.best_side;
+
+        const marginText =
+          m.hkjc_margin_pct != null ? `水 ${Number(m.hkjc_margin_pct).toFixed(1)}%` : "--";
+        const srcs = m.ref_sources || [];
+        const srcHtml = srcs.length
+          ? srcs
+              .map(
+                (s) =>
+                  `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-sky-500/15 text-sky-300 border border-sky-500/30">${escapeHtml(srcLabels[s] || s)}</span>`
+              )
+              .join(" ")
+          : '<span class="text-[11px] text-slate-500">暫無外圍配對</span>';
 
         const badges = [];
         if (valueIds.has(m.match_id)) {
@@ -237,18 +294,19 @@
         if (m.steam_alert) {
           badges.push('<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40">STEAM</span>');
         }
-        const badgeHtml = badges.length ? badges.join(" ") : '<span class="text-slate-600 text-xs">--</span>';
 
         const isExpanded = state.expandedIds.has(m.match_id);
         const movHad = (m.movement && m.movement.had) || {};
         const movHilo = (m.movement && m.movement.hilo) || {};
         const probHad = (m.true_probs && m.true_probs.had) || {};
         const probHilo = (m.true_probs && m.true_probs.hilo) || {};
+        const hiloLine = m.hkjc_hilo ? `[${m.hkjc_hilo.line}] ${Number(m.hkjc_hilo.O).toFixed(2)} / ${Number(m.hkjc_hilo.U).toFixed(2)}` : "--";
+        const fairHiloLine = m.fair_hilo ? `公平 ${Number(m.fair_hilo.O).toFixed(2)} / ${Number(m.fair_hilo.U).toFixed(2)}` : "暫無外圍配對";
 
         const detailRow = isExpanded
           ? `
             <tr class="bg-slate-950/70">
-              <td colspan="6" class="px-4 py-3">
+              <td colspan="7" class="px-4 py-3">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div class="bg-slate-900/90 border border-slate-800 rounded p-3">
                     <div class="text-xs font-semibold text-slate-300 mb-2">主客和 (HAD) 賠率變動與去水機率</div>
@@ -257,7 +315,7 @@
                     ${formatMovementRow("客勝 (A)", movHad.A, probHad.A)}
                   </div>
                   <div class="bg-slate-900/90 border border-slate-800 rounded p-3">
-                    <div class="text-xs font-semibold text-slate-300 mb-2">大小球 (HiLo ${m.hkjc_hilo ? m.hkjc_hilo.line : ""}) 賠率變動與去水機率</div>
+                    <div class="text-xs font-semibold text-slate-300 mb-2">大小球 (${hiloLine} · ${fairHiloLine})</div>
                     ${formatMovementRow("大球 (O)", movHilo.O, probHilo.O)}
                     ${formatMovementRow("小球 (U)", movHilo.U, probHilo.U)}
                   </div>
@@ -274,14 +332,19 @@
               <div class="font-mono text-xs text-slate-400">${formatHKT(m.kickoff_utc)}</div>
             </td>
             <td class="px-4 py-2.5 font-medium text-slate-100">
-              ${escapeHtml(m.home_team)} <span class="text-slate-500">vs</span> ${escapeHtml(m.away_team)}
+              <div>${escapeHtml(m.home_team)} <span class="text-slate-500">vs</span> ${escapeHtml(m.away_team)}</div>
+              <div class="mt-0.5 space-x-1">${badges.join(" ")}</div>
             </td>
-            <td class="px-4 py-2.5 text-center font-mono text-slate-200">${had}</td>
-            <td class="px-4 py-2.5 text-center font-mono text-slate-200">${hilo}</td>
-            <td class="px-4 py-2.5 text-center">${badgeHtml}</td>
+            <td class="px-3 py-2.5 text-center">${formatFairCell(hk.H, fair.H, ev.H, bestSide === "H")}</td>
+            <td class="px-3 py-2.5 text-center">${formatFairCell(hk.D, fair.D, ev.D, bestSide === "D")}</td>
+            <td class="px-3 py-2.5 text-center">${formatFairCell(hk.A, fair.A, ev.A, bestSide === "A")}</td>
+            <td class="px-3 py-2.5 text-center">
+              <div class="font-mono text-[11px] text-slate-300 mb-1">${marginText}</div>
+              <div class="flex flex-wrap justify-center gap-1">${srcHtml}</div>
+            </td>
             <td class="px-4 py-2.5 text-right">
               <button type="button" data-toggle="${escapeHtml(m.match_id)}" class="toggle-detail text-xs font-mono px-2 py-1 rounded border border-slate-700 hover:bg-slate-800 text-slate-300">
-                ${isExpanded ? "收合" : "展開變動"}
+                ${isExpanded ? "收合" : "明細"}
               </button>
             </td>
           </tr>
@@ -827,6 +890,9 @@
       }
       renderValueBets(data.value_bets || [], steamIds);
       populateLeagueFilter(data.matches || []);
+      if (els.filterView && !(data.matches || []).some((m) => Boolean(m.fair_1x2))) {
+        els.filterView.value = "ALL";
+      }
       renderMatches();
       try {
         renderMode2(data);
@@ -865,6 +931,7 @@
   if (els.reloadBtn) els.reloadBtn.addEventListener("click", () => loadDashboard(true));
   if (els.topRefreshBtn) els.topRefreshBtn.addEventListener("click", () => loadDashboard(true));
   if (els.cloudDispatchBtn) els.cloudDispatchBtn.addEventListener("click", triggerCloudDispatch);
+  if (els.filterView) els.filterView.addEventListener("change", renderMatches);
   els.filterLeague.addEventListener("change", renderMatches);
   els.filterEv.addEventListener("change", renderMatches);
   els.filterSteam.addEventListener("change", renderMatches);

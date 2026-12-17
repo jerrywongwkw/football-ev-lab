@@ -13,6 +13,7 @@ from src.common.confluence import compute_confluence
 from src.mode1_odds.analyzer import analyze_matches, load_snapshots
 from src.mode1_odds.clv_tracker import update_signals_and_clv
 from src.mode1_odds.hkjc_fetcher import fetch_hkjc_matches
+from src.mode1_odds.multi_source_fetcher import build_consensus_sharp_map
 from src.mode1_odds.sharp_fetcher import SHARP_CACHE_PATH, fetch_sharp_odds_with_meta
 
 SNAPSHOTS_DIR = Path("data/snapshots")
@@ -78,23 +79,29 @@ def run_pipeline(
         force_sharp=force_sharp,
         cache_path=sharp_cache_path,
     )
+    is_mock_all = use_mock or used_mock_fallback
+    consensus_map, free_diag = build_consensus_sharp_map(
+        matches,
+        sharp_map if (not is_mock_sharp or is_mock_all) else {},
+        use_mock=is_mock_all,
+    )
 
     snapshot_path = snapshots_dir / f"{today_str}.json"
     history = _append_snapshot(snapshot_path, now_iso, matches)
 
-    analysis = analyze_matches(matches, sharp_map, history)
+    analysis = analyze_matches(matches, consensus_map, history)
     clv_summary = update_signals_and_clv(
-        analysis["value_bets"], sharp_map, now_utc=now_utc
+        analysis["value_bets"], consensus_map, now_utc=now_utc
     )
-    is_mock_mode = use_mock or is_mock_sharp or used_mock_fallback
     preserved = _load_preserved_sections(dashboard_path)
     refresh_meta = {
         "hkjc_updated_at": now_iso,
         **sharp_meta,
+        "free_sources": free_diag,
     }
     dashboard = {
         "updated_at": now_iso,
-        "mode": "MOCK" if is_mock_mode else "LIVE",
+        "mode": "MOCK" if is_mock_all else "LIVE",
         "refresh_meta": refresh_meta,
         "clv_summary": clv_summary,
         **analysis,

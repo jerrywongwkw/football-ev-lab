@@ -1,0 +1,233 @@
+{
+  "updated_at": "2026-12-17T15:20:07.552704+00:00",
+  "total_matches": 17544,
+  "leagues": [
+    "E0",
+    "D1",
+    "SP1",
+    "I1",
+    "F1",
+    "E1"
+  ],
+  "seasons_used": {
+    "E0": [
+      "1819",
+      "1920",
+      "2021",
+      "2122",
+      "2223",
+      "2324",
+      "2425",
+      "2526"
+    ],
+    "D1": [
+      "1819",
+      "1920",
+      "2021",
+      "2122",
+      "2223",
+      "2324",
+      "2425",
+      "2526"
+    ],
+    "SP1": [
+      "1819",
+      "1920",
+      "2021",
+      "2122",
+      "2223",
+      "2324",
+      "2425",
+      "2526"
+    ],
+    "I1": [
+      "1819",
+      "1920",
+      "2021",
+      "2122",
+      "2223",
+      "2324",
+      "2425",
+      "2526"
+    ],
+    "F1": [
+      "1819",
+      "1920",
+      "2021",
+      "2122",
+      "2223",
+      "2324",
+      "2425",
+      "2526"
+    ],
+    "E1": [
+      "1819",
+      "1920",
+      "2021",
+      "2122",
+      "2223",
+      "2324",
+      "2425",
+      "2526"
+    ]
+  },
+  "power_vs_multiplicative_ev_tiers": {
+    "power_b365": {
+      "ev_0": {
+        "bets": 1455,
+        "avg_odds": 4.157,
+        "win_rate_pct": 32.58,
+        "roi_pct": 5.6
+      },
+      "ev_2": {
+        "bets": 357,
+        "avg_odds": 5.815,
+        "win_rate_pct": 24.09,
+        "roi_pct": 13.03
+      },
+      "ev_3": {
+        "bets": 211,
+        "avg_odds": 6.452,
+        "win_rate_pct": 22.27,
+        "roi_pct": 18.45
+      },
+      "ev_5": {
+        "bets": 70,
+        "avg_odds": 8.379,
+        "win_rate_pct": 21.43,
+        "roi_pct": 25.44
+      }
+    },
+    "multiplicative_b365": {
+      "ev_0": {
+        "bets": 2477,
+        "avg_odds": 5.918,
+        "win_rate_pct": 22.41,
+        "roi_pct": 5.07
+      },
+      "ev_2": {
+        "bets": 1022,
+        "avg_odds": 7.573,
+        "win_rate_pct": 18.0,
+        "roi_pct": 6.8
+      },
+      "ev_3": {
+        "bets": 698,
+        "avg_odds": 8.415,
+        "win_rate_pct": 17.34,
+        "roi_pct": 11.72
+      },
+      "ev_5": {
+        "bets": 364,
+        "avg_odds": 10.183,
+        "win_rate_pct": 13.46,
+        "roi_pct": -2.43
+      }
+    },
+    "power_max_b365_avg": {
+      "ev_0": {
+        "bets": 1495,
+        "avg_odds": 4.125,
+        "win_rate_pct": 33.11,
+        "roi_pct": 5.37
+      },
+      "ev_2": {
+        "bets": 358,
+        "avg_odds": 5.804,
+        "win_rate_pct": 24.3,
+        "roi_pct": 13.18
+      },
+      "ev_3": {
+        "bets": 212,
+        "avg_odds": 6.429,
+        "win_rate_pct": 22.64,
+        "roi_pct": 18.67
+      },
+      "ev_5": {
+        "bets": 71,
+        "avg_odds": 8.285,
+        "win_rate_pct": 22.54,
+        "roi_pct": 26.03
+      }
+    }
+  },
+  "longshot_gt5_ev2": {
+    "power": {
+      "bets": 159,
+      "avg_odds": 8.447,
+      "win_rate_pct": 13.84,
+      "roi_pct": 9.75
+    },
+    "multiplicative": {
+      "bets": 685,
+      "avg_odds": 9.352,
+      "win_rate_pct": 12.99,
+      "roi_pct": 4.96
+    },
+    "false_positive_reduction_bets": 526
+  },
+  "by_league_ev2_power_b365": {
+    "E0": {
+      "bets": 38,
+      "avg_odds": 8.726,
+      "win_rate_pct": 21.05,
+      "roi_pct": 64.47
+    },
+    "D1": {
+      "bets": 49,
+      "avg_odds": 6.323,
+      "win_rate_pct": 14.29,
+      "roi_pct": -37.94
+    },
+    "SP1": {
+      "bets": 58,
+      "avg_odds": 5.558,
+      "win_rate_pct": 31.03,
+      "roi_pct": 44.05
+    },
+    "I1": {
+      "bets": 31,
+      "avg_odds": 6.552,
+      "win_rate_pct": 29.03,
+      "roi_pct": 40.65
+    },
+    "F1": {
+      "bets": 78,
+      "avg_odds": 5.863,
+      "win_rate_pct": 21.79,
+      "roi_pct": -0.44
+    },
+    "E1": {
+      "bets": 103,
+      "avg_odds": 4.388,
+      "win_rate_pct": 26.21,
+      "roi_pct": 2.73
+    }
+  },
+  "by_odds_bucket_ev2_power_b365": {
+    "<2.0": {
+      "bets": 4,
+      "avg_odds": 1.328,
+      "win_rate_pct": 75.0,
+      "roi_pct": 1.5
+    },
+    "2.0-3.5": {
+      "bets": 86,
+      "avg_odds": 3.255,
+      "win_rate_pct": 36.05,
+      "roi_pct": 17.85
+    },
+    "3.5-6.0": {
+      "bets": 152,
+      "avg_odds": 4.591,
+      "win_rate_pct": 25.66,
+      "roi_pct": 13.57
+    },
+    ">6.0": {
+      "bets": 115,
+      "avg_odds": 9.504,
+      "win_rate_pct": 11.3,
+      "roi_pct": 9.13
+    }
+  }
+}
