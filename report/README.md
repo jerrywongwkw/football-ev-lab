@@ -9,9 +9,13 @@
 | :--- | :--- | :--- | :--- |
 | `mode1_proxy_backtest_latest.md` | `src/mode1_odds/proxy_backtest.py` | 執行 Mode 1 代理回測後自動覆寫 | 多聯賽軟硬盤去水對比（Power vs Multiplicative）、冷門誤報分析、分聯賽與賠率區間 ROI、即時 Top 10 價值場次 |
 | `mode1_proxy_backtest_latest.csv` | `src/mode1_odds/proxy_backtest.py` | 執行 Mode 1 代理回測後自動覆寫 | 結構化分層回測數據（`維度類型`、`分組名稱`、`去水方法`、`EV門檻`、`注數`、`平均賠率`、`勝率%`、`ROI%`） |
+| `mode1_ah_ou_backtest_latest.md` | `src/mode1_odds/proxy_backtest.py` | 執行 Mode 1 代理回測後自動覆寫 | 跨聯賽（核心 3 聯賽 `E0/SP1/D1` 與全 6 聯賽）同口徑開盤 AH 與 O/U 2.5 回測摘要、四分球 vs 整／半球拆解與平均 CLV% |
+| `mode1_ah_ou_backtest_latest.csv` | `src/mode1_odds/proxy_backtest.py` | 執行 Mode 1 代理回測後自動覆寫 | 結構化 Mode 1 AH & O/U 2.5 分層數據（`市場`、`範圍`、`分組`、`EV門檻`、`注數`、`平均賠率`、`勝/贏半率%`、`走盤數`、`ROI%`、`平均CLV%`） |
 | `mode1_live_fair_odds_latest.csv` | `src/mode1_odds/proxy_backtest.py` / 手動匯出 | 有傳入 `dashboard_live.json` 時輸出 | 全場馬會 1X2 賠率 vs 應有公平賠率、各方向 EV%、馬會抽水%、最佳方向與參考來源 |
 | `mode3_backtest_latest.md` | `src/mode3_ai/run_mode3.py` / `self_optimize.py` | 執行 Mode 3 回測或每週自我優化後自動覆寫 | Nested Walk-Forward CV 內外層切分、外層獨立驗收區 vs Pinnacle、完整 `pinnacle_subset` 模型與同口徑分層 EV、進化紀錄 |
 | `mode3_backtest_latest.csv` | `src/mode3_ai/run_mode3.py` / `self_optimize.py` | 執行 Mode 3 回測或每週自我優化後自動覆寫 | 結構化模型與分層 EV 指標（`類別`、`子集`、`名稱`、`LogLoss`、`Brier`、`注數`、`ROI%`、`平均CLV%`、`異常跳過`） |
+| `mode3_ah_ou_backtest_latest.md` | `src/mode3_ai/run_mode3.py` | 執行 Mode 3 `--mode backtest` 後自動覆寫 | 英超 Walk-Forward O/U 2.5（Model C-OU）與 AH（Model C-AH）模型對比、分層 EV（無濾網 vs 加濾網）與平均 CLV% |
+| `mode3_ah_ou_backtest_latest.csv` | `src/mode3_ai/run_mode3.py` | 執行 Mode 3 `--mode backtest` 後自動覆寫 | 結構化 Mode 3 AH & O/U 2.5 模型與分層 EV 數據（`市場`、`類別`、`子集`、`名稱`、`LogLoss`、`Brier`、`注數`、`勝/贏半率%`、`ROI%`、`平均CLV%`、`異常跳過`） |
 | `mode2_backtest_latest.md` | `src/mode2_players/backtest_mode2.py` | 執行 Mode 2 當季逐輪無洩漏回測後自動覆寫 | 當季逐輪（GW 1..k-1 無洩漏）1X2 LogLoss/Brier vs 市場基準、O/U 2.5 準確率與 ROI、上下盤 AH 勝率與 ROI、`EV >= 0%/3%/5%` 分層回測 |
 | `mode2_backtest_latest.csv` | `src/mode2_players/backtest_mode2.py` | 執行 Mode 2 當季逐輪無洩漏回測後自動覆寫 | 結構化 Mode 2 回測指標（`類別`、`市場`、`分層`、`LogLoss`、`Brier`、`準確率/勝率%`、`注數`、`ROI%`） |
 | `db_settlement_summary_latest.md` | `src/mode3_ai/settlement.py` | 每日賽果統一結算後自動覆寫 | `data/db/matches_results.csv` 場數與讓球覆蓋率，及 Mode 1 / Mode 2 / Mode 3 帳本實盤結算損益與 ROI |

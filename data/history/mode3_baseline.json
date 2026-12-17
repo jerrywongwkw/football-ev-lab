@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T15:24:57.034313+00:00",
+  "updated_at": "2026-12-17T16:50:16.217966+00:00",
   "league": "EPL",
-  "champion_version": "v3-nested",
+  "champion_version": "v1-market-anchored",
   "history_matches": 1670,
   "seasons": [
     "2223",
@@ -10,46 +10,12 @@
     "2526",
     "2627"
   ],
-  "best_params": {
-    "dc_weight": 0.482798848278003,
-    "learning_rate": 0.04938912129826985,
-    "num_leaves": 9,
-    "min_child_samples": 16,
-    "exp_decay_halflife": 760.0
-  },
-  "nested_cv": {
-    "inner_matches": 1370,
-    "inner_max_date": "2026-01-26",
-    "outer_start_date": "2026-01-31",
-    "outer_matches": 300,
-    "outer_market_log_loss": 1.0346,
-    "outer_market_brier": 0.6221
-  },
-  "outer_holdout_metrics": {
-    "champion_outer": {
-      "log_loss": 1.035,
-      "brier_score": 0.6221,
-      "sim_bets": 0,
-      "sim_roi_pct": 0.0
-    },
-    "challenger_outer": {
-      "log_loss": 1.0341,
-      "brier_score": 0.6217,
-      "sim_bets": 0,
-      "sim_roi_pct": 0.0
-    },
-    "market_outer": {
-      "log_loss": 1.0346,
-      "brier_score": 0.6221,
-      "sim_bets": 64,
-      "sim_roi_pct": 20.58
-    }
-  },
+  "fetch_warning": null,
   "tree_backend": "lightgbm",
-  "dc_weight": 0.482798848278003,
-  "avg_temperature": 1.3056,
-  "avg_alpha_dc": 0.0297,
-  "avg_alpha_tree": 0.0407,
+  "dc_weight": 0.35,
+  "avg_temperature": 1.3081,
+  "avg_alpha_dc": 0.0302,
+  "avg_alpha_tree": 0.0308,
   "folds_count": 7,
   "oos_matches": 1290,
   "oos_start_date": "2023-08-11",
@@ -63,28 +29,28 @@
       "sim_roi_pct": -9.06
     },
     "model_b_tree": {
-      "log_loss": 1.0526,
-      "brier_score": 0.6218,
-      "sim_bets": 1088,
-      "sim_roi_pct": -7.9
+      "log_loss": 1.0371,
+      "brier_score": 0.6146,
+      "sim_bets": 1082,
+      "sim_roi_pct": -8.69
     },
     "ensemble_raw": {
-      "log_loss": 1.0025,
-      "brier_score": 0.5958,
-      "sim_bets": 1040,
-      "sim_roi_pct": -8.68
+      "log_loss": 1.0028,
+      "brier_score": 0.5965,
+      "sim_bets": 1041,
+      "sim_roi_pct": -6.66
     },
     "ensemble_calibrated": {
-      "log_loss": 1.0001,
-      "brier_score": 0.596,
-      "sim_bets": 1032,
-      "sim_roi_pct": -8.99
+      "log_loss": 1.0031,
+      "brier_score": 0.5982,
+      "sim_bets": 1039,
+      "sim_roi_pct": -13.25
     },
     "model_c_market_anchored": {
-      "log_loss": 0.9646,
-      "brier_score": 0.5739,
-      "sim_bets": 61,
-      "sim_roi_pct": 17.61
+      "log_loss": 0.966,
+      "brier_score": 0.5749,
+      "sim_bets": 27,
+      "sim_roi_pct": -15.37
     },
     "market_baseline": {
       "log_loss": 0.9599,
@@ -97,74 +63,74 @@
     "ev_0": {
       "threshold_pct": 0,
       "unfiltered": {
-        "bets": 251,
-        "roi_pct": 11.31,
-        "avg_clv_pct": -2.29
+        "bets": 137,
+        "roi_pct": -6.59,
+        "avg_clv_pct": -3.42
       },
       "filtered": {
-        "bets": 144,
-        "roi_pct": 20.76,
-        "avg_clv_pct": -1.74,
-        "anomaly_skipped": 2
+        "bets": 77,
+        "roi_pct": -27.91,
+        "avg_clv_pct": -4.14,
+        "anomaly_skipped": 0
       },
-      "vs_ref_bets": 251,
-      "vs_ref_roi_pct": 11.31,
-      "vs_close_bets": 144,
-      "vs_close_roi_pct": 20.76
+      "vs_ref_bets": 137,
+      "vs_ref_roi_pct": -6.59,
+      "vs_close_bets": 77,
+      "vs_close_roi_pct": -27.91
     },
     "ev_3": {
       "threshold_pct": 3,
       "unfiltered": {
-        "bets": 49,
-        "roi_pct": 16.29,
-        "avg_clv_pct": -3.61
+        "bets": 18,
+        "roi_pct": 9.22,
+        "avg_clv_pct": -6.63
       },
       "filtered": {
-        "bets": 44,
-        "roi_pct": 29.5,
-        "avg_clv_pct": -2.76,
-        "anomaly_skipped": 2
+        "bets": 17,
+        "roi_pct": -26.12,
+        "avg_clv_pct": -6.18,
+        "anomaly_skipped": 0
       },
-      "vs_ref_bets": 49,
-      "vs_ref_roi_pct": 16.29,
-      "vs_close_bets": 44,
-      "vs_close_roi_pct": 29.5
+      "vs_ref_bets": 18,
+      "vs_ref_roi_pct": 9.22,
+      "vs_close_bets": 17,
+      "vs_close_roi_pct": -26.12
     },
     "ev_5": {
       "threshold_pct": 5,
       "unfiltered": {
-        "bets": 22,
-        "roi_pct": 40.82,
-        "avg_clv_pct": -4.87
+        "bets": 3,
+        "roi_pct": -4.0,
+        "avg_clv_pct": -3.67
       },
       "filtered": {
-        "bets": 20,
-        "roi_pct": 54.9,
-        "avg_clv_pct": -3.89,
-        "anomaly_skipped": 2
+        "bets": 3,
+        "roi_pct": -4.0,
+        "avg_clv_pct": -3.67,
+        "anomaly_skipped": 0
       },
-      "vs_ref_bets": 22,
-      "vs_ref_roi_pct": 40.82,
-      "vs_close_bets": 20,
-      "vs_close_roi_pct": 54.9
+      "vs_ref_bets": 3,
+      "vs_ref_roi_pct": -4.0,
+      "vs_close_bets": 3,
+      "vs_close_roi_pct": -4.0
     },
     "ev_8": {
       "threshold_pct": 8,
       "unfiltered": {
-        "bets": 10,
-        "roi_pct": 55.8,
-        "avg_clv_pct": -7.87
+        "bets": 0,
+        "roi_pct": 0.0,
+        "avg_clv_pct": 0.0
       },
       "filtered": {
-        "bets": 8,
-        "roi_pct": 94.75,
-        "avg_clv_pct": -6.15,
-        "anomaly_skipped": 2
+        "bets": 0,
+        "roi_pct": 0.0,
+        "avg_clv_pct": 0.0,
+        "anomaly_skipped": 0
       },
-      "vs_ref_bets": 10,
-      "vs_ref_roi_pct": 55.8,
-      "vs_close_bets": 8,
-      "vs_close_roi_pct": 94.75
+      "vs_ref_bets": 0,
+      "vs_ref_roi_pct": 0.0,
+      "vs_close_bets": 0,
+      "vs_close_roi_pct": 0.0
     }
   },
   "subsets": {
@@ -178,28 +144,28 @@
           "sim_roi_pct": -9.06
         },
         "model_b_tree": {
-          "log_loss": 1.0526,
-          "brier_score": 0.6218,
-          "sim_bets": 1088,
-          "sim_roi_pct": -7.9
+          "log_loss": 1.0371,
+          "brier_score": 0.6146,
+          "sim_bets": 1082,
+          "sim_roi_pct": -8.69
         },
         "ensemble_raw": {
-          "log_loss": 1.0025,
-          "brier_score": 0.5958,
-          "sim_bets": 1040,
-          "sim_roi_pct": -8.68
+          "log_loss": 1.0028,
+          "brier_score": 0.5965,
+          "sim_bets": 1041,
+          "sim_roi_pct": -6.66
         },
         "ensemble_calibrated": {
-          "log_loss": 1.0001,
-          "brier_score": 0.596,
-          "sim_bets": 1032,
-          "sim_roi_pct": -8.99
+          "log_loss": 1.0031,
+          "brier_score": 0.5982,
+          "sim_bets": 1039,
+          "sim_roi_pct": -13.25
         },
         "model_c_market_anchored": {
-          "log_loss": 0.9646,
-          "brier_score": 0.5739,
-          "sim_bets": 61,
-          "sim_roi_pct": 17.61
+          "log_loss": 0.966,
+          "brier_score": 0.5749,
+          "sim_bets": 27,
+          "sim_roi_pct": -15.37
         },
         "market_baseline": {
           "log_loss": 0.9599,
@@ -212,74 +178,74 @@
         "ev_0": {
           "threshold_pct": 0,
           "unfiltered": {
-            "bets": 251,
-            "roi_pct": 11.31,
-            "avg_clv_pct": -2.29
+            "bets": 137,
+            "roi_pct": -6.59,
+            "avg_clv_pct": -3.42
           },
           "filtered": {
-            "bets": 144,
-            "roi_pct": 20.76,
-            "avg_clv_pct": -1.74,
-            "anomaly_skipped": 2
+            "bets": 77,
+            "roi_pct": -27.91,
+            "avg_clv_pct": -4.14,
+            "anomaly_skipped": 0
           },
-          "vs_ref_bets": 251,
-          "vs_ref_roi_pct": 11.31,
-          "vs_close_bets": 144,
-          "vs_close_roi_pct": 20.76
+          "vs_ref_bets": 137,
+          "vs_ref_roi_pct": -6.59,
+          "vs_close_bets": 77,
+          "vs_close_roi_pct": -27.91
         },
         "ev_3": {
           "threshold_pct": 3,
           "unfiltered": {
-            "bets": 49,
-            "roi_pct": 16.29,
-            "avg_clv_pct": -3.61
+            "bets": 18,
+            "roi_pct": 9.22,
+            "avg_clv_pct": -6.63
           },
           "filtered": {
-            "bets": 44,
-            "roi_pct": 29.5,
-            "avg_clv_pct": -2.76,
-            "anomaly_skipped": 2
+            "bets": 17,
+            "roi_pct": -26.12,
+            "avg_clv_pct": -6.18,
+            "anomaly_skipped": 0
           },
-          "vs_ref_bets": 49,
-          "vs_ref_roi_pct": 16.29,
-          "vs_close_bets": 44,
-          "vs_close_roi_pct": 29.5
+          "vs_ref_bets": 18,
+          "vs_ref_roi_pct": 9.22,
+          "vs_close_bets": 17,
+          "vs_close_roi_pct": -26.12
         },
         "ev_5": {
           "threshold_pct": 5,
           "unfiltered": {
-            "bets": 22,
-            "roi_pct": 40.82,
-            "avg_clv_pct": -4.87
+            "bets": 3,
+            "roi_pct": -4.0,
+            "avg_clv_pct": -3.67
           },
           "filtered": {
-            "bets": 20,
-            "roi_pct": 54.9,
-            "avg_clv_pct": -3.89,
-            "anomaly_skipped": 2
+            "bets": 3,
+            "roi_pct": -4.0,
+            "avg_clv_pct": -3.67,
+            "anomaly_skipped": 0
           },
-          "vs_ref_bets": 22,
-          "vs_ref_roi_pct": 40.82,
-          "vs_close_bets": 20,
-          "vs_close_roi_pct": 54.9
+          "vs_ref_bets": 3,
+          "vs_ref_roi_pct": -4.0,
+          "vs_close_bets": 3,
+          "vs_close_roi_pct": -4.0
         },
         "ev_8": {
           "threshold_pct": 8,
           "unfiltered": {
-            "bets": 10,
-            "roi_pct": 55.8,
-            "avg_clv_pct": -7.87
+            "bets": 0,
+            "roi_pct": 0.0,
+            "avg_clv_pct": 0.0
           },
           "filtered": {
-            "bets": 8,
-            "roi_pct": 94.75,
-            "avg_clv_pct": -6.15,
-            "anomaly_skipped": 2
+            "bets": 0,
+            "roi_pct": 0.0,
+            "avg_clv_pct": 0.0,
+            "anomaly_skipped": 0
           },
-          "vs_ref_bets": 10,
-          "vs_ref_roi_pct": 55.8,
-          "vs_close_bets": 8,
-          "vs_close_roi_pct": 94.75
+          "vs_ref_bets": 0,
+          "vs_ref_roi_pct": 0.0,
+          "vs_close_bets": 0,
+          "vs_close_roi_pct": 0.0
         }
       }
     },
@@ -293,26 +259,26 @@
           "sim_roi_pct": -2.84
         },
         "model_b_tree": {
-          "log_loss": 1.079,
-          "brier_score": 0.644,
-          "sim_bets": 134,
-          "sim_roi_pct": -9.05
+          "log_loss": 1.1114,
+          "brier_score": 0.6654,
+          "sim_bets": 135,
+          "sim_roi_pct": -27.9
         },
         "ensemble_raw": {
-          "log_loss": 1.0473,
-          "brier_score": 0.6282,
-          "sim_bets": 127,
-          "sim_roi_pct": -0.2
+          "log_loss": 1.0716,
+          "brier_score": 0.6439,
+          "sim_bets": 125,
+          "sim_roi_pct": -13.82
         },
         "ensemble_calibrated": {
-          "log_loss": 1.0403,
-          "brier_score": 0.6243,
-          "sim_bets": 131,
-          "sim_roi_pct": -7.19
+          "log_loss": 1.0569,
+          "brier_score": 0.6352,
+          "sim_bets": 126,
+          "sim_roi_pct": -12.35
         },
         "model_c_market_anchored": {
-          "log_loss": 1.0415,
-          "brier_score": 0.6264,
+          "log_loss": 1.0424,
+          "brier_score": 0.6269,
           "sim_bets": 0,
           "sim_roi_pct": 0.0
         },
@@ -327,20 +293,20 @@
         "ev_0": {
           "threshold_pct": 0,
           "unfiltered": {
-            "bets": 6,
-            "roi_pct": 19.33,
-            "avg_clv_pct": -6.98
+            "bets": 7,
+            "roi_pct": 24.43,
+            "avg_clv_pct": -6.66
           },
           "filtered": {
-            "bets": 6,
-            "roi_pct": 19.33,
-            "avg_clv_pct": -6.98,
+            "bets": 7,
+            "roi_pct": 24.43,
+            "avg_clv_pct": -6.66,
             "anomaly_skipped": 0
           },
-          "vs_ref_bets": 6,
-          "vs_ref_roi_pct": 19.33,
-          "vs_close_bets": 6,
-          "vs_close_roi_pct": 19.33
+          "vs_ref_bets": 7,
+          "vs_ref_roi_pct": 24.43,
+          "vs_close_bets": 7,
+          "vs_close_roi_pct": 24.43
         },
         "ev_3": {
           "threshold_pct": 3,
@@ -408,28 +374,28 @@
           "sim_roi_pct": -8.32
         },
         "model_b_tree": {
-          "log_loss": 1.0557,
-          "brier_score": 0.6244,
-          "sim_bets": 1222,
-          "sim_roi_pct": -8.02
+          "log_loss": 1.0457,
+          "brier_score": 0.6205,
+          "sim_bets": 1217,
+          "sim_roi_pct": -10.82
         },
         "ensemble_raw": {
-          "log_loss": 1.0077,
-          "brier_score": 0.5996,
-          "sim_bets": 1167,
-          "sim_roi_pct": -7.76
+          "log_loss": 1.0108,
+          "brier_score": 0.602,
+          "sim_bets": 1166,
+          "sim_roi_pct": -7.43
         },
         "ensemble_calibrated": {
-          "log_loss": 1.0048,
-          "brier_score": 0.5993,
-          "sim_bets": 1163,
-          "sim_roi_pct": -8.79
+          "log_loss": 1.0094,
+          "brier_score": 0.6025,
+          "sim_bets": 1165,
+          "sim_roi_pct": -13.15
         },
         "model_c_market_anchored": {
-          "log_loss": 0.9735,
-          "brier_score": 0.58,
-          "sim_bets": 61,
-          "sim_roi_pct": 17.61
+          "log_loss": 0.9749,
+          "brier_score": 0.5809,
+          "sim_bets": 27,
+          "sim_roi_pct": -15.37
         },
         "market_baseline": {
           "log_loss": 0.9697,
@@ -442,74 +408,74 @@
         "ev_0": {
           "threshold_pct": 0,
           "unfiltered": {
-            "bets": 257,
-            "roi_pct": 11.49,
-            "avg_clv_pct": -2.4
+            "bets": 144,
+            "roi_pct": -5.08,
+            "avg_clv_pct": -3.58
           },
           "filtered": {
-            "bets": 150,
-            "roi_pct": 20.7,
-            "avg_clv_pct": -1.95,
-            "anomaly_skipped": 2
+            "bets": 84,
+            "roi_pct": -23.55,
+            "avg_clv_pct": -4.35,
+            "anomaly_skipped": 0
           },
-          "vs_ref_bets": 257,
-          "vs_ref_roi_pct": 11.49,
-          "vs_close_bets": 150,
-          "vs_close_roi_pct": 20.7
+          "vs_ref_bets": 144,
+          "vs_ref_roi_pct": -5.08,
+          "vs_close_bets": 84,
+          "vs_close_roi_pct": -23.55
         },
         "ev_3": {
           "threshold_pct": 3,
           "unfiltered": {
-            "bets": 49,
-            "roi_pct": 16.29,
-            "avg_clv_pct": -3.61
+            "bets": 18,
+            "roi_pct": 9.22,
+            "avg_clv_pct": -6.63
           },
           "filtered": {
-            "bets": 44,
-            "roi_pct": 29.5,
-            "avg_clv_pct": -2.76,
-            "anomaly_skipped": 2
+            "bets": 17,
+            "roi_pct": -26.12,
+            "avg_clv_pct": -6.18,
+            "anomaly_skipped": 0
           },
-          "vs_ref_bets": 49,
-          "vs_ref_roi_pct": 16.29,
-          "vs_close_bets": 44,
-          "vs_close_roi_pct": 29.5
+          "vs_ref_bets": 18,
+          "vs_ref_roi_pct": 9.22,
+          "vs_close_bets": 17,
+          "vs_close_roi_pct": -26.12
         },
         "ev_5": {
           "threshold_pct": 5,
           "unfiltered": {
-            "bets": 22,
-            "roi_pct": 40.82,
-            "avg_clv_pct": -4.87
+            "bets": 3,
+            "roi_pct": -4.0,
+            "avg_clv_pct": -3.67
           },
           "filtered": {
-            "bets": 20,
-            "roi_pct": 54.9,
-            "avg_clv_pct": -3.89,
-            "anomaly_skipped": 2
+            "bets": 3,
+            "roi_pct": -4.0,
+            "avg_clv_pct": -3.67,
+            "anomaly_skipped": 0
           },
-          "vs_ref_bets": 22,
-          "vs_ref_roi_pct": 40.82,
-          "vs_close_bets": 20,
-          "vs_close_roi_pct": 54.9
+          "vs_ref_bets": 3,
+          "vs_ref_roi_pct": -4.0,
+          "vs_close_bets": 3,
+          "vs_close_roi_pct": -4.0
         },
         "ev_8": {
           "threshold_pct": 8,
           "unfiltered": {
-            "bets": 10,
-            "roi_pct": 55.8,
-            "avg_clv_pct": -7.87
+            "bets": 0,
+            "roi_pct": 0.0,
+            "avg_clv_pct": 0.0
           },
           "filtered": {
-            "bets": 8,
-            "roi_pct": 94.75,
-            "avg_clv_pct": -6.15,
-            "anomaly_skipped": 2
+            "bets": 0,
+            "roi_pct": 0.0,
+            "avg_clv_pct": 0.0,
+            "anomaly_skipped": 0
           },
-          "vs_ref_bets": 10,
-          "vs_ref_roi_pct": 55.8,
-          "vs_close_bets": 8,
-          "vs_close_roi_pct": 94.75
+          "vs_ref_bets": 0,
+          "vs_ref_roi_pct": 0.0,
+          "vs_close_bets": 0,
+          "vs_close_roi_pct": 0.0
         }
       }
     }

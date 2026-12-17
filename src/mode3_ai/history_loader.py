@@ -77,8 +77,17 @@ def normalize_football_data_df(raw: pd.DataFrame, season: str) -> pd.DataFrame:
     hc = _pick_first_numeric(df, ["HC"]).fillna(5.0)
     ac = _pick_first_numeric(df, ["AC"]).fillna(4.5)
 
-    close_o25 = _pick_first_numeric(df, ["PC>2.5", "P>2.5", "B365C>2.5", "B365>2.5", "AvgC>2.5"])
-    close_u25 = _pick_first_numeric(df, ["PC<2.5", "P<2.5", "B365C<2.5", "B365<2.5", "AvgC<2.5"])
+    open_o25 = _pick_first_numeric(df, ["P>2.5", "Avg>2.5", "B365>2.5"])
+    open_u25 = _pick_first_numeric(df, ["P<2.5", "Avg<2.5", "B365<2.5"])
+    close_o25 = _pick_first_numeric(df, ["PC>2.5", "AvgC>2.5", "B365C>2.5"]).fillna(open_o25)
+    close_u25 = _pick_first_numeric(df, ["PC<2.5", "AvgC<2.5", "B365C<2.5"]).fillna(open_u25)
+
+    ah_line = _pick_first_numeric(df, ["AHh", "AHCh"])
+    open_ahh = _pick_first_numeric(df, ["PAHH", "AvgAHH", "B365AHH"])
+    open_aha = _pick_first_numeric(df, ["PAHA", "AvgAHA", "B365AHA"])
+    close_ah_line = _pick_first_numeric(df, ["AHCh", "AHh"]).fillna(ah_line)
+    close_ahh = _pick_first_numeric(df, ["PCAHH", "AvgCAHH", "B365CAHH"]).fillna(open_ahh)
+    close_aha = _pick_first_numeric(df, ["PCAHA", "AvgCAHA", "B365CAHA"]).fillna(open_aha)
 
     out = pd.DataFrame(
         {
@@ -104,8 +113,16 @@ def normalize_football_data_df(raw: pd.DataFrame, season: str) -> pd.DataFrame:
             "close_h": close_h.round(3),
             "close_d": close_d.round(3),
             "close_a": close_a.round(3),
+            "open_o25": open_o25.round(3),
+            "open_u25": open_u25.round(3),
             "close_o25": close_o25.round(3),
             "close_u25": close_u25.round(3),
+            "ah_line": ah_line.round(2),
+            "open_ahh": open_ahh.round(3),
+            "open_aha": open_aha.round(3),
+            "close_ah_line": close_ah_line.round(2),
+            "close_ahh": close_ahh.round(3),
+            "close_aha": close_aha.round(3),
         }
     )
     out = out.dropna(subset=["open_h", "open_d", "open_a", "close_h", "close_d", "close_a"])
@@ -178,8 +195,16 @@ def get_mock_history_df(n_matches: int = 240) -> pd.DataFrame:
                 "close_h": ch,
                 "close_d": cd,
                 "close_a": ca,
+                "open_o25": 1.88,
+                "open_u25": 1.98,
                 "close_o25": 1.88,
                 "close_u25": 1.98,
+                "ah_line": -0.25 if p_h >= 0.45 else 0.25,
+                "open_ahh": 1.92,
+                "open_aha": 1.94,
+                "close_ah_line": -0.25 if p_h >= 0.45 else 0.25,
+                "close_ahh": 1.92,
+                "close_aha": 1.94,
             }
         )
 
@@ -207,23 +232,34 @@ def load_or_fetch_history(
     target_seasons = seasons or SEASONS
     frames: list[pd.DataFrame] = []
     errors: list[str] = []
+    proxy_cache_dir = history_dir / "proxy_cache"
 
     for idx, season in enumerate(target_seasons):
-        if idx > 0:
-            time.sleep(0.4)
+        raw: pd.DataFrame | None = None
         url = f"{BASE_URL}/{season}/{fd_code}.csv"
         try:
+            if idx > 0:
+                time.sleep(0.2)
             resp = requests.get(url, headers=_HEADERS, timeout=20)
             resp.raise_for_status()
             text = resp.content.decode("utf-8-sig", errors="replace")
             raw = pd.read_csv(io.StringIO(text))
+        except Exception as exc:  # noqa: BLE001
+            local_raw = proxy_cache_dir / f"{fd_code}_{season}.csv"
+            if local_raw.exists():
+                try:
+                    raw = pd.read_csv(local_raw, encoding="utf-8-sig")
+                except Exception:  # noqa: BLE001
+                    raw = None
+            if raw is None:
+                err = f"Season {season} ({url}): {exc}"
+                logger.warning(err)
+                errors.append(err)
+
+        if raw is not None and not raw.empty:
             norm = normalize_football_data_df(raw, season)
             if not norm.empty:
                 frames.append(norm)
-        except Exception as exc:  # noqa: BLE001
-            err = f"Season {season} ({url}): {exc}"
-            logger.warning(err)
-            errors.append(err)
 
     if frames:
         merged = (

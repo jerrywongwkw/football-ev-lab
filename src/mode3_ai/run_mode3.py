@@ -9,18 +9,28 @@ from pathlib import Path
 from typing import Any
 
 from src.common.leagues_config import get_league_config
-from src.common.report_exporter import DEFAULT_EVO_JSON, export_mode3_report
-from src.mode3_ai.features_and_models import run_walk_forward_backtest
+from src.common.report_exporter import (
+    DEFAULT_EVO_JSON,
+    DEFAULT_MODE3_AH_OU_JSON,
+    export_mode3_ah_ou_report,
+    export_mode3_report,
+)
+from src.mode3_ai.features_and_models import (
+    run_walk_forward_ah_ou_backtest,
+    run_walk_forward_backtest,
+)
 from src.mode3_ai.history_loader import load_or_fetch_history
 from src.mode3_ai.settlement import merge_mode3_into_dashboard, run_settlement
 
 BASELINE_PATH = Path("data/history/mode3_baseline.json")
+AH_OU_BASELINE_PATH = DEFAULT_MODE3_AH_OU_JSON
 
 
 def run_backtest(
     league_code: str = "EPL",
     use_mock: bool = False,
     baseline_path: Path = BASELINE_PATH,
+    ah_ou_path: Path = AH_OU_BASELINE_PATH,
 ) -> dict[str, Any]:
     """Load historical matches, run Walk-Forward backtest, and save baseline JSON."""
     cfg = get_league_config(league_code)
@@ -55,6 +65,24 @@ def run_backtest(
             except Exception:  # noqa: BLE001
                 evo_log = None
         export_mode3_report(payload, evolution_log=evo_log)
+
+    if baseline_path == BASELINE_PATH or ah_ou_path != AH_OU_BASELINE_PATH:
+        ah_ou_bt = run_walk_forward_ah_ou_backtest(
+            df, min_train_matches=min_train, step_size=step_size
+        )
+        ah_ou_payload = {
+            "updated_at": payload["updated_at"],
+            "league": cfg["code"],
+            "history_matches": int(len(df)),
+            "seasons": seasons,
+            **ah_ou_bt,
+        }
+        ah_ou_path.parent.mkdir(parents=True, exist_ok=True)
+        ah_ou_path.write_text(
+            json.dumps(ah_ou_payload, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        if ah_ou_path == AH_OU_BASELINE_PATH and baseline_path == BASELINE_PATH:
+            export_mode3_ah_ou_report(ah_ou_payload)
     return payload
 
 
@@ -84,6 +112,21 @@ def main() -> None:
                 f"Brier={m['brier_score']:.4f}, "
                 f"Bets={m['sim_bets']}, ROI={m['sim_roi_pct']}%"
             )
+        if AH_OU_BASELINE_PATH.exists():
+            try:
+                ah_ou_res = json.loads(AH_OU_BASELINE_PATH.read_text(encoding="utf-8"))
+                for mkt_key, mkt_label in (("ou25", "O/U 2.5"), ("ah", "AH")):
+                    sub = (ah_ou_res.get(mkt_key) or {}).get("subsets", {}).get("pinnacle_subset", {})
+                    if not sub:
+                        continue
+                    print(f"  [{mkt_label} pinnacle_subset: matches={sub.get('matches', 0)}]")
+                    for model_name, mm in (sub.get("metrics") or {}).items():
+                        print(
+                            f"    * {model_name:18s}: LogLoss={mm.get('log_loss')}, "
+                            f"Brier={mm.get('brier_score')}"
+                        )
+            except Exception:  # noqa: BLE001
+                pass
     else:
         summary = run_settlement(args.league, use_mock=args.mock)
         print(

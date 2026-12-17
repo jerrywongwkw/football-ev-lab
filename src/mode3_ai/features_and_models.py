@@ -11,6 +11,7 @@ import pandas as pd
 from scipy.optimize import minimize, minimize_scalar
 
 from src.common.devig import calc_clv, calc_ev, devig_power
+from src.common.match_db import settle_asian_handicap
 from src.mode2_players.match_predictor import dixon_coles_matrix, matrix_to_markets
 
 try:
@@ -222,13 +223,19 @@ class DixonColesBaseline:
             self.home_boost = max(1.0, min(1.30, avg_h / max(avg_a, 0.5)))
         return self
 
-    def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
-        probs = np.zeros((len(X), 3), dtype=float)
+    def predict_matrices(self, X: pd.DataFrame) -> list[np.ndarray]:
+        mats: list[np.ndarray] = []
         base = self.league_avg_goals
-        for idx, row in enumerate(X.itertuples(index=False)):
+        for row in X.itertuples(index=False):
             lam_h = max(0.35, min(3.8, self.home_boost * (row.h_ema_att * row.a_ema_def) / base))
             lam_a = max(0.30, min(3.5, (row.a_ema_att * row.h_ema_def) / base))
-            mat = dixon_coles_matrix(lam_h, lam_a)
+            mats.append(dixon_coles_matrix(lam_h, lam_a))
+        return mats
+
+    def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
+        mats = self.predict_matrices(X)
+        probs = np.zeros((len(mats), 3), dtype=float)
+        for idx, mat in enumerate(mats):
             p1x2 = matrix_to_markets(mat)["probs_1x2"]
             probs[idx] = [p1x2["H"], p1x2["D"], p1x2["A"]]
         probs = np.clip(probs, 1e-6, 1.0)
@@ -745,4 +752,342 @@ def run_walk_forward_backtest(
             "avg_fallback_subset": avg_res,
             "overall": overall_res,
         },
+    }
+
+
+def ah_fair_prob_from_matrix(matrix: np.ndarray, ah_line: float) -> float:
+    """Compute exact conditional zero-EV Home AH win probability from score matrix."""
+    rows, cols = matrix.shape
+    w = 0.0
+    l = 0.0
+    for i in range(rows):
+        for j in range(cols):
+            p = float(matrix[i, j])
+            if p <= 0:
+                continue
+            out, _ = settle_asian_handicap(i, j, float(ah_line), "H", 2.0, stake=1.0)
+            if out == "WIN":
+                w += p
+            elif out == "HALF_WIN":
+                w += 0.5 * p
+            elif out == "HALF_LOSS":
+                l += 0.5 * p
+            elif out == "LOSS":
+                l += p
+    return float(np.clip(w / max(w + l, 1e-9), 1e-5, 1.0 - 1e-5))
+
+
+def _safe_two_way_devig(o1: float, o2: float) -> tuple[float, float] | None:
+    try:
+        if o1 > 1.01 and o2 > 1.01:
+            p = devig_power([float(o1), float(o2)])
+            return float(p[0]), float(p[1])
+    except ValueError:
+        pass
+    return None
+
+
+def _binary_metrics(p_pos: np.ndarray, y: np.ndarray) -> dict[str, Any]:
+    if len(y) == 0:
+        return {"log_loss": None, "brier_score": None, "matches": 0}
+    p = np.clip(p_pos, 1e-6, 1.0 - 1e-6)
+    ll = float(-np.mean(y * np.log(p) + (1.0 - y) * np.log(1.0 - p)))
+    bs = float(np.mean((p - y) ** 2))
+    return {"log_loss": round(ll, 4), "brier_score": round(bs, 4), "matches": int(len(y))}
+
+
+class BinaryMarketAnchoredModel:
+    """L2-shrunk 2-way Market-Anchored logit residual blend on top of opening devigged prior."""
+
+    def __init__(self, l2_reg: float = 0.05, max_logit_shift: float = 0.25) -> None:
+        self.alpha = 0.0
+        self.l2_reg = l2_reg
+        self.max_logit_shift = max_logit_shift
+
+    @staticmethod
+    def _logit(p: np.ndarray) -> np.ndarray:
+        c = np.clip(p, 1e-5, 1.0 - 1e-5)
+        return np.log(c / (1.0 - c))
+
+    @staticmethod
+    def _sigmoid(z: np.ndarray) -> np.ndarray:
+        zc = np.clip(z, -20.0, 20.0)
+        return 1.0 / (1.0 + np.exp(-zc))
+
+    def _blend(self, p_open: np.ndarray, p_dc: np.ndarray, alpha: float) -> np.ndarray:
+        l_ref = self._logit(p_open)
+        delta = self._logit(p_dc) - l_ref
+        shift = np.clip(alpha * delta, -self.max_logit_shift, self.max_logit_shift)
+        return np.clip(self._sigmoid(l_ref + shift), 1e-6, 1.0 - 1e-6)
+
+    def fit(self, p_open: np.ndarray, p_dc: np.ndarray, y: np.ndarray) -> "BinaryMarketAnchoredModel":
+        if len(y) < 20:
+            self.alpha = 0.0
+            return self
+
+        def _obj(a: float) -> float:
+            p = self._blend(p_open, p_dc, a)
+            ce = float(-np.mean(y * np.log(p) + (1.0 - y) * np.log(1.0 - p)))
+            return ce + self.l2_reg * (a ** 2)
+
+        res = minimize_scalar(_obj, bounds=(0.0, 1.0), method="bounded")
+        self.alpha = float(res.x) if res.success else 0.0
+        return self
+
+    def predict(self, p_open: np.ndarray, p_dc: np.ndarray) -> np.ndarray:
+        return self._blend(p_open, p_dc, self.alpha)
+
+
+def _eval_binary_ev_tiers(
+    records: list[dict[str, Any]],
+    *,
+    is_ah: bool,
+    thresholds: tuple[float, ...] = (0.0, 0.02, 0.03, 0.05),
+    min_delta_p_filter: float = 0.015,
+    max_ev_cap_filter: float = 0.15,
+) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for th in thresholds:
+        uf_pnls, uf_wins, uf_pushes, uf_clvs = [], [], 0, []
+        fl_pnls, fl_wins, fl_pushes, fl_clvs = [], [], 0, []
+        anom_skipped = 0
+
+        for r in records:
+            ev = r["best_ev"]
+            if ev < th:
+                continue
+            uf_pnls.append(r["pnl"])
+            uf_wins.append(r["won"])
+            uf_pushes += r.get("push", 0)
+            if r.get("clv_pct") is not None:
+                uf_clvs.append(r["clv_pct"])
+
+            if ev > max_ev_cap_filter:
+                anom_skipped += 1
+                continue
+            if r["delta_p"] < min_delta_p_filter:
+                continue
+            fl_pnls.append(r["pnl"])
+            fl_wins.append(r["won"])
+            fl_pushes += r.get("push", 0)
+            if r.get("clv_pct") is not None:
+                fl_clvs.append(r["clv_pct"])
+
+        def _pack(pnls: list[float], wins: list[int], pushes: int, clvs: list[float]) -> dict[str, Any]:
+            n = len(pnls)
+            d: dict[str, Any] = {
+                "bets": n,
+                "roi_pct": round(sum(pnls) / n * 100.0, 2) if n else 0.0,
+                "avg_clv_pct": round(sum(clvs) / len(clvs), 2) if clvs else None,
+            }
+            if is_ah:
+                d["win_or_half_rate_pct"] = round(sum(wins) / n * 100.0, 2) if n else 0.0
+                d["pushes"] = pushes
+            else:
+                d["win_rate_pct"] = round(sum(wins) / n * 100.0, 2) if n else 0.0
+            return d
+
+        fl_dict = _pack(fl_pnls, fl_wins, fl_pushes, fl_clvs)
+        fl_dict["anomaly_skipped"] = anom_skipped
+        key = f"ev_{int(round(th * 100))}"
+        out[key] = {
+            "threshold_pct": int(round(th * 100)),
+            "unfiltered": _pack(uf_pnls, uf_wins, uf_pushes, uf_clvs),
+            "filtered": fl_dict,
+        }
+    return out
+
+
+def run_walk_forward_ah_ou_backtest(
+    df: pd.DataFrame,
+    min_train_matches: int = 380,
+    step_size: int = 190,
+) -> dict[str, Any]:
+    """Run strict Walk-Forward OOS backtest for EPL O/U 2.5 and Asian Handicap (AH)."""
+    ordered = df.sort_values(["date", "home_team", "away_team"]).reset_index(drop=True)
+    X, _, meta = build_pre_match_features(ordered)
+    splits = generate_walk_forward_splits(
+        meta["date"], min_train_matches=min_train_matches, step_size=step_size
+    )
+    if not splits:
+        raise ValueError("Insufficient matches for Walk-Forward AH/O/U backtest.")
+
+    ou_records: list[dict[str, Any]] = []
+    ah_records: list[dict[str, Any]] = []
+
+    for train_idx, test_idx in splits:
+        assert meta.loc[train_idx, "date"].max() < meta.loc[test_idx, "date"].min()
+        val_cut = max(20, int(len(train_idx) * 0.8))
+        sub_tr = train_idx[:val_cut]
+        sub_va = train_idx[val_cut:]
+
+        dc_sub = DixonColesBaseline().fit(meta.iloc[sub_tr])
+        mats_va = dc_sub.predict_matrices(X.iloc[sub_va])
+
+        # Fit O/U 2.5 & AH residuals strictly on sub_va (training fold only)
+        va_ou_open, va_ou_dc, va_ou_y = [], [], []
+        va_ah_open, va_ah_dc, va_ah_y = [], [], []
+        for pos, row_i in enumerate(sub_va):
+            r = ordered.iloc[row_i]
+            mat = mats_va[pos]
+            p_dc_o25 = float(np.clip(matrix_to_markets(mat)["prob_over25"], 1e-5, 1.0 - 1e-5))
+            if {"open_o25", "open_u25"} <= set(ordered.columns):
+                dev_ou = _safe_two_way_devig(r.get("open_o25"), r.get("open_u25"))
+                if dev_ou:
+                    va_ou_open.append(dev_ou[0])
+                    va_ou_dc.append(p_dc_o25)
+                    va_ou_y.append(1.0 if int(r["fthg"]) + int(r["ftag"]) >= 3 else 0.0)
+            if {"ah_line", "open_ahh", "open_aha"} <= set(ordered.columns) and pd.notna(r.get("ah_line")):
+                dev_ah = _safe_two_way_devig(r.get("open_ahh"), r.get("open_aha"))
+                if dev_ah:
+                    ah_ln = float(r["ah_line"])
+                    p_dc_ah = ah_fair_prob_from_matrix(mat, ah_ln)
+                    _, pnl2 = settle_asian_handicap(int(r["fthg"]), int(r["ftag"]), ah_ln, "H", 2.0, 1.0)
+                    va_ah_open.append(dev_ah[0])
+                    va_ah_dc.append(p_dc_ah)
+                    va_ah_y.append((pnl2 + 1.0) / 2.0)
+
+        mc_ou = BinaryMarketAnchoredModel().fit(
+            np.array(va_ou_open), np.array(va_ou_dc), np.array(va_ou_y)
+        )
+        mc_ah = BinaryMarketAnchoredModel().fit(
+            np.array(va_ah_open), np.array(va_ah_dc), np.array(va_ah_y)
+        )
+
+        dc_full = DixonColesBaseline().fit(meta.iloc[train_idx])
+        mats_te = dc_full.predict_matrices(X.iloc[test_idx])
+
+        for pos, row_i in enumerate(test_idx):
+            r = ordered.iloc[row_i]
+            mat = mats_te[pos]
+            season = str(r["season"])
+            hg, ag = int(r["fthg"]), int(r["ftag"])
+
+            # O/U 2.5 OOS
+            if {"open_o25", "open_u25"} <= set(ordered.columns):
+                oo, ou = r.get("open_o25"), r.get("open_u25")
+                dev_ou = _safe_two_way_devig(oo, ou)
+                if dev_ou:
+                    p_dc_o = float(np.clip(matrix_to_markets(mat)["prob_over25"], 1e-5, 1.0 - 1e-5))
+                    p_c_o = float(mc_ou.predict(np.array([dev_ou[0]]), np.array([p_dc_o]))[0])
+                    dev_close = _safe_two_way_devig(r.get("close_o25"), r.get("close_u25"))
+                    p_mkt_o = dev_close[0] if dev_close else dev_ou[0]
+                    y_o = 1 if (hg + ag) >= 3 else 0
+
+                    ev_o = calc_ev(p_c_o, float(oo))
+                    ev_u = calc_ev(1.0 - p_c_o, float(ou))
+                    idx = 0 if ev_o >= ev_u else 1
+                    best_ev = max(ev_o, ev_u)
+                    bet_odds = float(oo) if idx == 0 else float(ou)
+                    p_model_side = p_c_o if idx == 0 else (1.0 - p_c_o)
+                    p_open_side = dev_ou[idx]
+                    clv_pct = (
+                        calc_clv(bet_odds, 1.0 / max(dev_close[idx], 1e-9)) * 100.0
+                        if dev_close
+                        else None
+                    )
+                    ou_records.append(
+                        {
+                            "season": season,
+                            "date": str(r["date"])[:10],
+                            "p_dc": p_dc_o,
+                            "p_c": p_c_o,
+                            "p_mkt": p_mkt_o,
+                            "y": float(y_o),
+                            "best_ev": best_ev,
+                            "delta_p": p_model_side - p_open_side,
+                            "won": int(idx == (0 if y_o == 1 else 1)),
+                            "pnl": (bet_odds - 1.0) if idx == (0 if y_o == 1 else 1) else -1.0,
+                            "clv_pct": clv_pct,
+                        }
+                    )
+
+            # AH OOS
+            if {"ah_line", "open_ahh", "open_aha"} <= set(ordered.columns) and pd.notna(r.get("ah_line")):
+                ah_ln = float(r["ah_line"])
+                oh, oa = r.get("open_ahh"), r.get("open_aha")
+                dev_ah = _safe_two_way_devig(oh, oa)
+                if dev_ah:
+                    p_dc_h = ah_fair_prob_from_matrix(mat, ah_ln)
+                    p_c_h = float(mc_ah.predict(np.array([dev_ah[0]]), np.array([p_dc_h]))[0])
+                    close_ln = r.get("close_ah_line")
+                    dev_close_ah = (
+                        _safe_two_way_devig(r.get("close_ahh"), r.get("close_aha"))
+                        if close_ln is not None and pd.notna(close_ln) and abs(float(close_ln) - ah_ln) < 1e-6
+                        else None
+                    )
+                    p_mkt_h = dev_close_ah[0] if dev_close_ah else dev_ah[0]
+                    out_h, pnl2_h = settle_asian_handicap(hg, ag, ah_ln, "H", 2.0, 1.0)
+                    y_soft = (pnl2_h + 1.0) / 2.0
+
+                    ev_h = calc_ev(p_c_h, float(oh))
+                    ev_a = calc_ev(1.0 - p_c_h, float(oa))
+                    idx = 0 if ev_h >= ev_a else 1
+                    sel = "H" if idx == 0 else "A"
+                    best_ev = max(ev_h, ev_a)
+                    bet_odds = float(oh) if idx == 0 else float(oa)
+                    out_bet, pnl_bet = settle_asian_handicap(hg, ag, ah_ln, sel, bet_odds, 1.0)
+                    p_model_side = p_c_h if idx == 0 else (1.0 - p_c_h)
+                    p_open_side = dev_ah[idx]
+                    clv_pct = (
+                        calc_clv(bet_odds, 1.0 / max(dev_close_ah[idx], 1e-9)) * 100.0
+                        if dev_close_ah
+                        else None
+                    )
+                    ah_records.append(
+                        {
+                            "season": season,
+                            "date": str(r["date"])[:10],
+                            "p_dc": p_dc_h,
+                            "p_c": p_c_h,
+                            "p_mkt": p_mkt_h,
+                            "y": float(y_soft),
+                            "is_push_match": out_h == "PUSH",
+                            "best_ev": best_ev,
+                            "delta_p": p_model_side - p_open_side,
+                            "won": int(out_bet in {"WIN", "HALF_WIN"}),
+                            "push": int(out_bet == "PUSH"),
+                            "pnl": pnl_bet,
+                            "clv_pct": clv_pct,
+                        }
+                    )
+
+    def _summarize_market(recs: list[dict[str, Any]], is_ah: bool) -> dict[str, Any]:
+        c_key = "model_c_ah" if is_ah else "model_c_ou"
+
+        def _pack_sub(sub_recs: list[dict[str, Any]]) -> dict[str, Any]:
+            if not sub_recs:
+                return {"matches": 0, "metrics": {}, "stratified_ev": {}}
+            p_dc = np.array([x["p_dc"] for x in sub_recs], dtype=float)
+            p_c = np.array([x["p_c"] for x in sub_recs], dtype=float)
+            p_m = np.array([x["p_mkt"] for x in sub_recs], dtype=float)
+            y_v = np.array([x["y"] for x in sub_recs], dtype=float)
+            return {
+                "matches": len(sub_recs),
+                "metrics": {
+                    "model_a_dc": _binary_metrics(p_dc, y_v),
+                    c_key: _binary_metrics(p_c, y_v),
+                    "market_baseline": _binary_metrics(p_m, y_v),
+                },
+                "stratified_ev": _eval_binary_ev_tiers(sub_recs, is_ah=is_ah),
+            }
+
+        pin = [x for x in recs if x["season"] != "2627"]
+        avg = [x for x in recs if x["season"] == "2627"]
+        return {
+            "subsets": {
+                "pinnacle_subset": _pack_sub(pin),
+                "avg_fallback_subset": _pack_sub(avg),
+                "overall": _pack_sub(recs),
+            }
+        }
+
+    all_dates = sorted({x["date"] for x in (ou_records or ah_records)})
+    return {
+        "oos_matches": max(len(ou_records), len(ah_records)),
+        "oos_start_date": all_dates[0] if all_dates else None,
+        "oos_end_date": all_dates[-1] if all_dates else None,
+        "folds_count": len(splits),
+        "ou25": _summarize_market(ou_records, is_ah=False),
+        "ah": _summarize_market(ah_records, is_ah=True),
     }

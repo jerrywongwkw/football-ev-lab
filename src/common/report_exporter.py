@@ -12,6 +12,8 @@ DEFAULT_REPORT_DIR = Path("report")
 DEFAULT_MODE1_JSON = Path("data/history/mode1_proxy_backtest.json")
 DEFAULT_LIVE_JSON = Path("public/data/dashboard_live.json")
 DEFAULT_MODE3_JSON = Path("data/history/mode3_baseline.json")
+DEFAULT_MODE3_AH_OU_JSON = Path("data/history/mode3_ah_ou_backtest.json")
+DEFAULT_MODE1_AH_OU_JSON = Path("data/history/mode1_ah_ou_backtest.json")
 DEFAULT_MODE2_JSON = Path("data/history/mode2_backtest_2627.json")
 DEFAULT_EVO_JSON = Path("data/history/ai_evolution_log.json")
 
@@ -99,6 +101,33 @@ DB_SETTLE_CSV_HEADERS = [
     "ROI%",
 ]
 
+MODE1_AH_OU_CSV_HEADERS = [
+    "市場",
+    "範圍",
+    "分組",
+    "EV門檻",
+    "注數",
+    "平均賠率",
+    "勝/贏半率%",
+    "走盤數",
+    "ROI%",
+    "平均CLV%",
+]
+
+MODE3_AH_OU_CSV_HEADERS = [
+    "市場",
+    "類別",
+    "子集",
+    "名稱",
+    "LogLoss",
+    "Brier",
+    "注數",
+    "勝/贏半率%",
+    "ROI%",
+    "平均CLV%",
+    "異常跳過",
+]
+
 
 def _to_hkt_str(iso_str: str | None) -> str:
     """Format an ISO timestamp string into HKT (YYYY-MM-DD HH:MM)."""
@@ -161,9 +190,13 @@ def ensure_report_readme(report_dir: Path = DEFAULT_REPORT_DIR) -> Path:
 | :--- | :--- | :--- | :--- |
 | `mode1_proxy_backtest_latest.md` | `src/mode1_odds/proxy_backtest.py` | 執行 Mode 1 代理回測後自動覆寫 | 多聯賽軟硬盤去水對比（Power vs Multiplicative）、冷門誤報分析、分聯賽與賠率區間 ROI、即時 Top 10 價值場次 |
 | `mode1_proxy_backtest_latest.csv` | `src/mode1_odds/proxy_backtest.py` | 執行 Mode 1 代理回測後自動覆寫 | 結構化分層回測數據（`維度類型`、`分組名稱`、`去水方法`、`EV門檻`、`注數`、`平均賠率`、`勝率%`、`ROI%`） |
+| `mode1_ah_ou_backtest_latest.md` | `src/mode1_odds/proxy_backtest.py` | 執行 Mode 1 代理回測後自動覆寫 | 跨聯賽（核心 3 聯賽 `E0/SP1/D1` 與全 6 聯賽）同口徑開盤 AH 與 O/U 2.5 回測摘要、四分球 vs 整／半球拆解與平均 CLV% |
+| `mode1_ah_ou_backtest_latest.csv` | `src/mode1_odds/proxy_backtest.py` | 執行 Mode 1 代理回測後自動覆寫 | 結構化 Mode 1 AH & O/U 2.5 分層數據（`市場`、`範圍`、`分組`、`EV門檻`、`注數`、`平均賠率`、`勝/贏半率%`、`走盤數`、`ROI%`、`平均CLV%`） |
 | `mode1_live_fair_odds_latest.csv` | `src/mode1_odds/proxy_backtest.py` / 手動匯出 | 有傳入 `dashboard_live.json` 時輸出 | 全場馬會 1X2 賠率 vs 應有公平賠率、各方向 EV%、馬會抽水%、最佳方向與參考來源 |
 | `mode3_backtest_latest.md` | `src/mode3_ai/run_mode3.py` / `self_optimize.py` | 執行 Mode 3 回測或每週自我優化後自動覆寫 | Nested Walk-Forward CV 內外層切分、外層獨立驗收區 vs Pinnacle、完整 `pinnacle_subset` 模型與同口徑分層 EV、進化紀錄 |
 | `mode3_backtest_latest.csv` | `src/mode3_ai/run_mode3.py` / `self_optimize.py` | 執行 Mode 3 回測或每週自我優化後自動覆寫 | 結構化模型與分層 EV 指標（`類別`、`子集`、`名稱`、`LogLoss`、`Brier`、`注數`、`ROI%`、`平均CLV%`、`異常跳過`） |
+| `mode3_ah_ou_backtest_latest.md` | `src/mode3_ai/run_mode3.py` | 執行 Mode 3 `--mode backtest` 後自動覆寫 | 英超 Walk-Forward O/U 2.5（Model C-OU）與 AH（Model C-AH）模型對比、分層 EV（無濾網 vs 加濾網）與平均 CLV% |
+| `mode3_ah_ou_backtest_latest.csv` | `src/mode3_ai/run_mode3.py` | 執行 Mode 3 `--mode backtest` 後自動覆寫 | 結構化 Mode 3 AH & O/U 2.5 模型與分層 EV 數據（`市場`、`類別`、`子集`、`名稱`、`LogLoss`、`Brier`、`注數`、`勝/贏半率%`、`ROI%`、`平均CLV%`、`異常跳過`） |
 | `mode2_backtest_latest.md` | `src/mode2_players/backtest_mode2.py` | 執行 Mode 2 當季逐輪無洩漏回測後自動覆寫 | 當季逐輪（GW 1..k-1 無洩漏）1X2 LogLoss/Brier vs 市場基準、O/U 2.5 準確率與 ROI、上下盤 AH 勝率與 ROI、`EV >= 0%/3%/5%` 分層回測 |
 | `mode2_backtest_latest.csv` | `src/mode2_players/backtest_mode2.py` | 執行 Mode 2 當季逐輪無洩漏回測後自動覆寫 | 結構化 Mode 2 回測指標（`類別`、`市場`、`分層`、`LogLoss`、`Brier`、`準確率/勝率%`、`注數`、`ROI%`） |
 | `db_settlement_summary_latest.md` | `src/mode3_ai/settlement.py` | 每日賽果統一結算後自動覆寫 | `data/db/matches_results.csv` 場數與讓球覆蓋率，及 Mode 1 / Mode 2 / Mode 3 帳本實盤結算損益與 ROI |
@@ -845,6 +878,298 @@ def export_db_settlement_report(
     return {"readme": readme_path, "md": md_path, "csv": csv_path}
 
 
+def export_mode1_ah_ou_report(
+    data: dict[str, Any],
+    report_dir: Path = DEFAULT_REPORT_DIR,
+) -> dict[str, Path]:
+    """Export Mode 1 AH & O/U 2.5 multi-league proxy backtest (.md + utf-8-sig .csv)."""
+    report_dir.mkdir(parents=True, exist_ok=True)
+    readme_path = ensure_report_readme(report_dir)
+
+    updated_utc = str(data.get("updated_at") or "")
+    updated_hkt = _to_hkt_str(updated_utc)
+    core_leagues = ", ".join(data.get("core_3_leagues") or ["E0", "SP1", "D1"])
+    all_leagues = ", ".join(data.get("leagues") or [])
+    ah = data.get("ah") or {}
+    ou = data.get("ou25") or {}
+
+    md_lines: list[str] = [
+        "# Mode 1 跨聯賽 AH（亞洲讓球）與 O/U 2.5（大小球）同口徑回測報告",
+        "",
+        f"- **更新時間**：`{updated_hkt} HKT`（`{updated_utc}`）",
+        f"- **口徑鎖定**：開盤軟盤（`B365` / `max(B365, Avg)`）對比開盤 Pinnacle（`PAHH/PAHA`、`P>2.5/P<2.5`，2-Way Power 去水）；CLV% 對比同線收盤 Pinnacle（`PCAHH/PCAHA`、`PC>2.5/PC<2.5`）",
+        f"- **核心 3 聯賽**：`{core_leagues}`（AH `{ah.get('core_3_matches', 0):,}` 場 / O/U `{ou.get('core_3_matches', 0):,}` 場）；**全 6 聯賽**：`{all_leagues}`（AH `{ah.get('total_matches', 0):,}` 場 / O/U `{ou.get('total_matches', 0):,}` 場）",
+        "",
+        "## 1. 亞洲讓球（AH）回測（vs B365 開盤）",
+        "",
+        "| 範圍 / 聯賽 | EV 門檻 | 注數 | 平均賠率 | 勝/贏半率% | 走盤數 | ROI% | 平均 CLV% |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    csv_rows: list[list[Any]] = []
+
+    def _add_ah_row(scope: str, group: str, tier_label: str, st: dict[str, Any]) -> None:
+        win_r = st.get("win_or_half_rate_pct", st.get("win_rate_pct"))
+        md_lines.append(
+            f"| {scope} · {group} | {tier_label} | {st.get('bets', 0)} | "
+            f"{_fmt_num(st.get('avg_odds'), 3)} | {_fmt_num(win_r, 2)}% | "
+            f"{st.get('pushes', 0)} | {_fmt_num(st.get('roi_pct'), 2)}% | "
+            f"{_fmt_num(st.get('avg_clv_pct'), 2)}% |"
+        )
+        csv_rows.append(
+            [
+                "AH",
+                scope,
+                group,
+                tier_label,
+                st.get("bets", 0),
+                _fmt_num(st.get("avg_odds"), 3, ""),
+                _fmt_num(win_r, 2, ""),
+                st.get("pushes", 0),
+                _fmt_num(st.get("roi_pct"), 2, ""),
+                _fmt_num(st.get("avg_clv_pct"), 2, ""),
+            ]
+        )
+
+    for scope_key, scope_label in (
+        ("core_3_tiers", "核心3聯賽"),
+        ("core_3_max_soft_tiers", "核心3聯賽(max軟盤)"),
+        ("all_6_tiers", "全6聯賽"),
+    ):
+        tmap = ah.get(scope_key) or {}
+        for ev_k in ("ev_0", "ev_1", "ev_2", "ev_3", "ev_5"):
+            if ev_k in tmap:
+                _add_ah_row(scope_label, "合計", f"EV >= {ev_k.replace('ev_', '')}%", tmap[ev_k])
+
+    for lg, lg_map in (ah.get("core_3_by_league") or {}).items():
+        for ev_k in ("ev_0", "ev_2"):
+            if ev_k in lg_map:
+                _add_ah_row("核心分聯賽", lg, f"EV >= {ev_k.replace('ev_', '')}%", lg_map[ev_k])
+
+    for lg, st in (ah.get("all_by_league_ev2") or {}).items():
+        if lg not in (data.get("core_3_leagues") or []):
+            _add_ah_row("其他聯賽", lg, "EV >= 2%", st)
+
+    md_lines.extend(
+        [
+            "",
+            "### 1.1 AH 盤口類型拆解（四分球 `±0.25/0.75/...` vs 半/整數盤 `0/±0.5/±1.0`）",
+            "",
+            "| 範圍 / 盤口類型 | EV 門檻 | 注數 | 平均賠率 | 勝/贏半率% | 走盤數 | ROI% | 平均 CLV% |",
+            "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for lt_scope, lt_label in (("core_3_by_line_type", "核心3聯賽"), ("all_6_by_line_type", "全6聯賽")):
+        lt_map = ah.get(lt_scope) or {}
+        for lt_key, lt_name in (("quarter", "四分球盤"), ("half_or_whole", "半/整數盤")):
+            sub_map = lt_map.get(lt_key) or {}
+            for ev_k in ("ev_0", "ev_2"):
+                if ev_k in sub_map:
+                    _add_ah_row(lt_label, lt_name, f"EV >= {ev_k.replace('ev_', '')}%", sub_map[ev_k])
+
+    md_lines.extend(
+        [
+            "",
+            "## 2. 大小球（O/U 2.5）回測（vs B365 開盤）",
+            "",
+            "| 範圍 / 分組 | EV 門檻 | 注數 | 平均賠率 | 勝率% | ROI% | 平均 CLV% |",
+            "| :--- | :--- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+
+    def _add_ou_row(scope: str, group: str, tier_label: str, st: dict[str, Any]) -> None:
+        win_r = st.get("win_rate_pct")
+        md_lines.append(
+            f"| {scope} · {group} | {tier_label} | {st.get('bets', 0)} | "
+            f"{_fmt_num(st.get('avg_odds'), 3)} | {_fmt_num(win_r, 2)}% | "
+            f"{_fmt_num(st.get('roi_pct'), 2)}% | {_fmt_num(st.get('avg_clv_pct'), 2)}% |"
+        )
+        csv_rows.append(
+            [
+                "OU25",
+                scope,
+                group,
+                tier_label,
+                st.get("bets", 0),
+                _fmt_num(st.get("avg_odds"), 3, ""),
+                _fmt_num(win_r, 2, ""),
+                0,
+                _fmt_num(st.get("roi_pct"), 2, ""),
+                _fmt_num(st.get("avg_clv_pct"), 2, ""),
+            ]
+        )
+
+    for scope_key, scope_label in (
+        ("core_3_tiers", "核心3聯賽"),
+        ("core_3_max_soft_tiers", "核心3聯賽(max軟盤)"),
+        ("all_6_tiers", "全6聯賽"),
+    ):
+        tmap = ou.get(scope_key) or {}
+        for ev_k in ("ev_0", "ev_1", "ev_2", "ev_3", "ev_5"):
+            if ev_k in tmap:
+                _add_ou_row(scope_label, "合計", f"EV >= {ev_k.replace('ev_', '')}%", tmap[ev_k])
+
+    for lg, lg_map in (ou.get("core_3_by_league") or {}).items():
+        for ev_k in ("ev_0", "ev_2"):
+            if ev_k in lg_map:
+                _add_ou_row("核心分聯賽", lg, f"EV >= {ev_k.replace('ev_', '')}%", lg_map[ev_k])
+
+    for lg, st in (ou.get("all_by_league_ev2") or {}).items():
+        if lg not in (data.get("core_3_leagues") or []):
+            _add_ou_row("其他聯賽", lg, "EV >= 2%", st)
+
+    for side_scope, side_label in (("core_3_by_side", "核心3聯賽方向"), ("all_6_by_side", "全6聯賽方向")):
+        smap = ou.get(side_scope) or {}
+        for s_key in ("OVER", "UNDER"):
+            sub_map = smap.get(s_key) or {}
+            for ev_k in ("ev_0", "ev_2"):
+                if ev_k in sub_map:
+                    _add_ou_row(side_label, s_key, f"EV >= {ev_k.replace('ev_', '')}%", sub_map[ev_k])
+
+    md_path = report_dir / "mode1_ah_ou_backtest_latest.md"
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    csv_path = _write_csv(
+        report_dir / "mode1_ah_ou_backtest_latest.csv",
+        MODE1_AH_OU_CSV_HEADERS,
+        csv_rows,
+    )
+    return {"readme": readme_path, "md": md_path, "csv": csv_path}
+
+
+def export_mode3_ah_ou_report(
+    data: dict[str, Any],
+    report_dir: Path = DEFAULT_REPORT_DIR,
+) -> dict[str, Path]:
+    """Export Mode 3 EPL Walk-Forward AH & O/U 2.5 backtest (.md + utf-8-sig .csv)."""
+    report_dir.mkdir(parents=True, exist_ok=True)
+    readme_path = ensure_report_readme(report_dir)
+
+    updated_utc = str(data.get("updated_at") or "")
+    updated_hkt = _to_hkt_str(updated_utc)
+    seasons = ", ".join(str(s) for s in (data.get("seasons") or []))
+
+    md_lines: list[str] = [
+        "# Mode 3 英超 Walk-Forward AH 與 O/U 2.5 回測報告",
+        "",
+        f"- **更新時間**：`{updated_hkt} HKT`（`{updated_utc}`）",
+        f"- **聯賽 / 總樣本**：`{data.get('league', 'EPL')}` / `{data.get('history_matches', 0):,}` 場（賽季 `{seasons}`）；樣本外 `{data.get('oos_matches', 0):,}` 場（`{data.get('oos_start_date', '--')}..{data.get('oos_end_date', '--')}`）",
+        "- **嚴格隔離**：`pinnacle_subset`（`2223–2526` 具完整開收盤 Pinnacle 欄位）與 `avg_fallback_subset`（`2627`）分開統計；Model C 僅以折內殘差融合開盤先驗，同口徑對比開盤賠率。",
+        "",
+    ]
+    csv_rows: list[list[Any]] = []
+
+    for mkt_key, mkt_title in (("ou25", "O/U 2.5（大小球 2.5）"), ("ah", "AH（亞洲讓球）")):
+        mkt_block = data.get(mkt_key) or {}
+        subsets = mkt_block.get("subsets") or {}
+        pin_sub = subsets.get("pinnacle_subset") or {}
+        avg_sub = subsets.get("avg_fallback_subset") or {}
+        pin_metrics = pin_sub.get("metrics") or {}
+        pin_strat = pin_sub.get("stratified_ev") or {}
+
+        md_lines.extend(
+            [
+                f"## {mkt_title} — `pinnacle_subset`（{pin_sub.get('matches', 0)} 場）",
+                "",
+                "| 模型 | LogLoss | Brier | 備註 |",
+                "| :--- | ---: | ---: | :--- |",
+            ]
+        )
+        for m_name, m_vals in pin_metrics.items():
+            md_lines.append(
+                f"| {m_name} | {_fmt_num(m_vals.get('log_loss'), 4)} | {_fmt_num(m_vals.get('brier_score'), 4)} | 樣本外對齊 |"
+            )
+            csv_rows.append(
+                [
+                    mkt_key.upper(),
+                    "model_metrics",
+                    "pinnacle_subset",
+                    m_name,
+                    _fmt_num(m_vals.get("log_loss"), 4, ""),
+                    _fmt_num(m_vals.get("brier_score"), 4, ""),
+                    m_vals.get("matches", pin_sub.get("matches", 0)),
+                    "",
+                    "",
+                    "",
+                    "",
+                ]
+            )
+        if avg_sub and avg_sub.get("matches", 0) > 0:
+            for m_name, m_vals in (avg_sub.get("metrics") or {}).items():
+                csv_rows.append(
+                    [
+                        mkt_key.upper(),
+                        "model_metrics",
+                        "avg_fallback_subset",
+                        m_name,
+                        _fmt_num(m_vals.get("log_loss"), 4, ""),
+                        _fmt_num(m_vals.get("brier_score"), 4, ""),
+                        m_vals.get("matches", avg_sub.get("matches", 0)),
+                        "",
+                        "",
+                        "",
+                        "",
+                    ]
+                )
+
+        md_lines.extend(
+            [
+                "",
+                "| EV 門檻 | 無濾網注數 | 無濾網勝/贏半% | 無濾網 ROI% | 無濾網 CLV% | 加濾網注數 | 加濾網勝/贏半% | 加濾網 ROI% | 加濾網 CLV% | 跳過異常 |",
+                "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            ]
+        )
+        for ev_k in ("ev_0", "ev_2", "ev_3", "ev_5"):
+            t = pin_strat.get(ev_k) or {}
+            uf = t.get("unfiltered") or {}
+            fl = t.get("filtered") or {}
+            uf_win = uf.get("win_or_half_rate_pct", uf.get("win_rate_pct"))
+            fl_win = fl.get("win_or_half_rate_pct", fl.get("win_rate_pct"))
+            lbl = f"EV >= {t.get('threshold_pct', ev_k.replace('ev_', ''))}%"
+            md_lines.append(
+                f"| {lbl} | {uf.get('bets', 0)} | {_fmt_num(uf_win, 2)}% | {_fmt_num(uf.get('roi_pct'), 2)}% | {_fmt_num(uf.get('avg_clv_pct'), 2)}% | "
+                f"{fl.get('bets', 0)} | {_fmt_num(fl_win, 2)}% | {_fmt_num(fl.get('roi_pct'), 2)}% | {_fmt_num(fl.get('avg_clv_pct'), 2)}% | {fl.get('anomaly_skipped', 0)} |"
+            )
+            csv_rows.append(
+                [
+                    mkt_key.upper(),
+                    "stratified_ev_unfiltered",
+                    "pinnacle_subset",
+                    ev_k,
+                    "",
+                    "",
+                    uf.get("bets", 0),
+                    _fmt_num(uf_win, 2, ""),
+                    _fmt_num(uf.get("roi_pct"), 2, ""),
+                    _fmt_num(uf.get("avg_clv_pct"), 2, ""),
+                    0,
+                ]
+            )
+            csv_rows.append(
+                [
+                    mkt_key.upper(),
+                    "stratified_ev_filtered",
+                    "pinnacle_subset",
+                    ev_k,
+                    "",
+                    "",
+                    fl.get("bets", 0),
+                    _fmt_num(fl_win, 2, ""),
+                    _fmt_num(fl.get("roi_pct"), 2, ""),
+                    _fmt_num(fl.get("avg_clv_pct"), 2, ""),
+                    fl.get("anomaly_skipped", 0),
+                ]
+            )
+        md_lines.append("")
+
+    md_path = report_dir / "mode3_ah_ou_backtest_latest.md"
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    csv_path = _write_csv(
+        report_dir / "mode3_ah_ou_backtest_latest.csv",
+        MODE3_AH_OU_CSV_HEADERS,
+        csv_rows,
+    )
+    return {"readme": readme_path, "md": md_path, "csv": csv_path}
+
+
 def export_all_from_disk(report_dir: Path = DEFAULT_REPORT_DIR) -> dict[str, Path]:
     """Generate Mode 1, Mode 2, and Mode 3 reports from existing local history JSONs."""
     exported: dict[str, Path] = {"readme": ensure_report_readme(report_dir)}
@@ -855,6 +1180,13 @@ def export_all_from_disk(report_dir: Path = DEFAULT_REPORT_DIR) -> dict[str, Pat
         for k, v in res1.items():
             if k != "readme":
                 exported[f"mode1_{k}"] = v
+
+    m1_ah_ou = _load_json_safe(DEFAULT_MODE1_AH_OU_JSON)
+    if isinstance(m1_ah_ou, dict):
+        res1_ao = export_mode1_ah_ou_report(m1_ah_ou, report_dir=report_dir)
+        for k, v in res1_ao.items():
+            if k != "readme":
+                exported[f"mode1_ah_ou_{k}"] = v
 
     m2 = _load_json_safe(DEFAULT_MODE2_JSON)
     if isinstance(m2, dict):
@@ -870,6 +1202,13 @@ def export_all_from_disk(report_dir: Path = DEFAULT_REPORT_DIR) -> dict[str, Pat
         for k, v in res3.items():
             if k != "readme":
                 exported[f"mode3_{k}"] = v
+
+    m3_ah_ou = _load_json_safe(DEFAULT_MODE3_AH_OU_JSON)
+    if isinstance(m3_ah_ou, dict):
+        res3_ao = export_mode3_ah_ou_report(m3_ah_ou, report_dir=report_dir)
+        for k, v in res3_ao.items():
+            if k != "readme":
+                exported[f"mode3_ah_ou_{k}"] = v
 
     return exported
 
