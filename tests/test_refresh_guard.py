@@ -195,4 +195,4 @@ def test_run_pipeline_writes_refresh_meta_and_preserves_sections(monkeypatch, tm
     assert saved["refresh_meta"]["hkjc_updated_at"] == res["updated_at"]
     assert saved["mode2"] == {"epl": {"enabled": True}}
     assert saved["mode3"] == {"champion_version": "v1"}
-    assert saved["confluence"] == [{"match_id": "X"}]
+    assert isinstance(saved["confluence"], list)

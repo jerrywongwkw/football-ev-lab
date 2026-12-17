@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-17T14:53:13.685785+00:00",
+    "decision": "PROMOTED",
+    "champion_version": "v2-optuna",
+    "champion_log_loss": 0.9785,
+    "champion_brier": 0.5831,
+    "challenger_log_loss": 0.975,
+    "challenger_brier": 0.5807,
+    "benchmark_status": "BELOW_MARKET_CALIBRATING",
+    "trials_completed": 25,
+    "best_params": {
+      "dc_weight": 0.26469905943393446,
+      "learning_rate": 0.07817507766587352,
+      "num_leaves": 26,
+      "min_child_samples": 44,
+      "exp_decay_halflife": 760.0
+    }
+  }
+]

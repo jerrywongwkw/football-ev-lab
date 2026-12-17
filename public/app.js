@@ -49,6 +49,16 @@
     m2PredictionsBody: document.getElementById("m2-predictions-body"),
     m2PlayersBody: document.getElementById("m2-players-body"),
     m2TeamsBody: document.getElementById("m2-teams-body"),
+    confBadge: document.getElementById("conf-badge"),
+    confluenceBody: document.getElementById("confluence-body"),
+    m3Version: document.getElementById("m3-version"),
+    m3Logloss: document.getElementById("m3-logloss"),
+    m3Status: document.getElementById("m3-status"),
+    m3Settled: document.getElementById("m3-settled"),
+    m3ModelsBody: document.getElementById("m3-models-body"),
+    m3StratBody: document.getElementById("m3-strat-body"),
+    m3PredsBody: document.getElementById("m3-preds-body"),
+    m3EvoBody: document.getElementById("m3-evo-body"),
   };
 
   function escapeHtml(str) {
@@ -617,6 +627,173 @@
     }
   }
 
+  function renderConfluence(data) {
+    if (!els.confluenceBody || !els.confBadge) return;
+    const items = data.confluence || [];
+    els.confBadge.textContent = `${items.length} 筆`;
+    if (!items.length) {
+      els.confluenceBody.innerHTML =
+        '<tr><td colspan="6" class="px-4 py-4 text-center text-slate-500">目前無 ≥ 2 個模式同方向正 EV 共振賽事</td></tr>';
+      return;
+    }
+
+    const selLabel = { H: "主勝 (H)", D: "和局 (D)", A: "客勝 (A)", O: "大球 (O)", U: "小球 (U)" };
+    els.confluenceBody.innerHTML = items
+      .map((c) => {
+        const levelCls =
+          c.level === "3/3"
+            ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+            : "bg-amber-500/15 text-amber-300 border-amber-500/40";
+        const riskTag = c.mode3_calibrating
+          ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">M3校準中</span>'
+          : "";
+        const evList = Object.entries(c.mode_evs || {})
+          .map(([m, ev]) => `${m.toUpperCase()} +${Number(ev).toFixed(2)}%`)
+          .join(" · ");
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-4 py-2.5">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold border ${levelCls}">${escapeHtml(c.level)}</span>
+              ${riskTag}
+            </td>
+            <td class="px-4 py-2.5">
+              <div class="font-medium text-slate-100">${escapeHtml(c.home_team)} <span class="text-slate-500">vs</span> ${escapeHtml(c.away_team)}</div>
+              <div class="font-mono text-xs text-slate-400">${formatHKT(c.kickoff_utc)}</div>
+            </td>
+            <td class="px-4 py-2.5 font-mono text-slate-200">
+              ${escapeHtml(c.market)} · <span class="text-amber-300">${selLabel[c.selection] || escapeHtml(c.selection)}</span>
+              ${c.hkjc_odds ? `<span class="text-slate-400">@${Number(c.hkjc_odds).toFixed(2)}</span>` : ""}
+            </td>
+            <td class="px-4 py-2.5 font-mono text-xs text-slate-300">${escapeHtml(evList)}</td>
+            <td class="px-4 py-2.5 text-right font-mono font-bold text-emerald-400">+${Number(c.weighted_ev_pct ?? c.avg_ev_pct ?? 0).toFixed(2)}%</td>
+            <td class="px-4 py-2.5 text-right font-mono text-amber-300">${Number(c.kelly_stake_pct ?? 0).toFixed(2)}%</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderMode3(data) {
+    if (!els.m3Version || !els.m3ModelsBody || !els.m3StratBody || !els.m3PredsBody || !els.m3EvoBody) {
+      return;
+    }
+    const m3 = data.mode3 || null;
+    if (!m3) {
+      els.m3Version.textContent = "--";
+      els.m3Logloss.textContent = "--";
+      els.m3Status.innerHTML = '<span class="text-xs font-mono text-slate-500">尚未載入</span>';
+      els.m3Settled.textContent = "--";
+      return;
+    }
+
+    els.m3Version.textContent = m3.champion_version || "--";
+    const metrics = m3.metrics || {};
+    const llStr = metrics.log_loss != null ? Number(metrics.log_loss).toFixed(4) : "--";
+    const mktLlStr = metrics.market_log_loss != null ? Number(metrics.market_log_loss).toFixed(4) : "--";
+    els.m3Logloss.textContent = `${llStr} vs ${mktLlStr}`;
+
+    const isBeating = m3.benchmark_status === "BEATING_MARKET";
+    els.m3Status.innerHTML = isBeating
+      ? '<span class="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">跑贏 Pinnacle 基準</span>'
+      : '<span class="px-2 py-0.5 rounded text-xs font-mono bg-amber-500/15 text-amber-300 border border-amber-500/40">校準中（尚未跑贏 Pinnacle 收盤基準）</span>';
+
+    const st = m3.settlement || {};
+    els.m3Settled.textContent = `${st.settled_bets ?? 0} 筆 / ${Number(st.roi_pct ?? 0).toFixed(2)}% / CLV ${Number(st.avg_clv_pct ?? 0).toFixed(2)}%`;
+
+    const modelLabels = {
+      model_a_dc: "Model A · Dixon-Coles",
+      model_b_tree: "Model B · LightGBM",
+      ensemble_raw: "Raw Ensemble (A+B)",
+      ensemble_calibrated: "溫度校準 Ensemble",
+      model_c_market_anchored: "Model C · 市場先驗錨定",
+      market_baseline: "Pinnacle 收盤基準",
+    };
+    const allModels = m3.all_models || {};
+    const modelEntries = Object.entries(allModels);
+    if (!modelEntries.length) {
+      els.m3ModelsBody.innerHTML =
+        '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">尚無回測模型對比資料</td></tr>';
+    } else {
+      els.m3ModelsBody.innerHTML = modelEntries
+        .map(([k, val]) => {
+          const m = val || {};
+          const highlight = k === "model_c_market_anchored" ? "bg-sky-500/5" : k === "market_baseline" ? "bg-slate-800/30" : "";
+          return `
+            <tr class="hover:bg-slate-800/40 ${highlight}">
+              <td class="px-4 py-2 text-slate-200 font-medium">${escapeHtml(modelLabels[k] || k)}</td>
+              <td class="px-3 py-2 text-right font-mono text-sky-300">${Number(m.log_loss ?? 0).toFixed(4)}</td>
+              <td class="px-3 py-2 text-right font-mono text-slate-300">${Number(m.brier_score ?? 0).toFixed(4)}</td>
+              <td class="px-3 py-2 text-right font-mono text-slate-400">${m.sim_bets ?? 0}</td>
+              <td class="px-4 py-2 text-right font-mono text-slate-200">${Number(m.sim_roi_pct ?? 0).toFixed(2)}%</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    const strat = Object.values(m3.stratified_ev || {});
+    if (!strat.length) {
+      els.m3StratBody.innerHTML =
+        '<tr><td colspan="3" class="px-4 py-6 text-center text-slate-500">尚無分層 EV 回測資料</td></tr>';
+    } else {
+      els.m3StratBody.innerHTML = strat
+        .map((row) => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-4 py-2 font-mono text-slate-200">EV ≥ ${row.threshold_pct}%</td>
+            <td class="px-3 py-2 text-right font-mono text-slate-300">${row.vs_ref_bets} 筆 / ${Number(row.vs_ref_roi_pct ?? 0).toFixed(2)}%</td>
+            <td class="px-4 py-2 text-right font-mono text-slate-300">${row.vs_close_bets} 筆 / ${Number(row.vs_close_roi_pct ?? 0).toFixed(2)}%</td>
+          </tr>
+        `)
+        .join("");
+    }
+
+    const preds = m3.predictions || [];
+    if (!preds.length) {
+      els.m3PredsBody.innerHTML =
+        '<tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">目前無 Mode 3 賽程預測</td></tr>';
+    } else {
+      els.m3PredsBody.innerHTML = preds
+        .map((pr) => {
+          const p = pr.probs_1x2 || {};
+          const evHtml = pr.best_selection
+            ? `<span class="text-emerald-400 font-bold">${escapeHtml(pr.best_selection)} +${Number(pr.best_ev_pct).toFixed(2)}%</span> (${Number(pr.kelly_stake_pct ?? 0).toFixed(2)}%)`
+            : '<span class="text-slate-500">無 ≥2.5% 正 EV</span>';
+          return `
+            <tr class="hover:bg-slate-800/40">
+              <td class="px-4 py-2 font-mono text-xs text-slate-400">${formatHKT(pr.kickoff_utc)}</td>
+              <td class="px-4 py-2 text-slate-100 font-medium">${escapeHtml(pr.home_team)} <span class="text-slate-500">vs</span> ${escapeHtml(pr.away_team)}</td>
+              <td class="px-3 py-2 text-center font-mono text-xs text-slate-300">${(Number(p.H ?? 0) * 100).toFixed(1)}% / ${(Number(p.D ?? 0) * 100).toFixed(1)}% / ${(Number(p.A ?? 0) * 100).toFixed(1)}%</td>
+              <td class="px-4 py-2 text-right font-mono text-xs">${evHtml}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    const evo = (m3.evolution_log || []).slice().reverse();
+    if (!evo.length) {
+      els.m3EvoBody.innerHTML =
+        '<tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">尚未執行 Optuna 守門進化</td></tr>';
+    } else {
+      els.m3EvoBody.innerHTML = evo
+        .map((e) => {
+          const badge =
+            e.decision === "PROMOTED"
+              ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">PROMOTED</span>'
+              : '<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-400 border border-slate-700">REJECTED</span>';
+          return `
+            <tr class="hover:bg-slate-800/40">
+              <td class="px-4 py-2 font-mono text-xs text-slate-400">${formatHKT(e.timestamp)}</td>
+              <td class="px-3 py-2">${badge}</td>
+              <td class="px-3 py-2 text-right font-mono text-slate-300">${Number(e.champion_log_loss ?? 0).toFixed(4)}</td>
+              <td class="px-4 py-2 text-right font-mono text-slate-200">${Number(e.challenger_log_loss ?? 0).toFixed(4)} / ${Number(e.challenger_brier ?? 0).toFixed(4)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+  }
+
   async function loadDashboard(showToastOnDone = false) {
     if (els.reloadBtn) {
       els.reloadBtn.disabled = true;
@@ -643,6 +820,11 @@
         (data.matches || []).filter((m) => m.steam_alert).map((m) => m.match_id)
       );
       renderSummary(data);
+      try {
+        renderConfluence(data);
+      } catch (confErr) {
+        showBanner(`共振區塊渲染失敗（${confErr.message}）。`, true);
+      }
       renderValueBets(data.value_bets || [], steamIds);
       populateLeagueFilter(data.matches || []);
       renderMatches();
@@ -650,6 +832,11 @@
         renderMode2(data);
       } catch (m2Err) {
         showBanner(`模式 2 資料渲染失敗（${m2Err.message}），請重新整理或檢查資料格式。`, true);
+      }
+      try {
+        renderMode3(data);
+      } catch (m3Err) {
+        showBanner(`模式 3 資料渲染失敗（${m3Err.message}），請重新整理或檢查資料格式。`, true);
       }
       if (showToastOnDone) {
         showRefreshToast(formatRefreshSummary(data));

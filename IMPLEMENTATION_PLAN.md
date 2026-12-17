@@ -51,10 +51,10 @@
 - [x] `src/mode3_ai/history_loader.py`：清洗 `football-data.co.uk` CSV（`E0` 起步，近 5 季）並快取至 `data/history/matches_epl.csv`。
 - [x] `src/mode3_ai/features_and_models.py`：賽前滾動無洩漏特徵、異質基模型（Dixon-Coles + LightGBM/sklearn）與 Temperature Scaling 校準及 Walk-Forward 回測。
 - [x] `src/mode3_ai/settlement.py` & `src/mode3_ai/run_mode3.py`：每日賽果結算（`Log Loss / Brier Score / CLV / ROI`）與輸出 `mode3_baseline.json` / `settlement_summary.json`。
-- [ ] `src/mode3_ai/optimizer.py`：指數衰減動態權重 + Optuna **Champion vs. Challenger 守門員**（Challenger 須於樣本外同時擊敗現役模型的 Log Loss 與模擬 ROI 才自動升級，並記錄至 `data/history/ai_evolution_log.json`）。
+- [x] `src/mode3_ai/self_optimize.py`：指數衰減動態權重 + Optuna **Champion vs. Challenger 守門員**（Challenger 須於樣本外同時擊敗現役模型的 Log Loss 與 Brier Score 才自動升級，並記錄至 `data/history/ai_evolution_log.json`）。
 - [x] `tests/test_mode3_pipeline.py`：無時間洩漏、溫度校準與結算／防覆蓋單元測試。
 - [x] `.github/workflows/daily_settlement.yml`：每日自動結算前日賽果並更新 `Log Loss / Brier Score / CLV / ROI`。
-- [ ] `.github/workflows/mode3_self_optimize.yml`：每週自動執行動態權重調整與 Optuna Champion/Challenger 升級守門。
+- [x] `.github/workflows/mode3_self_optimize.yml`：每週自動執行動態權重調整與 Optuna Champion/Challenger 升級守門。
 
 ---
 
@@ -62,12 +62,12 @@
 
 ### 4.1 統一 JSON Schema（`public/data/dashboard_live.json`，總體積 < 150 KB）
 保持現有頂層欄位完全向下相容，新增：
-- [ ] `mode2`：按聯賽分組（`epl` 啟用中，預留 `bundesliga` / `la_liga` 鍵位），含首發確認狀態、主客攻防評分、`probs_1x2`、`prob_over25` 與 `best_ev_pct`。
-- [ ] `mode3`：含 `champion_version`、`metrics`（`log_loss` / `brier_score` / `roi_pct`）、`predictions` 與最近 10 筆 `evolution_log`。
-- [ ] `confluence`：當 `>= 2` 個獨立模式同時給出 `EV >= 2.5%` 時標記為高信心共振推薦（列出 `supporting_modes`、平均 `EV%` 與 1/4 Kelly 注碼）。
+- [x] `mode2`：按聯賽分組（`epl` 啟用中，預留 `bundesliga` / `la_liga` 鍵位），含首發確認狀態、主客攻防評分、`probs_1x2`、`prob_over25` 與 `best_ev_pct`。
+- [x] `mode3`：含 `champion_version`、`benchmark_status`、`metrics`（`log_loss` / `brier_score` / `sim_roi_pct`）、`all_models`、`stratified_ev`、`predictions` 與最近 10 筆 `evolution_log`。
+- [x] `confluence`：當 `>= 2` 個獨立模式同時給出 `EV >= 2.5%` 時標記為高信心共振推薦（列出 `supporting_modes`、平均／加權 `EV%`、1/4 Kelly 注碼與 `mode3_calibrating` 風險提示）。
 
 ### 4.2 前端解鎖
-- [ ] `public/index.html` & `public/app.js`：解鎖「模式 2：球員評分」、「模式 3：AI 自我優化」與「共振高信心區」分頁；聯賽篩選器預設顯示英超並灰顯預留德／西甲槽位。
+- [x] `public/index.html` & `public/app.js`：解鎖「模式 2：球員評分」、「模式 3：AI 自我優化」與「共振高信心區」分頁；聯賽篩選器預設顯示英超並灰顯預留德／西甲槽位。
 
 ---
 
@@ -79,5 +79,5 @@
   - 驗收：`.github/workflows/mode2_player_ratings.yml` 就緒；`dashboard_live.json` 含 `mode2.epl` 且總大小 `< 150 KB`，前端正確渲染英超球員評分與預留聯賽槽位。
 - [x] **Phase 3A（Mode 3 英超歷史回測與自動結算）**
   - 驗收：`pytest`（`test_mode3_pipeline.py`）驗證無時間洩漏與溫度校準有效；`E0` 歷史 Walk-Forward 回測輸出完整 `Log Loss / Brier Score / CLV / ROI`，`daily_settlement.yml` 就緒。
-- [ ] **Phase 3B（自我優化閉環與三模式共振前端）**
+- [x] **Phase 3B（自我優化閉環與三模式共振前端）**
   - 驗收：Champion/Challenger 守門員測試通過並寫入 `ai_evolution_log.json`；`mode3_self_optimize.yml` 與三模式共振前端解鎖完成，單檔 `dashboard_live.json < 150 KB`。

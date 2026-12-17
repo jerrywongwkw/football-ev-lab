@@ -12,6 +12,7 @@ from typing import Any
 import pandas as pd
 import requests
 
+from src.common.confluence import compute_confluence
 from src.common.devig import calc_ev, calc_kelly
 from src.common.leagues_config import get_league_config
 from src.mode1_odds.clv_tracker import load_signals_log, save_signals_log
@@ -23,6 +24,7 @@ ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/s
 SIGNALS_LOG_PATH = Path("data/history/signals_log.json")
 SETTLEMENT_SUMMARY_PATH = Path("data/history/settlement_summary.json")
 BASELINE_PATH = Path("data/history/mode3_baseline.json")
+EVOLUTION_LOG_PATH = Path("data/history/ai_evolution_log.json")
 DASHBOARD_PATH = Path("public/data/dashboard_live.json")
 
 
@@ -253,8 +255,9 @@ def merge_mode3_into_dashboard(
     dashboard_path: Path = DASHBOARD_PATH,
     baseline_path: Path = BASELINE_PATH,
     summary_path: Path = SETTLEMENT_SUMMARY_PATH,
+    evolution_log_path: Path = EVOLUTION_LOG_PATH,
 ) -> dict[str, Any]:
-    """Safely merge Mode 3 summary into dashboard_live.json without clearing Mode 1/2."""
+    """Safely merge Mode 3 summary & recompute confluence without clearing Mode 1/2."""
     dashboard: dict[str, Any] = {}
     if dashboard_path.exists():
         try:
@@ -276,31 +279,45 @@ def merge_mode3_into_dashboard(
         except (OSError, ValueError):
             settlement_summary = None
 
-    cal_metrics = (
-        ((baseline_data or {}).get("metrics") or {}).get("ensemble_calibrated") or {}
-    )
-    mkt_metrics = (
-        ((baseline_data or {}).get("metrics") or {}).get("market_baseline") or {}
-    )
+    evolution_log: list[dict[str, Any]] = []
+    if evolution_log_path.exists():
+        try:
+            loaded_evo = json.loads(evolution_log_path.read_text(encoding="utf-8"))
+            if isinstance(loaded_evo, list):
+                evolution_log = loaded_evo[-10:]
+        except (OSError, ValueError):
+            evolution_log = []
+
+    all_metrics = (baseline_data or {}).get("metrics") or {}
+    mc_metrics = all_metrics.get("model_c_market_anchored") or all_metrics.get("ensemble_calibrated") or {}
+    mkt_metrics = all_metrics.get("market_baseline") or {}
+    benchmark_status = (baseline_data or {}).get("benchmark_status", "BELOW_MARKET_CALIBRATING")
 
     mode3_block = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "champion_version": "v1-baseline-dc-lgbm",
+        "champion_version": (baseline_data or {}).get("champion_version", "v1-market-anchored"),
+        "benchmark_status": benchmark_status,
         "tree_backend": (baseline_data or {}).get("tree_backend", "lightgbm"),
         "avg_temperature": (baseline_data or {}).get("avg_temperature", 1.0),
+        "avg_alpha_dc": (baseline_data or {}).get("avg_alpha_dc", 0.0),
+        "avg_alpha_tree": (baseline_data or {}).get("avg_alpha_tree", 0.0),
         "backtest_oos_matches": (baseline_data or {}).get("oos_matches", 0),
         "metrics": {
-            "log_loss": cal_metrics.get("log_loss"),
-            "brier_score": cal_metrics.get("brier_score"),
-            "sim_roi_pct": cal_metrics.get("sim_roi_pct"),
+            "log_loss": mc_metrics.get("log_loss"),
+            "brier_score": mc_metrics.get("brier_score"),
+            "sim_roi_pct": mc_metrics.get("sim_roi_pct"),
             "market_log_loss": mkt_metrics.get("log_loss"),
             "market_brier_score": mkt_metrics.get("brier_score"),
         },
+        "all_models": all_metrics,
+        "stratified_ev": (baseline_data or {}).get("stratified_ev") or {},
         "settlement": settlement_summary or {},
         "predictions": _build_mode3_preview_predictions(dashboard),
+        "evolution_log": evolution_log,
     }
 
     dashboard["mode3"] = mode3_block
+    dashboard["confluence"] = compute_confluence(dashboard)
     dashboard_path.parent.mkdir(parents=True, exist_ok=True)
     dashboard_path.write_text(
         json.dumps(dashboard, ensure_ascii=False, separators=(",", ":")),

@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from src.common.confluence import compute_confluence
 from src.common.leagues_config import LEAGUES, get_enabled_leagues, get_league_config
 from src.mode2_players.espn_fetcher import fetch_espn_fixtures
 from src.mode2_players.fpl_fetcher import fetch_fpl_players
@@ -218,6 +219,7 @@ def run_mode2(
         mode2_block["errors"] = all_errors
 
     dashboard["mode2"] = mode2_block
+    dashboard["confluence"] = compute_confluence(dashboard)
     dashboard_path.parent.mkdir(parents=True, exist_ok=True)
     dashboard_path.write_text(
         json.dumps(dashboard, ensure_ascii=False, separators=(",", ":")),

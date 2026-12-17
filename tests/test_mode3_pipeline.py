@@ -5,8 +5,11 @@ import json
 import numpy as np
 import pytest
 
+from src.common.confluence import compute_confluence
 from src.mode3_ai.features_and_models import (
+    FEATURE_COLS,
     PRIOR_GOALS,
+    MarketAnchoredModel,
     TemperatureScaler,
     build_pre_match_features,
     generate_walk_forward_splits,
@@ -14,6 +17,7 @@ from src.mode3_ai.features_and_models import (
     run_walk_forward_backtest,
 )
 from src.mode3_ai.history_loader import get_mock_history_df
+from src.mode3_ai.self_optimize import evaluate_champion_vs_challenger
 from src.mode3_ai.settlement import merge_mode3_into_dashboard, settle_signals
 
 
@@ -61,10 +65,124 @@ def test_mock_walk_forward_backtest_end_to_end():
         "model_b_tree",
         "ensemble_raw",
         "ensemble_calibrated",
+        "model_c_market_anchored",
         "market_baseline",
     ):
         assert 0.0 < res["metrics"][key]["log_loss"] < 2.0
         assert 0.0 < res["metrics"][key]["brier_score"] < 1.5
+    assert "stratified_ev" in res
+    assert set(res["stratified_ev"].keys()) == {"ev_0", "ev_3", "ev_5", "ev_8"}
+
+
+def test_feature_cols_exclude_closing_odds_and_market_anchored_valid():
+    forbidden = {"close_h", "close_d", "close_a", "PSCH", "PSCD", "PSCA", "close_pH"}
+    assert forbidden.isdisjoint(set(FEATURE_COLS))
+
+    rng = np.random.default_rng(11)
+    p_ref = rng.dirichlet([3, 2, 2], size=60)
+    p_a = rng.dirichlet([3, 2, 2], size=60)
+    p_b = rng.dirichlet([3, 2, 2], size=60)
+    y = rng.integers(0, 3, size=60)
+
+    mc = MarketAnchoredModel().fit(p_ref, p_a, p_b, y)
+    probs = mc.predict_proba(p_ref, p_a, p_b)
+    assert np.all(probs > 0.0) and np.all(probs < 1.0)
+    assert np.allclose(probs.sum(axis=1), 1.0, atol=1e-9)
+
+
+def test_gatekeeper_rejects_worse_and_promotes_better():
+    champ = {"log_loss": 0.9900, "brier_score": 0.5900}
+    worse_ll = {"log_loss": 0.9950, "brier_score": 0.5850}
+    worse_bs = {"log_loss": 0.9850, "brier_score": 0.5920}
+    better = {"log_loss": 0.9820, "brier_score": 0.5840}
+
+    assert evaluate_champion_vs_challenger(champ, worse_ll) == (False, "REJECTED")
+    assert evaluate_champion_vs_challenger(champ, worse_bs) == (False, "REJECTED")
+    assert evaluate_champion_vs_challenger(champ, better) == (True, "PROMOTED")
+
+
+def test_confluence_levels_and_direction_isolation():
+    dashboard = {
+        "value_bets": [
+            {
+                "match_id": "M1",
+                "home_team": "Arsenal",
+                "away_team": "Chelsea",
+                "kickoff_utc": "2026-12-19T15:00:00+00:00",
+                "market": "HAD",
+                "selection": "H",
+                "hkjc_odds": 1.95,
+                "ev_pct": 4.2,
+                "kelly_stake_pct": 1.1,
+            },
+            {
+                "match_id": "M2",
+                "home_team": "Liverpool",
+                "away_team": "Man City",
+                "kickoff_utc": "2026-12-19T17:30:00+00:00",
+                "market": "HAD",
+                "selection": "H",
+                "hkjc_odds": 2.30,
+                "ev_pct": 3.5,
+                "kelly_stake_pct": 0.8,
+            },
+        ],
+        "mode2": {
+            "epl": {
+                "predictions": [
+                    {
+                        "match_id": "E1",
+                        "home_team": "Arsenal",
+                        "away_team": "Chelsea",
+                        "kickoff_utc": "2026-12-19T15:00:00+00:00",
+                        "value_bets": [
+                            {
+                                "market": "HAD",
+                                "selection": "H",
+                                "hkjc_odds": 1.95,
+                                "ev_pct": 3.8,
+                                "kelly_stake_pct": 0.9,
+                            }
+                        ],
+                    },
+                    {
+                        "match_id": "E2",
+                        "home_team": "Liverpool",
+                        "away_team": "Manchester City",
+                        "kickoff_utc": "2026-12-19T17:30:00+00:00",
+                        "value_bets": [
+                            {
+                                "market": "HAD",
+                                "selection": "A",  # Opposite direction! Must NOT merge with M2 H
+                                "hkjc_odds": 3.10,
+                                "ev_pct": 4.0,
+                                "kelly_stake_pct": 0.7,
+                            }
+                        ],
+                    },
+                ]
+            }
+        },
+        "mode3": {
+            "benchmark_status": "BELOW_MARKET_CALIBRATING",
+            "predictions": [
+                {
+                    "match_id": "M1",
+                    "home_team": "Arsenal",
+                    "away_team": "Chelsea",
+                    "kickoff_utc": "2026-12-19T15:00:00+00:00",
+                    "best_selection": "H",
+                    "best_ev_pct": 3.1,
+                    "kelly_stake_pct": 0.7,
+                }
+            ],
+        },
+    }
+    conf = compute_confluence(dashboard)
+    assert len(conf) == 1
+    assert conf[0]["level"] == "3/3"
+    assert conf[0]["supporting_modes"] == ["mode1", "mode2", "mode3"]
+    assert conf[0]["mode3_calibrating"] is True
 
 
 def test_settlement_and_preserves_mode1_and_mode2(tmp_path):
@@ -133,6 +251,8 @@ def test_settlement_and_preserves_mode1_and_mode2(tmp_path):
             {
                 "updated_at": "2026-12-17T14:00:00+00:00",
                 "mode": "LIVE",
+                "refresh_meta": {"hkjc_updated_at": "2026-12-17T14:00:00+00:00"},
+                "clv_summary": {"total_signals": 2},
                 "summary": {"total_matches": 10},
                 "matches": [],
                 "mode2": {"epl": {"enabled": True, "predictions": []}},
@@ -148,5 +268,9 @@ def test_settlement_and_preserves_mode1_and_mode2(tmp_path):
     )
     saved = json.loads(dash_path.read_text(encoding="utf-8"))
     assert saved["summary"]["total_matches"] == 10
+    assert saved["refresh_meta"]["hkjc_updated_at"] == "2026-12-17T14:00:00+00:00"
+    assert saved["clv_summary"]["total_signals"] == 2
     assert saved["mode2"]["epl"]["enabled"] is True
     assert saved["mode3"]["settlement"]["settled_bets"] == 2
+    assert isinstance(saved["confluence"], list)
+    assert dash_path.stat().st_size < 150 * 1024

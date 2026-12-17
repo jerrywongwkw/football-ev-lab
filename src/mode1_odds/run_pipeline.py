@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from src.common.confluence import compute_confluence
 from src.mode1_odds.analyzer import analyze_matches, load_snapshots
 from src.mode1_odds.clv_tracker import update_signals_and_clv
 from src.mode1_odds.hkjc_fetcher import fetch_hkjc_matches
@@ -99,6 +100,12 @@ def run_pipeline(
         **analysis,
         **preserved,
     }
+    if "confluence" not in preserved or analysis["value_bets"]:
+        dashboard["confluence"] = compute_confluence(dashboard)
+    else:
+        computed = compute_confluence(dashboard)
+        if computed:
+            dashboard["confluence"] = computed
 
     dashboard_path.parent.mkdir(parents=True, exist_ok=True)
     dashboard_path.write_text(

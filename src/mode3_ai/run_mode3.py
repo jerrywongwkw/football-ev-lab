@@ -35,6 +35,7 @@ def run_backtest(
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "league": cfg["code"],
+        "champion_version": "v1-market-anchored",
         "history_matches": int(len(df)),
         "seasons": seasons,
         "fetch_warning": err,

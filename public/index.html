@@ -35,7 +35,7 @@
           模式 2：球員評分（啟用中）
         </button>
         <button type="button" data-tab="mode3" class="tab-btn px-3 py-1.5 rounded text-slate-400 border border-slate-800 hover:text-slate-200 whitespace-nowrap">
-          模式 3：AI 自我優化（開發中）
+          模式 3：AI 自我優化（啟用中）
         </button>
       </nav>
     </div>
@@ -76,6 +76,34 @@
 
       <!-- Error / Status Banner -->
       <div id="status-banner" class="hidden rounded-lg border px-4 py-3 text-sm"></div>
+
+      <!-- Confluence High-Confidence Section -->
+      <section id="confluence-section" class="bg-slate-900 border border-amber-500/30 rounded-lg overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-semibold text-amber-300 uppercase tracking-wider">三模式共振高信心區 (Confluence ≥ 2/3)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">需至少 2 個獨立模式同時指向相同盤口與投注方向（EV ≥ 2.5%）</p>
+          </div>
+          <span id="conf-badge" class="font-mono text-xs px-2 py-1 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">0 筆</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">共振等級</th>
+                <th class="px-4 py-2.5">對賽隊伍 / 開賽 (HKT)</th>
+                <th class="px-4 py-2.5">盤口 / 方向</th>
+                <th class="px-4 py-2.5">參與模式 EV%</th>
+                <th class="px-4 py-2.5 text-right">加權 EV%</th>
+                <th class="px-4 py-2.5 text-right">1/4 Kelly</th>
+              </tr>
+            </thead>
+            <tbody id="confluence-body" class="divide-y divide-slate-800/70">
+              <tr><td colspan="6" class="px-4 py-4 text-center text-slate-500">載入資料中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <!-- Value Bets Section -->
       <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
@@ -257,10 +285,119 @@
       </div>
     </section>
 
-    <!-- Mode 3 Placeholder -->
-    <section id="panel-mode3" class="hidden bg-slate-900 border border-slate-800 rounded-lg p-8 text-center space-y-2">
-      <div class="text-sm font-semibold text-slate-200">模式 3：AI 自我優化與 CLV 回測（開發中）</div>
-      <p class="text-xs text-slate-400">將追蹤 Brier Score、Log Loss 與長期 Closing Line Value 表現。</p>
+    <!-- Mode 3 View -->
+    <section id="panel-mode3" class="hidden space-y-6">
+      <!-- Mode 3 KPI Summary -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">現役 Champion 版本</div>
+          <div id="m3-version" class="font-mono text-sm font-bold text-slate-100 mt-1">--</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">Model C LogLoss vs Pinnacle</div>
+          <div id="m3-logloss" class="font-mono text-sm font-bold text-sky-300 mt-1">--</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">基準對照狀態</div>
+          <div id="m3-status" class="mt-1.5">--</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">實單結算 (場數 / ROI / CLV)</div>
+          <div id="m3-settled" class="font-mono text-sm font-semibold text-emerald-300 mt-1">--</div>
+        </div>
+      </div>
+
+      <!-- Model Comparison & Stratified EV Grid -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-800">
+            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Walk-Forward 模型對比</h2>
+            <p class="text-xs text-slate-400 mt-0.5">嚴格時間序列樣本外驗證（含射門特徵與市場先驗錨定 Model C）</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+                <tr>
+                  <th class="px-4 py-2.5">模型</th>
+                  <th class="px-3 py-2.5 text-right">LogLoss</th>
+                  <th class="px-3 py-2.5 text-right">Brier</th>
+                  <th class="px-3 py-2.5 text-right">注數</th>
+                  <th class="px-4 py-2.5 text-right">模擬 ROI</th>
+                </tr>
+              </thead>
+              <tbody id="m3-models-body" class="divide-y divide-slate-800/70">
+                <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-800">
+            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">分層 EV 回測表現 (Model C)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">每場最多下 1 注，區分參考開盤/平均盤與 Pinnacle 收盤基準</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+                <tr>
+                  <th class="px-4 py-2.5">EV 門檻</th>
+                  <th class="px-3 py-2.5 text-right">對比參考盤 (注數/ROI)</th>
+                  <th class="px-4 py-2.5 text-right">對比 Pinnacle 收盤 (注數/ROI)</th>
+                </tr>
+              </thead>
+              <tbody id="m3-strat-body" class="divide-y divide-slate-800/70">
+                <tr><td colspan="3" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Mode 3 Predictions & Evolution Log -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-800">
+            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">近期 Mode 3 預測預覽</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+                <tr>
+                  <th class="px-4 py-2.5">開賽 (HKT)</th>
+                  <th class="px-4 py-2.5">對賽隊伍</th>
+                  <th class="px-3 py-2.5 text-center">1X2 機率</th>
+                  <th class="px-4 py-2.5 text-right">最佳 EV / 注碼</th>
+                </tr>
+              </thead>
+              <tbody id="m3-preds-body" class="divide-y divide-slate-800/70">
+                <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-800">
+            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Champion vs. Challenger 進化紀錄</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+                <tr>
+                  <th class="px-4 py-2.5">時間 (HKT)</th>
+                  <th class="px-3 py-2.5">判定</th>
+                  <th class="px-3 py-2.5 text-right">現役 LL</th>
+                  <th class="px-4 py-2.5 text-right">挑戰者 LL / Brier</th>
+                </tr>
+              </thead>
+              <tbody id="m3-evo-body" class="divide-y divide-slate-800/70">
+                <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </section>
   </main>
 
@@ -296,6 +433,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261217d"></script>
+  <script src="./app.js?v=20261217e"></script>
 </body>
 </html>

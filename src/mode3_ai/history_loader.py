@@ -58,13 +58,24 @@ def normalize_football_data_df(raw: pd.DataFrame, season: str) -> pd.DataFrame:
     if df.empty:
         return pd.DataFrame()
 
-    open_h = _pick_first_numeric(df, ["PSH", "B365H", "AvgH"])
-    open_d = _pick_first_numeric(df, ["PSD", "B365D", "AvgD"])
-    open_a = _pick_first_numeric(df, ["PSA", "B365A", "AvgA"])
+    open_h = _pick_first_numeric(df, ["PSH", "AvgH", "B365H"])
+    open_d = _pick_first_numeric(df, ["PSD", "AvgD", "B365D"])
+    open_a = _pick_first_numeric(df, ["PSA", "AvgA", "B365A"])
 
-    close_h = _pick_first_numeric(df, ["PSCH", "B365CH", "AvgCH"]).fillna(open_h)
-    close_d = _pick_first_numeric(df, ["PSCD", "B365CD", "AvgCD"]).fillna(open_d)
-    close_a = _pick_first_numeric(df, ["PSCA", "B365CA", "AvgCA"]).fillna(open_a)
+    avg_h = _pick_first_numeric(df, ["AvgH", "B365H"]).fillna(open_h)
+    avg_d = _pick_first_numeric(df, ["AvgD", "B365D"]).fillna(open_d)
+    avg_a = _pick_first_numeric(df, ["AvgA", "B365A"]).fillna(open_a)
+
+    close_h = _pick_first_numeric(df, ["PSCH", "AvgCH", "B365CH"]).fillna(open_h)
+    close_d = _pick_first_numeric(df, ["PSCD", "AvgCD", "B365CD"]).fillna(open_d)
+    close_a = _pick_first_numeric(df, ["PSCA", "AvgCA", "B365CA"]).fillna(open_a)
+
+    hs = _pick_first_numeric(df, ["HS"]).fillna(12.0)
+    as_ = _pick_first_numeric(df, ["AS"]).fillna(10.0)
+    hst = _pick_first_numeric(df, ["HST"]).fillna(4.0)
+    ast = _pick_first_numeric(df, ["AST"]).fillna(3.5)
+    hc = _pick_first_numeric(df, ["HC"]).fillna(5.0)
+    ac = _pick_first_numeric(df, ["AC"]).fillna(4.5)
 
     close_o25 = _pick_first_numeric(df, ["PC>2.5", "P>2.5", "B365C>2.5", "B365>2.5", "AvgC>2.5"])
     close_u25 = _pick_first_numeric(df, ["PC<2.5", "P<2.5", "B365C<2.5", "B365<2.5", "AvgC<2.5"])
@@ -78,9 +89,18 @@ def normalize_football_data_df(raw: pd.DataFrame, season: str) -> pd.DataFrame:
             "fthg": df["fthg"].astype(int),
             "ftag": df["ftag"].astype(int),
             "ftr": df["ftr"],
+            "hs": hs.round(1),
+            "as_": as_.round(1),
+            "hst": hst.round(1),
+            "ast": ast.round(1),
+            "hc": hc.round(1),
+            "ac": ac.round(1),
             "open_h": open_h.round(3),
             "open_d": open_d.round(3),
             "open_a": open_a.round(3),
+            "avg_h": avg_h.round(3),
+            "avg_d": avg_d.round(3),
+            "avg_a": avg_a.round(3),
             "close_h": close_h.round(3),
             "close_d": close_d.round(3),
             "close_a": close_a.round(3),
@@ -143,9 +163,18 @@ def get_mock_history_df(n_matches: int = 240) -> pd.DataFrame:
                 "fthg": fthg,
                 "ftag": ftag,
                 "ftr": ftr,
+                "hs": int(max(3, round(lam_h * 8 + float(rng.normal(0, 2))))),
+                "as_": int(max(3, round(lam_a * 8 + float(rng.normal(0, 2))))),
+                "hst": int(max(1, round(lam_h * 3 + float(rng.normal(0, 1))))),
+                "ast": int(max(1, round(lam_a * 3 + float(rng.normal(0, 1))))),
+                "hc": int(max(1, round(lam_h * 4 + float(rng.normal(0, 1.5))))),
+                "ac": int(max(1, round(lam_a * 4 + float(rng.normal(0, 1.5))))),
                 "open_h": oh,
                 "open_d": od,
                 "open_a": oa,
+                "avg_h": oh,
+                "avg_d": od,
+                "avg_a": oa,
                 "close_h": ch,
                 "close_d": cd,
                 "close_a": ca,
