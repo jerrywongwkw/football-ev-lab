@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from src.mode1_odds.analyzer import analyze_matches, load_snapshots
+from src.mode1_odds.clv_tracker import update_signals_and_clv
 from src.mode1_odds.hkjc_fetcher import fetch_hkjc_matches
 from src.mode1_odds.sharp_fetcher import fetch_sharp_odds
 
@@ -40,17 +41,24 @@ def run_pipeline(use_mock: bool = False) -> dict[str, Any]:
     is_mock_sharp = use_mock or not api_key or api_key.upper() == "MOCK"
 
     matches = fetch_hkjc_matches(use_mock=use_mock)
+    used_mock_fallback = False
     if not matches and not use_mock and api_key.upper() == "MOCK":
         matches = fetch_hkjc_matches(use_mock=True)
+        used_mock_fallback = True
     sharp_map = fetch_sharp_odds(matches, use_mock=is_mock_sharp, now_utc=now_utc)
 
     snapshot_path = SNAPSHOTS_DIR / f"{today_str}.json"
     history = _append_snapshot(snapshot_path, now_iso, matches)
 
     analysis = analyze_matches(matches, sharp_map, history)
+    clv_summary = update_signals_and_clv(
+        analysis["value_bets"], sharp_map, now_utc=now_utc
+    )
+    is_mock_mode = use_mock or is_mock_sharp or used_mock_fallback
     dashboard = {
         "updated_at": now_iso,
-        "mode": "mock" if (use_mock or is_mock_sharp) else "live",
+        "mode": "MOCK" if is_mock_mode else "LIVE",
+        "clv_summary": clv_summary,
         **analysis,
     }
 

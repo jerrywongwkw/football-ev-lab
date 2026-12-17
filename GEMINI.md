@@ -1,7 +1,7 @@
 # Project Rules: Football Odds & EV Research WebApp
 
 ## 1. Token & Quota Discipline (Strict)
-- **Plan First**: 進行跨檔案修改或新功能開發前，先輸出精簡的「修改檔案清單與邏輯摘要（10行內）」，等待確認後再動手寫碼。
+- **Direct Execution**: 收到明確任務後直接修改檔案並執行測試，完成後僅輸出精簡變更清單與結果；除非涉及刪除關鍵資料或觸發付費功能，否則一律不要詢問確認。
 - **Targeted Context**: 只讀取與當前任務直接相關的檔案與特定函式，禁止全專案掃描。
 - **Minimal Diff**: 修改現有檔案時僅更動必要區段，不要重寫未受影響的程式碼或重複貼出完整檔案。
 - **Concise Output**: 回覆以精簡技術重點為主，省略寒暄、重複題意與冗長教學說明。

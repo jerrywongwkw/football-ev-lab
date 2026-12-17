@@ -88,7 +88,7 @@
     els.statValueCount.textContent = String(summary.value_bets_count ?? 0);
     els.statMaxEv.textContent = `${Number(summary.max_ev_pct ?? 0).toFixed(2)}%`;
 
-    const isMock = data.mode === "mock";
+    const isMock = String(data.mode || "").toUpperCase() === "MOCK";
     els.modeBadge.textContent = isMock ? "MOCK MODE" : "LIVE";
     els.modeBadge.className = isMock
       ? "text-xs font-mono px-2 py-0.5 rounded border border-amber-500/40 bg-amber-500/10 text-amber-300"

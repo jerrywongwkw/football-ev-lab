@@ -9,6 +9,8 @@ from typing import Any
 
 import requests
 
+from src.mode1_odds.team_matcher import match_api_event
+
 logger = logging.getLogger(__name__)
 
 ODDS_API_BASE = "https://api.the-odds-api.com/v4/sports"
@@ -74,20 +76,6 @@ def _get_mock_sharp_odds(matches: list[dict[str, Any]]) -> dict[str, dict[str, A
                 "hilo": m.get("hilo"),
             }
     return result
-
-
-def _match_api_event(
-    hkjc_match: dict[str, Any], events: list[dict[str, Any]]
-) -> dict[str, Any] | None:
-    """Match an HKJC fixture to a The Odds API event by team name substring."""
-    home = hkjc_match["home_team"].lower()
-    away = hkjc_match["away_team"].lower()
-    for ev in events:
-        ev_home = str(ev.get("home_team") or "").lower()
-        ev_away = str(ev.get("away_team") or "").lower()
-        if (home in ev_home or ev_home in home) and (away in ev_away or ev_away in away):
-            return ev
-    return None
 
 
 def _extract_pinnacle_markets(event: dict[str, Any]) -> dict[str, Any] | None:
@@ -184,7 +172,7 @@ def fetch_sharp_odds(
     sharp_map: dict[str, dict[str, Any]] = {}
     for m in eligible_matches:
         sport_key = TARGET_LEAGUE_KEYS[m["league"]]
-        ev = _match_api_event(m, events_by_sport.get(sport_key, []))
+        ev = match_api_event(m, events_by_sport.get(sport_key, []))
         if ev:
             parsed = _extract_pinnacle_markets(ev)
             if parsed:
