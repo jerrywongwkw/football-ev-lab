@@ -25975,5 +25975,2138 @@
         "ah": null
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-17T19:40:08.328175+00:00",
+    "matches": [
+      {
+        "match_id": "50080822",
+        "league": "English League Cup",
+        "home_team": "Fleetwood",
+        "away_team": "Everton",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 10.5,
+          "D": 6.0,
+          "A": 1.14
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.27,
+          "U": 1.56
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.5,
+          "U": 2.4
+        },
+        "ah": {
+          "line": 1.75,
+          "H": 1.91,
+          "A": 1.87
+        }
+      },
+      {
+        "match_id": "50082342",
+        "league": "Spanish Cup",
+        "home_team": "Real Avila",
+        "away_team": "Real Madrid",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 29.0,
+          "D": 14.5,
+          "A": 1.01
+        },
+        "hilo": {
+          "line": 4.5,
+          "O": 1.63,
+          "U": 2.13
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082464",
+        "league": "UE Conference",
+        "home_team": "Panathinaikos",
+        "away_team": "Brighton",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 4.0,
+          "D": 3.8,
+          "A": 1.61
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.85,
+          "A": 1.91
+        }
+      },
+      {
+        "match_id": "50082084",
+        "league": "UE Conference",
+        "home_team": "Ajax",
+        "away_team": "Getafe",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 1.34,
+          "D": 4.65,
+          "A": 5.7
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.13,
+          "U": 1.63
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.47,
+          "U": 2.48
+        },
+        "ah": {
+          "line": -1.25,
+          "H": 1.93,
+          "A": 1.83
+        }
+      },
+      {
+        "match_id": "50082086",
+        "league": "UE Conference",
+        "home_team": "AA Gent",
+        "away_team": "Brann",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 1.66,
+          "D": 3.85,
+          "A": 3.7
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.33,
+          "U": 1.53
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.75,
+          "H": 1.97,
+          "A": 1.8
+        }
+      },
+      {
+        "match_id": "50082083",
+        "league": "UE Conference",
+        "home_team": "Atalanta",
+        "away_team": "Mjallby",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 1.07,
+          "D": 7.75,
+          "A": 16.0
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.71,
+          "U": 2.01
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082462",
+        "league": "UE Conference",
+        "home_team": "CS Universitatea Craiova",
+        "away_team": "Copenhagen",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 2.33,
+          "D": 3.2,
+          "A": 2.56
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.77,
+          "U": 1.93
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.77,
+          "U": 1.93
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082369",
+        "league": "UE Conference",
+        "home_team": "Crvena Zvezda",
+        "away_team": "Trabzonspor",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 1.97,
+          "D": 3.55,
+          "A": 2.9
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.55,
+          "U": 2.29
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.55,
+          "U": 2.29
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082449",
+        "league": "UE Conference",
+        "home_team": "Kauno Zalgiris",
+        "away_team": "Freiburg",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 17.0,
+          "D": 6.7,
+          "A": 1.09
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.58,
+          "U": 2.22
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.58,
+          "U": 2.22
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082461",
+        "league": "UE Conference",
+        "home_team": "Lugano",
+        "away_team": "Sint Truiden",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 1.98,
+          "D": 3.75,
+          "A": 2.77
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.15,
+          "U": 1.62
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082448",
+        "league": "UE Conference",
+        "home_team": "Midtjylland",
+        "away_team": "Hajduk Split",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 1.35,
+          "D": 4.4,
+          "A": 6.0
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.52,
+          "U": 2.35
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.52,
+          "U": 2.35
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082439",
+        "league": "UE Conference",
+        "home_team": "Monaco",
+        "away_team": "Lincoln Red Imps",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 1.01,
+          "D": 12.0,
+          "A": 23.0
+        },
+        "hilo": {
+          "line": 4.5,
+          "O": 1.78,
+          "U": 1.92
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082447",
+        "league": "UE Conference",
+        "home_team": "Nordsjaelland",
+        "away_team": "KuPS",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 1.05,
+          "D": 8.25,
+          "A": 19.0
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.63,
+          "U": 2.13
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082089",
+        "league": "UE Conference",
+        "home_team": "PFC CSKA Sofia",
+        "away_team": "Thun",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 1.48,
+          "D": 4.5,
+          "A": 4.25
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082343",
+        "league": "Spanish Cup",
+        "home_team": "CF Granada",
+        "away_team": "Bilbao",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 6.8,
+          "D": 4.4,
+          "A": 1.31
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.55,
+          "U": 2.29
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.55,
+          "U": 2.29
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082427",
+        "league": "Portuguese Cup",
+        "home_team": "Benfica",
+        "away_team": "Tondela",
+        "kickoff_utc": "2026-12-18T04:45:00.000+08:00",
+        "had": {
+          "H": 1.05,
+          "D": 8.25,
+          "A": 20.0
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.71,
+          "U": 2.01
+        },
+        "ou25": null,
+        "ah": {
+          "line": -2.75,
+          "H": 1.95,
+          "A": 1.82
+        }
+      },
+      {
+        "match_id": "50082549",
+        "league": "US Major League",
+        "home_team": "Vancouver Whitecaps",
+        "away_team": "New England Revolution",
+        "kickoff_utc": "2026-12-19T10:00:00.000+08:00",
+        "had": {
+          "H": 1.38,
+          "D": 4.2,
+          "A": 5.8
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.54,
+          "U": 2.3
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.54,
+          "U": 2.3
+        },
+        "ah": {
+          "line": -1.0,
+          "H": 1.78,
+          "A": 1.99
+        }
+      },
+      {
+        "match_id": "50082158",
+        "league": "Thai League 1",
+        "home_team": "Chiangrai Utd",
+        "away_team": "Rasisalai Utd",
+        "kickoff_utc": "2026-12-19T19:30:00.000+08:00",
+        "had": {
+          "H": 1.18,
+          "D": 5.6,
+          "A": 9.25
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.17,
+          "U": 1.61
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.75,
+          "H": 1.99,
+          "A": 1.78
+        }
+      },
+      {
+        "match_id": "50082159",
+        "league": "Thai League 1",
+        "home_team": "Sisaket Utd",
+        "away_team": "Sukhothai",
+        "kickoff_utc": "2026-12-19T20:00:00.000+08:00",
+        "had": {
+          "H": 1.74,
+          "D": 3.55,
+          "A": 3.6
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.63,
+          "U": 2.13
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.63,
+          "U": 2.13
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082160",
+        "league": "Thai League 1",
+        "home_team": "Prachuap",
+        "away_team": "Uthai Thani",
+        "kickoff_utc": "2026-12-19T20:30:00.000+08:00",
+        "had": {
+          "H": 1.73,
+          "D": 3.4,
+          "A": 3.8
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.77,
+          "U": 1.93
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.77,
+          "U": 1.93
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082463",
+        "league": "UE Conference",
+        "home_team": "Pafos",
+        "away_team": "Hearts",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 2.5,
+          "D": 3.8,
+          "A": 2.13
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.27,
+          "U": 1.56
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.46,
+          "U": 2.5
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082085",
+        "league": "UE Conference",
+        "home_team": "Twente",
+        "away_team": "Kairat",
+        "kickoff_utc": "2026-12-18T04:00:00.000+08:00",
+        "had": {
+          "H": 1.08,
+          "D": 7.5,
+          "A": 15.0
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.72,
+          "U": 2.0
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50081857",
+        "league": "A-League Men",
+        "home_team": "Sydney FC",
+        "away_team": "Perth Glory",
+        "kickoff_utc": "2026-12-18T16:40:00.000+08:00",
+        "had": {
+          "H": 1.54,
+          "D": 3.8,
+          "A": 4.55
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.63,
+          "U": 2.13
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.63,
+          "U": 2.13
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.8,
+          "A": 1.97
+        }
+      },
+      {
+        "match_id": "50082107",
+        "league": "French FA Cup",
+        "home_team": "Olympique Nimes",
+        "away_team": "Cannes",
+        "kickoff_utc": "2026-12-19T01:00:00.000+08:00",
+        "had": {
+          "H": 2.78,
+          "D": 3.2,
+          "A": 2.17
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082124",
+        "league": "Serie A",
+        "home_team": "Frosinone",
+        "away_team": "Lazio",
+        "kickoff_utc": "2026-12-19T01:30:00.000+08:00",
+        "had": {
+          "H": 2.7,
+          "D": 3.85,
+          "A": 1.99
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ou25": null,
+        "ah": {
+          "line": 0.25,
+          "H": 1.89,
+          "A": 1.87
+        }
+      },
+      {
+        "match_id": "50082437",
+        "league": "German Division 2",
+        "home_team": "Cottbus",
+        "away_team": "Holstein Kiel",
+        "kickoff_utc": "2026-12-19T01:30:00.000+08:00",
+        "had": {
+          "H": 3.35,
+          "D": 3.7,
+          "A": 1.77
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.25,
+          "U": 1.57
+        },
+        "ou25": null,
+        "ah": {
+          "line": 0.75,
+          "H": 1.69,
+          "A": 2.11
+        }
+      },
+      {
+        "match_id": "50082134",
+        "league": "Dutch Division 1",
+        "home_team": "Telstar",
+        "away_team": "Willem II",
+        "kickoff_utc": "2026-12-19T03:00:00.000+08:00",
+        "had": {
+          "H": 1.56,
+          "D": 3.9,
+          "A": 4.25
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.53,
+          "U": 2.33
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.53,
+          "U": 2.33
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.83,
+          "A": 1.93
+        }
+      },
+      {
+        "match_id": "50082127",
+        "league": "Dutch Division 2",
+        "home_team": "De Graafschap",
+        "away_team": "Heracles",
+        "kickoff_utc": "2026-12-19T03:00:00.000+08:00",
+        "had": {
+          "H": 4.15,
+          "D": 4.15,
+          "A": 1.53
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.98,
+          "U": 1.73
+        },
+        "ou25": null,
+        "ah": {
+          "line": 0.75,
+          "H": 1.99,
+          "A": 1.78
+        }
+      },
+      {
+        "match_id": "50082129",
+        "league": "Dutch Division 2",
+        "home_team": "Dordrecht",
+        "away_team": "Den Bosch",
+        "kickoff_utc": "2026-12-19T03:00:00.000+08:00",
+        "had": {
+          "H": 2.17,
+          "D": 3.6,
+          "A": 2.54
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.15,
+          "U": 1.62
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082130",
+        "league": "Dutch Division 2",
+        "home_team": "Maastricht",
+        "away_team": "Oss",
+        "kickoff_utc": "2026-12-19T03:00:00.000+08:00",
+        "had": {
+          "H": 1.79,
+          "D": 3.55,
+          "A": 3.4
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082132",
+        "league": "Dutch Division 2",
+        "home_team": "NAC",
+        "away_team": "Roda",
+        "kickoff_utc": "2026-12-19T03:00:00.000+08:00",
+        "had": {
+          "H": 1.36,
+          "D": 4.4,
+          "A": 5.9
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.35,
+          "U": 1.52
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.25,
+          "H": 1.98,
+          "A": 1.79
+        }
+      },
+      {
+        "match_id": "50082133",
+        "league": "Dutch Division 2",
+        "home_team": "RKC Waalwijk",
+        "away_team": "Jong Ajax",
+        "kickoff_utc": "2026-12-19T03:00:00.000+08:00",
+        "had": {
+          "H": 1.42,
+          "D": 4.55,
+          "A": 4.75
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.74,
+          "U": 1.97
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082128",
+        "league": "Dutch Division 2",
+        "home_team": "Volendam",
+        "away_team": "Emmen",
+        "kickoff_utc": "2026-12-19T03:00:00.000+08:00",
+        "had": {
+          "H": 1.72,
+          "D": 4.1,
+          "A": 3.25
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082288",
+        "league": "German Division 1",
+        "home_team": "Bayern Munich",
+        "away_team": "Werder Bremen",
+        "kickoff_utc": "2026-12-19T03:30:00.000+08:00",
+        "had": {
+          "H": 1.26,
+          "D": 5.5,
+          "A": 6.3
+        },
+        "hilo": {
+          "line": 4.5,
+          "O": 2.4,
+          "U": 1.5
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.75,
+          "H": 2.09,
+          "A": 1.7
+        }
+      },
+      {
+        "match_id": "50082138",
+        "league": "Serie A",
+        "home_team": "Lecce",
+        "away_team": "Inter Milan",
+        "kickoff_utc": "2026-12-19T03:45:00.000+08:00",
+        "had": {
+          "H": 9.0,
+          "D": 6.0,
+          "A": 1.17
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.89,
+          "U": 1.81
+        },
+        "ou25": null,
+        "ah": {
+          "line": 1.75,
+          "H": 1.85,
+          "A": 1.91
+        }
+      },
+      {
+        "match_id": "50082139",
+        "league": "Belgian Division 1",
+        "home_team": "Antwerp",
+        "away_team": "OH Leuven",
+        "kickoff_utc": "2026-12-19T03:45:00.000+08:00",
+        "had": {
+          "H": 2.28,
+          "D": 3.4,
+          "A": 2.5
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.57,
+          "U": 2.25
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.57,
+          "U": 2.25
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082108",
+        "league": "French FA Cup",
+        "home_team": "Clermont",
+        "away_team": "Red Star",
+        "kickoff_utc": "2026-12-19T03:45:00.000+08:00",
+        "had": {
+          "H": 3.5,
+          "D": 3.05,
+          "A": 1.92
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.1,
+          "U": 1.65
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.1,
+          "U": 1.65
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082483",
+        "league": "English Championship",
+        "home_team": "West Bromwich",
+        "away_team": "Sheff Utd",
+        "kickoff_utc": "2026-12-19T04:00:00.000+08:00",
+        "had": {
+          "H": 1.92,
+          "D": 3.1,
+          "A": 3.45
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.04,
+          "U": 1.69
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.04,
+          "U": 1.69
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.75,
+          "A": 2.03
+        }
+      },
+      {
+        "match_id": "50082157",
+        "league": "Thai League 1",
+        "home_team": "Rayong",
+        "away_team": "Bangkok Utd",
+        "kickoff_utc": "2026-12-19T19:00:00.000+08:00",
+        "had": {
+          "H": 4.2,
+          "D": 3.7,
+          "A": 1.6
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.64,
+          "U": 2.12
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.64,
+          "U": 2.12
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.87,
+          "A": 1.89
+        }
+      },
+      {
+        "match_id": "50082203",
+        "league": "EPL",
+        "home_team": "Manchester City",
+        "away_team": "Hull City",
+        "kickoff_utc": "2026-12-19T23:00:00.000+08:00",
+        "had": {
+          "H": 1.12,
+          "D": 6.7,
+          "A": 11.0
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.95,
+          "U": 1.75
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.75,
+          "H": 1.74,
+          "A": 2.05
+        }
+      },
+      {
+        "match_id": "50082119",
+        "league": "French FA Cup",
+        "home_team": "Nice",
+        "away_team": "Toulouse",
+        "kickoff_utc": "2026-12-19T01:00:00.000+08:00",
+        "had": {
+          "H": 2.03,
+          "D": 3.35,
+          "A": 2.93
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.68,
+          "U": 2.05
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.68,
+          "U": 2.05
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.88,
+          "A": 1.88
+        }
+      },
+      {
+        "match_id": "50082114",
+        "league": "French FA Cup",
+        "home_team": "Reims",
+        "away_team": "Rouen",
+        "kickoff_utc": "2026-12-19T01:00:00.000+08:00",
+        "had": {
+          "H": 1.61,
+          "D": 3.5,
+          "A": 4.4
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.82,
+          "U": 1.88
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.82,
+          "U": 1.88
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.91,
+          "A": 1.85
+        }
+      },
+      {
+        "match_id": "50082334",
+        "league": "German Division 2",
+        "home_team": "Nurnberg",
+        "away_team": "Osnabruck",
+        "kickoff_utc": "2026-12-19T01:30:00.000+08:00",
+        "had": {
+          "H": 1.64,
+          "D": 3.7,
+          "A": 3.95
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.95,
+          "A": 1.82
+        }
+      },
+      {
+        "match_id": "50082484",
+        "league": "English League 1",
+        "home_team": "Cambridge Utd",
+        "away_team": "Stevenage",
+        "kickoff_utc": "2026-12-19T03:45:00.000+08:00",
+        "had": {
+          "H": 2.05,
+          "D": 3.0,
+          "A": 3.2
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.15,
+          "U": 1.62
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.15,
+          "U": 1.62
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082111",
+        "league": "French FA Cup",
+        "home_team": "FC Versailles",
+        "away_team": "Nantes",
+        "kickoff_utc": "2026-12-19T03:45:00.000+08:00",
+        "had": {
+          "H": 3.5,
+          "D": 3.2,
+          "A": 1.87
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.95,
+          "U": 1.75
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.95,
+          "U": 1.75
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50081858",
+        "league": "A-League Men",
+        "home_team": "Wellington Phoenix",
+        "away_team": "Auckland FC",
+        "kickoff_utc": "2026-12-19T12:00:00.000+08:00",
+        "had": {
+          "H": 1.78,
+          "D": 3.5,
+          "A": 3.5
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.68,
+          "U": 2.05
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.68,
+          "U": 2.05
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.66,
+          "A": 2.15
+        }
+      },
+      {
+        "match_id": "50082145",
+        "league": "Japanese Division 1",
+        "home_team": "Kyoto Sanga",
+        "away_team": "Fagiano Okayama",
+        "kickoff_utc": "2026-12-19T12:00:00.000+08:00",
+        "had": {
+          "H": 2.3,
+          "D": 3.05,
+          "A": 2.7
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.07,
+          "U": 1.67
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.07,
+          "U": 1.67
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 2.07,
+          "A": 1.72
+        }
+      },
+      {
+        "match_id": "50082148",
+        "league": "Japanese Division 1",
+        "home_team": "Avispa Fukuoka",
+        "away_team": "Shimizu S-Pulse",
+        "kickoff_utc": "2026-12-19T13:30:00.000+08:00",
+        "had": {
+          "H": 2.45,
+          "D": 2.85,
+          "A": 2.67
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.4,
+          "U": 1.5
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.4,
+          "U": 1.5
+        },
+        "ah": {
+          "line": 0.0,
+          "H": 1.81,
+          "A": 1.96
+        }
+      },
+      {
+        "match_id": "50082147",
+        "league": "Japanese Division 1",
+        "home_team": "V-Varen Nagasaki",
+        "away_team": "Urawa Reds",
+        "kickoff_utc": "2026-12-19T13:30:00.000+08:00",
+        "had": {
+          "H": 4.05,
+          "D": 3.8,
+          "A": 1.6
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.64,
+          "U": 2.12
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.64,
+          "U": 2.12
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.87,
+          "A": 1.89
+        }
+      },
+      {
+        "match_id": "50082150",
+        "league": "A-League Men",
+        "home_team": "Brisbane Roar",
+        "away_team": "Western Sydney Wanderers",
+        "kickoff_utc": "2026-12-19T14:00:00.000+08:00",
+        "had": {
+          "H": 2.78,
+          "D": 3.4,
+          "A": 2.09
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.6,
+          "U": 2.19
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.6,
+          "U": 2.19
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.84,
+          "A": 1.92
+        }
+      },
+      {
+        "match_id": "50082154",
+        "league": "Japanese Division 1",
+        "home_team": "Gamba Osaka",
+        "away_team": "Machida Zelvia",
+        "kickoff_utc": "2026-12-19T15:00:00.000+08:00",
+        "had": {
+          "H": 3.25,
+          "D": 3.3,
+          "A": 1.91
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.94,
+          "U": 1.76
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.94,
+          "U": 1.76
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 2.0,
+          "A": 1.77
+        }
+      },
+      {
+        "match_id": "50081859",
+        "league": "A-League Men",
+        "home_team": "Melbourne City",
+        "away_team": "Melbourne Victory",
+        "kickoff_utc": "2026-12-19T16:40:00.000+08:00",
+        "had": {
+          "H": 2.5,
+          "D": 3.2,
+          "A": 2.38
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ah": {
+          "line": 0.0,
+          "H": 1.93,
+          "A": 1.83
+        }
+      },
+      {
+        "match_id": "50082287",
+        "league": "German Division 1",
+        "home_team": "Leverkusen",
+        "away_team": "Frankfurt",
+        "kickoff_utc": "2026-12-19T22:30:00.000+08:00",
+        "had": {
+          "H": 1.33,
+          "D": 5.1,
+          "A": 5.4
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.58,
+          "U": 2.22
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.25,
+          "H": 1.83,
+          "A": 1.93
+        }
+      },
+      {
+        "match_id": "50082285",
+        "league": "German Division 1",
+        "home_team": "Elversberg",
+        "away_team": "Hamburg",
+        "kickoff_utc": "2026-12-19T22:30:00.000+08:00",
+        "had": {
+          "H": 1.59,
+          "D": 3.95,
+          "A": 3.95
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.1,
+          "U": 1.65
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.75,
+          "H": 1.87,
+          "A": 1.89
+        }
+      },
+      {
+        "match_id": "50082168",
+        "league": "Spanish Division 1",
+        "home_team": "Valencia",
+        "away_team": "Espanyol",
+        "kickoff_utc": "2026-12-19T23:15:00.000+08:00",
+        "had": {
+          "H": 1.87,
+          "D": 3.2,
+          "A": 3.5
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.02,
+          "U": 1.7
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.02,
+          "U": 1.7
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.72,
+          "A": 2.07
+        }
+      },
+      {
+        "match_id": "50082172",
+        "league": "Dutch Division 1",
+        "home_team": "Excelsior",
+        "away_team": "AZ Alkmaar",
+        "kickoff_utc": "2026-12-19T23:30:00.000+08:00",
+        "had": {
+          "H": 3.75,
+          "D": 3.7,
+          "A": 1.68
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.54,
+          "U": 2.3
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.54,
+          "U": 2.3
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.78,
+          "A": 1.99
+        }
+      },
+      {
+        "match_id": "50082196",
+        "league": "EPL",
+        "home_team": "Liverpool",
+        "away_team": "Tottenham",
+        "kickoff_utc": "2026-12-20T01:30:00.000+08:00",
+        "had": {
+          "H": 1.73,
+          "D": 3.65,
+          "A": 3.6
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.54,
+          "U": 2.3
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.54,
+          "U": 2.3
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 2.05,
+          "A": 1.74
+        }
+      },
+      {
+        "match_id": "50082193",
+        "league": "Spanish Division 1",
+        "home_team": "Osasuna",
+        "away_team": "Villarreal",
+        "kickoff_utc": "2026-12-20T01:30:00.000+08:00",
+        "had": {
+          "H": 3.1,
+          "D": 3.35,
+          "A": 1.95
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.96,
+          "A": 1.81
+        }
+      },
+      {
+        "match_id": "50082292",
+        "league": "German Division 1",
+        "home_team": "RB Leipzig",
+        "away_team": "Dortmund",
+        "kickoff_utc": "2026-12-20T01:30:00.000+08:00",
+        "had": {
+          "H": 2.01,
+          "D": 3.8,
+          "A": 2.68
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.25,
+          "H": 1.88,
+          "A": 1.88
+        }
+      },
+      {
+        "match_id": "50082209",
+        "league": "Dutch Division 2",
+        "home_team": "Almere City",
+        "away_team": "Vitesse",
+        "kickoff_utc": "2026-12-20T03:00:00.000+08:00",
+        "had": {
+          "H": 1.44,
+          "D": 4.35,
+          "A": 4.8
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.04,
+          "U": 1.69
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.0,
+          "H": 1.87,
+          "A": 1.89
+        }
+      },
+      {
+        "match_id": "50082479",
+        "league": "Saudi Pro League",
+        "home_team": "Al Khaleej",
+        "away_team": "Diriyah Club",
+        "kickoff_utc": "2026-12-18T21:00:00.000+08:00",
+        "had": {
+          "H": 2.53,
+          "D": 3.3,
+          "A": 2.3
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.65,
+          "U": 2.1
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.65,
+          "U": 2.1
+        },
+        "ah": {
+          "line": 0.0,
+          "H": 1.97,
+          "A": 1.8
+        }
+      },
+      {
+        "match_id": "50082485",
+        "league": "Saudi Pro League",
+        "home_team": "Al Taawoun",
+        "away_team": "Al Faisaly FC",
+        "kickoff_utc": "2026-12-18T22:45:00.000+08:00",
+        "had": {
+          "H": 1.85,
+          "D": 3.35,
+          "A": 3.4
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.71,
+          "A": 2.08
+        }
+      },
+      {
+        "match_id": "50082146",
+        "league": "Japanese Division 1",
+        "home_team": "JEF United Chiba",
+        "away_team": "Cerezo Osaka",
+        "kickoff_utc": "2026-12-19T12:00:00.000+08:00",
+        "had": {
+          "H": 2.28,
+          "D": 3.3,
+          "A": 2.55
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ah": {
+          "line": 0.0,
+          "H": 1.78,
+          "A": 1.99
+        }
+      },
+      {
+        "match_id": "50082614",
+        "league": "Japanese Division 1",
+        "home_team": "Nagoya Grampus",
+        "away_team": "Sanfrecce Hiroshima",
+        "kickoff_utc": "2026-12-19T13:00:00.000+08:00",
+        "had": {
+          "H": 3.5,
+          "D": 3.8,
+          "A": 1.71
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.73,
+          "A": 2.06
+        }
+      },
+      {
+        "match_id": "50082613",
+        "league": "Japanese Division 1",
+        "home_team": "Mito Hollyhock",
+        "away_team": "FC Tokyo",
+        "kickoff_utc": "2026-12-19T13:00:00.000+08:00",
+        "had": {
+          "H": 7.75,
+          "D": 4.45,
+          "A": 1.28
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.79,
+          "U": 1.91
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.79,
+          "U": 1.91
+        },
+        "ah": {
+          "line": 1.25,
+          "H": 1.88,
+          "A": 1.88
+        }
+      },
+      {
+        "match_id": "50082152",
+        "league": "Japanese Division 1",
+        "home_team": "Vissel Kobe",
+        "away_team": "Yokohama F.Marinos",
+        "kickoff_utc": "2026-12-19T14:00:00.000+08:00",
+        "had": {
+          "H": 1.95,
+          "D": 3.5,
+          "A": 2.98
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.69,
+          "U": 2.04
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.69,
+          "U": 2.04
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.82,
+          "A": 1.95
+        }
+      },
+      {
+        "match_id": "50082155",
+        "league": "Japanese Division 1",
+        "home_team": "Kawasaki Frontale",
+        "away_team": "Kashiwa Reysol",
+        "kickoff_utc": "2026-12-19T15:00:00.000+08:00",
+        "had": {
+          "H": 2.68,
+          "D": 3.6,
+          "A": 2.07
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.35,
+          "U": 1.52
+        },
+        "ou25": null,
+        "ah": {
+          "line": 0.25,
+          "H": 1.83,
+          "A": 1.93
+        }
+      },
+      {
+        "match_id": "50082434",
+        "league": "German Division 2",
+        "home_team": "St. Pauli",
+        "away_team": "Hertha Berlin",
+        "kickoff_utc": "2026-12-19T20:00:00.000+08:00",
+        "had": {
+          "H": 2.65,
+          "D": 3.35,
+          "A": 2.19
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.77,
+          "A": 2.0
+        }
+      },
+      {
+        "match_id": "50082333",
+        "league": "German Division 2",
+        "home_team": "Wolfsburg",
+        "away_team": "Bielefeld",
+        "kickoff_utc": "2026-12-19T20:00:00.000+08:00",
+        "had": {
+          "H": 1.65,
+          "D": 3.6,
+          "A": 4.0
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.62,
+          "U": 2.15
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.62,
+          "U": 2.15
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.97,
+          "A": 1.8
+        }
+      },
+      {
+        "match_id": "50082206",
+        "league": "EPL",
+        "home_team": "Brentford",
+        "away_team": "Newcastle",
+        "kickoff_utc": "2026-12-19T20:30:00.000+08:00",
+        "had": {
+          "H": 1.76,
+          "D": 3.65,
+          "A": 3.5
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.52,
+          "U": 2.35
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.52,
+          "U": 2.35
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 2.09,
+          "A": 1.7
+        }
+      },
+      {
+        "match_id": "50082162",
+        "league": "Spanish Division 1",
+        "home_team": "Sevilla",
+        "away_team": "Santander",
+        "kickoff_utc": "2026-12-19T21:00:00.000+08:00",
+        "had": {
+          "H": 1.38,
+          "D": 4.5,
+          "A": 5.3
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.1,
+          "U": 1.65
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.0,
+          "H": 1.76,
+          "A": 2.02
+        }
+      },
+      {
+        "match_id": "50082164",
+        "league": "Serie A",
+        "home_team": "Sassuolo",
+        "away_team": "Parma",
+        "kickoff_utc": "2026-12-19T22:00:00.000+08:00",
+        "had": {
+          "H": 1.64,
+          "D": 3.5,
+          "A": 4.2
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.82,
+          "U": 1.88
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.82,
+          "U": 1.88
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.96,
+          "A": 1.81
+        }
+      },
+      {
+        "match_id": "50082291",
+        "league": "German Division 1",
+        "home_team": "Mainz",
+        "away_team": "Cologne",
+        "kickoff_utc": "2026-12-19T22:30:00.000+08:00",
+        "had": {
+          "H": 1.77,
+          "D": 3.65,
+          "A": 3.4
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.53,
+          "U": 2.33
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.53,
+          "U": 2.33
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 2.12,
+          "A": 1.68
+        }
+      },
+      {
+        "match_id": "50082201",
+        "league": "EPL",
+        "home_team": "Bournemouth",
+        "away_team": "Coventry",
+        "kickoff_utc": "2026-12-19T23:00:00.000+08:00",
+        "had": {
+          "H": 1.27,
+          "D": 4.95,
+          "A": 7.25
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.2,
+          "U": 1.59
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.25,
+          "H": 1.76,
+          "A": 2.02
+        }
+      },
+      {
+        "match_id": "50082197",
+        "league": "EPL",
+        "home_team": "Leeds",
+        "away_team": "Fulham",
+        "kickoff_utc": "2026-12-19T23:00:00.000+08:00",
+        "had": {
+          "H": 1.61,
+          "D": 3.55,
+          "A": 4.45
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.83,
+          "U": 1.87
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.83,
+          "U": 1.87
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.9,
+          "A": 1.86
+        }
+      },
+      {
+        "match_id": "50082171",
+        "league": "Dutch Division 2",
+        "home_team": "Venlo",
+        "away_team": "Jong Utrecht",
+        "kickoff_utc": "2026-12-19T23:30:00.000+08:00",
+        "had": {
+          "H": 1.59,
+          "D": 4.15,
+          "A": 3.8
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.89,
+          "U": 1.81
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082179",
+        "league": "Serie A",
+        "home_team": "AC Milan",
+        "away_team": "Como",
+        "kickoff_utc": "2026-12-20T01:00:00.000+08:00",
+        "had": {
+          "H": 2.48,
+          "D": 3.2,
+          "A": 2.4
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.77,
+          "U": 1.93
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.77,
+          "U": 1.93
+        },
+        "ah": {
+          "line": 0.0,
+          "H": 1.91,
+          "A": 1.85
+        }
+      },
+      {
+        "match_id": "50082200",
+        "league": "Dutch Division 1",
+        "home_team": "Fortuna Sittard",
+        "away_team": "Sparta Rotterdam",
+        "kickoff_utc": "2026-12-20T01:45:00.000+08:00",
+        "had": {
+          "H": 2.32,
+          "D": 3.4,
+          "A": 2.45
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.58,
+          "U": 2.22
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.58,
+          "U": 2.22
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082202",
+        "league": "Portuguese Premier",
+        "home_team": "Alverca",
+        "away_team": "Gil Vicente",
+        "kickoff_utc": "2026-12-20T02:00:00.000+08:00",
+        "had": {
+          "H": 2.36,
+          "D": 2.98,
+          "A": 2.68
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.0,
+          "U": 1.72
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.0,
+          "U": 1.72
+        },
+        "ah": {
+          "line": 0.0,
+          "H": 1.77,
+          "A": 2.0
+        }
+      },
+      {
+        "match_id": "50082435",
+        "league": "German Division 2",
+        "home_team": "Bochum",
+        "away_team": "Magdeburg",
+        "kickoff_utc": "2026-12-20T03:30:00.000+08:00",
+        "had": {
+          "H": 2.21,
+          "D": 3.35,
+          "A": 2.62
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.62,
+          "U": 2.15
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.62,
+          "U": 2.15
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 2.03,
+          "A": 1.75
+        }
+      },
+      {
+        "match_id": "50082153",
+        "league": "Japanese Division 1",
+        "home_team": "Kashima Antlers",
+        "away_team": "Tokyo Verdy",
+        "kickoff_utc": "2026-12-19T14:00:00.000+08:00",
+        "had": {
+          "H": 1.51,
+          "D": 3.65,
+          "A": 5.0
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.01,
+          "U": 1.71
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.01,
+          "U": 1.71
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.79,
+          "A": 1.98
+        }
+      },
+      {
+        "match_id": "50082151",
+        "league": "A-League Women",
+        "home_team": "Canberra Utd Women",
+        "away_team": "Newcastle Jets Women",
+        "kickoff_utc": "2026-12-19T14:00:00.000+08:00",
+        "had": {
+          "H": 1.59,
+          "D": 3.8,
+          "A": 3.95
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.58,
+          "U": 2.22
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.58,
+          "U": 2.22
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082394",
+        "league": "German Division 2",
+        "home_team": "Karlsruher",
+        "away_team": "Dresden",
+        "kickoff_utc": "2026-12-19T20:00:00.000+08:00",
+        "had": {
+          "H": 2.54,
+          "D": 3.45,
+          "A": 2.22
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.3,
+          "U": 1.54
+        },
+        "ou25": null,
+        "ah": {
+          "line": 0.0,
+          "H": 2.02,
+          "A": 1.76
+        }
+      },
+      {
+        "match_id": "50082294",
+        "league": "German Division 1",
+        "home_team": "Augsburg",
+        "away_team": "Paderborn",
+        "kickoff_utc": "2026-12-19T22:30:00.000+08:00",
+        "had": {
+          "H": 1.44,
+          "D": 4.5,
+          "A": 4.55
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.78,
+          "U": 1.92
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.0,
+          "H": 1.86,
+          "A": 1.9
+        }
+      },
+      {
+        "match_id": "50082169",
+        "league": "La Liga",
+        "home_team": "Dundee Utd",
+        "away_team": "Kilmarnock",
+        "kickoff_utc": "2026-12-19T23:00:00.000+08:00",
+        "had": {
+          "H": 1.71,
+          "D": 3.8,
+          "A": 3.5
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.2,
+          "U": 1.59
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50082176",
+        "league": "La Liga",
+        "home_team": "Hibernian",
+        "away_team": "St. Johnstone",
+        "kickoff_utc": "2026-12-19T23:00:00.000+08:00",
+        "had": {
+          "H": 1.57,
+          "D": 3.8,
+          "A": 4.25
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.54,
+          "U": 2.3
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.54,
+          "U": 2.3
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082174",
+        "league": "La Liga",
+        "home_team": "Motherwell",
+        "away_team": "Dundee",
+        "kickoff_utc": "2026-12-19T23:00:00.000+08:00",
+        "had": {
+          "H": 1.72,
+          "D": 3.6,
+          "A": 3.65
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50082175",
+        "league": "La Liga",
+        "home_team": "St. Mirren",
+        "away_team": "Falkirk",
+        "kickoff_utc": "2026-12-19T23:00:00.000+08:00",
+        "had": {
+          "H": 2.05,
+          "D": 3.3,
+          "A": 2.92
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.69,
+          "U": 2.04
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.69,
+          "U": 2.04
+        },
+        "ah": null
+      }
+    ]
   }
 ]
