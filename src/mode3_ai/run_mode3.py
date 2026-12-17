@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from src.common.leagues_config import get_league_config
+from src.common.report_exporter import DEFAULT_EVO_JSON, export_mode3_report
 from src.mode3_ai.features_and_models import run_walk_forward_backtest
 from src.mode3_ai.history_loader import load_or_fetch_history
 from src.mode3_ai.settlement import merge_mode3_into_dashboard, run_settlement
@@ -46,6 +47,14 @@ def run_backtest(
         json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     merge_mode3_into_dashboard(baseline_data=payload, baseline_path=baseline_path)
+    if baseline_path == BASELINE_PATH:
+        evo_log: list[dict[str, Any]] | None = None
+        if DEFAULT_EVO_JSON.exists():
+            try:
+                evo_log = json.loads(DEFAULT_EVO_JSON.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                evo_log = None
+        export_mode3_report(payload, evolution_log=evo_log)
     return payload
 
 

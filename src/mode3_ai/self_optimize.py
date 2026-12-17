@@ -12,6 +12,7 @@ import optuna
 import pandas as pd
 
 from src.common.leagues_config import get_league_config
+from src.common.report_exporter import export_mode3_report
 from src.mode3_ai.features_and_models import run_walk_forward_backtest
 from src.mode3_ai.history_loader import load_or_fetch_history
 from src.mode3_ai.settlement import merge_mode3_into_dashboard
@@ -235,6 +236,8 @@ def run_self_optimize(
         baseline_path=baseline_path,
         evolution_log_path=evolution_log_path,
     )
+    if baseline_path == BASELINE_PATH:
+        export_mode3_report(baseline, evolution_log=evo_log)
     return {
         "decision": decision,
         "champion_version": new_version,

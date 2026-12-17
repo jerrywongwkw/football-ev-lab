@@ -1,0 +1,25 @@
+﻿維度類型,分組名稱,去水方法,EV門檻,注數,平均賠率,勝率%,ROI%
+ev_tier,Power (vs B365),power_b365,EV >= 0%,1455,4.157,32.58,5.60
+ev_tier,Power (vs B365),power_b365,EV >= 2%,357,5.815,24.09,13.03
+ev_tier,Power (vs B365),power_b365,EV >= 3%,211,6.452,22.27,18.45
+ev_tier,Power (vs B365),power_b365,EV >= 5%,70,8.379,21.43,25.44
+ev_tier,Multiplicative (vs B365),multiplicative_b365,EV >= 0%,2477,5.918,22.41,5.07
+ev_tier,Multiplicative (vs B365),multiplicative_b365,EV >= 2%,1022,7.573,18.00,6.80
+ev_tier,Multiplicative (vs B365),multiplicative_b365,EV >= 3%,698,8.415,17.34,11.72
+ev_tier,Multiplicative (vs B365),multiplicative_b365,EV >= 5%,364,10.183,13.46,-2.43
+ev_tier,"Power (vs max(B365, Avg))",power_max_b365_avg,EV >= 0%,1495,4.125,33.11,5.37
+ev_tier,"Power (vs max(B365, Avg))",power_max_b365_avg,EV >= 2%,358,5.804,24.30,13.18
+ev_tier,"Power (vs max(B365, Avg))",power_max_b365_avg,EV >= 3%,212,6.429,22.64,18.67
+ev_tier,"Power (vs max(B365, Avg))",power_max_b365_avg,EV >= 5%,71,8.285,22.54,26.03
+longshot_gt5,odds>5.0,power,EV >= 2%,159,8.447,13.84,9.75
+longshot_gt5,odds>5.0,multiplicative,EV >= 2%,685,9.352,12.99,4.96
+league,E0,power_b365,EV >= 2%,38,8.726,21.05,64.47
+league,D1,power_b365,EV >= 2%,49,6.323,14.29,-37.94
+league,SP1,power_b365,EV >= 2%,58,5.558,31.03,44.05
+league,I1,power_b365,EV >= 2%,31,6.552,29.03,40.65
+league,F1,power_b365,EV >= 2%,78,5.863,21.79,-0.44
+league,E1,power_b365,EV >= 2%,103,4.388,26.21,2.73
+odds_bucket,<2.0,power_b365,EV >= 2%,4,1.328,75.00,1.50
+odds_bucket,2.0-3.5,power_b365,EV >= 2%,86,3.255,36.05,17.85
+odds_bucket,3.5-6.0,power_b365,EV >= 2%,152,4.591,25.66,13.57
+odds_bucket,>6.0,power_b365,EV >= 2%,115,9.504,11.30,9.13

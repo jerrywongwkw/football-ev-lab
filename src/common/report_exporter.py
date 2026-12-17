@@ -1,0 +1,667 @@
+"""Shared backtest and live-odds report exporter (.md and utf-8-sig .csv to report/)."""
+
+from __future__ import annotations
+
+import csv
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+from typing import Any
+
+DEFAULT_REPORT_DIR = Path("report")
+DEFAULT_MODE1_JSON = Path("data/history/mode1_proxy_backtest.json")
+DEFAULT_LIVE_JSON = Path("public/data/dashboard_live.json")
+DEFAULT_MODE3_JSON = Path("data/history/mode3_baseline.json")
+DEFAULT_EVO_JSON = Path("data/history/ai_evolution_log.json")
+
+_HKT = timezone(timedelta(hours=8))
+
+MODE1_CSV_HEADERS = [
+    "維度類型",
+    "分組名稱",
+    "去水方法",
+    "EV門檻",
+    "注數",
+    "平均賠率",
+    "勝率%",
+    "ROI%",
+]
+
+MODE1_LIVE_CSV_HEADERS = [
+    "開賽時間(HKT)",
+    "聯賽",
+    "主隊",
+    "客隊",
+    "馬會主",
+    "馬會和",
+    "馬會客",
+    "公平主",
+    "公平和",
+    "公平客",
+    "主EV%",
+    "和EV%",
+    "客EV%",
+    "馬會抽水%",
+    "最佳方向",
+    "最佳EV%",
+    "參考來源",
+]
+
+MODE3_CSV_HEADERS = [
+    "類別",
+    "子集",
+    "名稱",
+    "LogLoss",
+    "Brier",
+    "注數",
+    "ROI%",
+    "平均CLV%",
+    "異常跳過",
+]
+
+
+def _to_hkt_str(iso_str: str | None) -> str:
+    """Format an ISO timestamp string into HKT (YYYY-MM-DD HH:MM)."""
+    if not iso_str:
+        return ""
+    try:
+        raw = str(iso_str).strip()
+        if raw.endswith("Z"):
+            raw = raw[:-1] + "+00:00"
+        dt = datetime.fromisoformat(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(_HKT).strftime("%Y-%m-%d %H:%M")
+    except Exception:  # noqa: BLE001
+        return str(iso_str)[:16]
+
+
+def _fmt_num(val: Any, digits: int = 2, empty: str = "--") -> str:
+    """Format numeric value with fixed decimals, or return placeholder when None."""
+    if val is None or val == "":
+        return empty
+    try:
+        return f"{float(val):.{digits}f}"
+    except (TypeError, ValueError):
+        return empty
+
+
+def _write_csv(path: Path, headers: list[str], rows: list[list[Any]]) -> Path:
+    """Write structured rows to CSV using UTF-8 with BOM (utf-8-sig) for Excel."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(headers)
+        writer.writerows(rows)
+    return path
+
+
+def _load_json_safe(path: Path) -> Any:
+    """Load JSON file if it exists and is valid, otherwise return None."""
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def ensure_report_readme(report_dir: Path = DEFAULT_REPORT_DIR) -> Path:
+    """Create or refresh report/README.md describing generated reports and columns."""
+    report_dir.mkdir(parents=True, exist_ok=True)
+    readme_path = report_dir / "README.md"
+    content = """# Football EV Lab 回測與分析報表 (`report/`)
+
+本資料夾由 `src/common/report_exporter.py` 自動維護，採 `*_latest` 覆寫更新（避免重複累積大量歷史檔案）。
+所有 `.csv` 均採 **`utf-8-sig`（含 UTF-8 BOM）** 編碼，可用 Windows Excel 直接開啟而不亂碼。
+
+## 報表檔案清單
+
+| 檔案 | 來源模組 | 更新方式 | 內容說明 |
+| :--- | :--- | :--- | :--- |
+| `mode1_proxy_backtest_latest.md` | `src/mode1_odds/proxy_backtest.py` | 執行 Mode 1 代理回測後自動覆寫 | 多聯賽軟硬盤去水對比（Power vs Multiplicative）、冷門誤報分析、分聯賽與賠率區間 ROI、即時 Top 10 價值場次 |
+| `mode1_proxy_backtest_latest.csv` | `src/mode1_odds/proxy_backtest.py` | 執行 Mode 1 代理回測後自動覆寫 | 結構化分層回測數據（`維度類型`、`分組名稱`、`去水方法`、`EV門檻`、`注數`、`平均賠率`、`勝率%`、`ROI%`） |
+| `mode1_live_fair_odds_latest.csv` | `src/mode1_odds/proxy_backtest.py` / 手動匯出 | 有傳入 `dashboard_live.json` 時輸出 | 全場馬會 1X2 賠率 vs 應有公平賠率、各方向 EV%、馬會抽水%、最佳方向與參考來源 |
+| `mode3_backtest_latest.md` | `src/mode3_ai/run_mode3.py` / `self_optimize.py` | 執行 Mode 3 回測或每週自我優化後自動覆寫 | Nested Walk-Forward CV 內外層切分、外層獨立驗收區 vs Pinnacle、完整 `pinnacle_subset` 模型與同口徑分層 EV、進化紀錄 |
+| `mode3_backtest_latest.csv` | `src/mode3_ai/run_mode3.py` / `self_optimize.py` | 執行 Mode 3 回測或每週自我優化後自動覆寫 | 結構化模型與分層 EV 指標（`類別`、`子集`、`名稱`、`LogLoss`、`Brier`、`注數`、`ROI%`、`平均CLV%`、`異常跳過`） |
+
+## 手動從現有本地快照重建報表
+
+```powershell
+.\\.venv\\Scripts\\python.exe -m src.common.report_exporter
+```
+"""
+    readme_path.write_text(content, encoding="utf-8")
+    return readme_path
+
+
+def _calc_hkjc_margin_pct(match: dict[str, Any], hkjc: dict[str, Any]) -> float | None:
+    """Return explicit hkjc_margin_pct or compute 1X2 overround percentage."""
+    if match.get("hkjc_margin_pct") is not None:
+        return float(match["hkjc_margin_pct"])
+    try:
+        h, d, a = float(hkjc["H"]), float(hkjc["D"]), float(hkjc["A"])
+        if h > 1.0 and d > 1.0 and a > 1.0:
+            return round(((1.0 / h) + (1.0 / d) + (1.0 / a) - 1.0) * 100.0, 2)
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        pass
+    return None
+
+
+def _extract_live_match_rows(live_dashboard: dict[str, Any]) -> list[dict[str, Any]]:
+    """Normalize dashboard_live.json matches for Markdown Top 10 and live CSV output."""
+    rows: list[dict[str, Any]] = []
+    for m in live_dashboard.get("matches", []) or []:
+        hkjc = m.get("hkjc_1x2") or m.get("hkjc_had") or {}
+        fair = m.get("fair_1x2") or {}
+        ev = m.get("ev_1x2") or {}
+        ref_sources = m.get("ref_sources") or []
+        best_ev = m.get("best_ev_pct")
+        best_side = m.get("best_side") or ""
+        if best_ev is None and ev:
+            valid_ev = [(k, v) for k, v in ev.items() if v is not None]
+            if valid_ev:
+                best_side, best_ev = max(valid_ev, key=lambda item: float(item[1]))
+        has_fair = any(fair.get(k) is not None for k in ("H", "D", "A"))
+        rows.append(
+            {
+                "kickoff_hkt": _to_hkt_str(m.get("kickoff_utc")),
+                "league": m.get("league", ""),
+                "home_team": m.get("home_team", ""),
+                "away_team": m.get("away_team", ""),
+                "hkjc_h": hkjc.get("H"),
+                "hkjc_d": hkjc.get("D"),
+                "hkjc_a": hkjc.get("A"),
+                "fair_h": fair.get("H"),
+                "fair_d": fair.get("D"),
+                "fair_a": fair.get("A"),
+                "ev_h": ev.get("H"),
+                "ev_d": ev.get("D"),
+                "ev_a": ev.get("A"),
+                "margin_pct": _calc_hkjc_margin_pct(m, hkjc),
+                "best_side": best_side,
+                "best_ev_pct": float(best_ev) if best_ev is not None else None,
+                "ref_sources": ", ".join(str(s) for s in ref_sources) if ref_sources else "",
+                "has_fair": has_fair,
+            }
+        )
+
+    matched = [r for r in rows if r["has_fair"] or r["best_ev_pct"] is not None]
+    unmatched = [r for r in rows if not (r["has_fair"] or r["best_ev_pct"] is not None)]
+    matched.sort(key=lambda r: r["best_ev_pct"] if r["best_ev_pct"] is not None else -999.0, reverse=True)
+    unmatched.sort(key=lambda r: r["kickoff_hkt"])
+    return matched + unmatched
+
+
+def export_mode1_report(
+    backtest_data: dict[str, Any],
+    live_dashboard: dict[str, Any] | None = None,
+    report_dir: Path = DEFAULT_REPORT_DIR,
+) -> dict[str, Path]:
+    """Export Mode 1 proxy backtest and optional live fair-odds reports (.md + utf-8-sig .csv)."""
+    report_dir.mkdir(parents=True, exist_ok=True)
+    readme_path = ensure_report_readme(report_dir)
+
+    updated_utc = str(backtest_data.get("updated_at") or "")
+    updated_hkt = _to_hkt_str(updated_utc)
+    leagues = backtest_data.get("leagues") or []
+    seasons_used = backtest_data.get("seasons_used") or {}
+    all_seasons = sorted({s for slist in seasons_used.values() for s in slist})
+    season_span = f"{all_seasons[0]}..{all_seasons[-1]}" if all_seasons else "--"
+
+    tiers_map = backtest_data.get("power_vs_multiplicative_ev_tiers") or {}
+    longshot = backtest_data.get("longshot_gt5_ev2") or {}
+    by_league = backtest_data.get("by_league_ev2_power_b365") or {}
+    by_bucket = backtest_data.get("by_odds_bucket_ev2_power_b365") or {}
+
+    md_lines: list[str] = [
+        "# Mode 1 跨聯賽軟硬盤代理回測報告",
+        "",
+        f"- **更新時間**：`{updated_hkt} HKT`（`{updated_utc}`）",
+        f"- **總對齊場數**：`{backtest_data.get('total_matches', 0):,}` 場",
+        f"- **涵蓋聯賽**：`{', '.join(leagues)}`（賽季範圍 `{season_span}`）",
+        "",
+        "## 1. Power vs Multiplicative 去水（對比 B365 / 軟盤最高價）",
+        "",
+        "| 去水方法 | EV 門檻 | 注數 | 平均賠率 | 勝率% | ROI% |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: |",
+    ]
+
+    csv_rows: list[list[Any]] = []
+    method_labels = [
+        ("power_b365", "Power (vs B365)"),
+        ("multiplicative_b365", "Multiplicative (vs B365)"),
+        ("power_max_b365_avg", "Power (vs max(B365, Avg))"),
+    ]
+    for method_key, method_label in method_labels:
+        tier_dict = tiers_map.get(method_key) or {}
+        for ev_key in ("ev_0", "ev_2", "ev_3", "ev_5"):
+            stats = tier_dict.get(ev_key) or {}
+            ev_label = f"EV >= {ev_key.replace('ev_', '')}%"
+            md_lines.append(
+                f"| {method_label} | {ev_label} | {stats.get('bets', 0)} | "
+                f"{_fmt_num(stats.get('avg_odds'), 3)} | {_fmt_num(stats.get('win_rate_pct'), 2)}% | "
+                f"{_fmt_num(stats.get('roi_pct'), 2)}% |"
+            )
+            csv_rows.append(
+                [
+                    "ev_tier",
+                    method_label,
+                    method_key,
+                    ev_label,
+                    stats.get("bets", 0),
+                    _fmt_num(stats.get("avg_odds"), 3, ""),
+                    _fmt_num(stats.get("win_rate_pct"), 2, ""),
+                    _fmt_num(stats.get("roi_pct"), 2, ""),
+                ]
+            )
+
+    ls_pow = longshot.get("power") or {}
+    ls_mul = longshot.get("multiplicative") or {}
+    fp_red = longshot.get("false_positive_reduction_bets", 0)
+    md_lines.extend(
+        [
+            "",
+            "## 2. 冷門端（賠率 > 5.0 且 EV >= 2%）誤報對比",
+            "",
+            "| 去水方法 | 注數 | 平均賠率 | 勝率% | ROI% |",
+            "| :--- | ---: | ---: | ---: | ---: |",
+            f"| Power 去水 | {ls_pow.get('bets', 0)} | {_fmt_num(ls_pow.get('avg_odds'), 3)} | "
+            f"{_fmt_num(ls_pow.get('win_rate_pct'), 2)}% | {_fmt_num(ls_pow.get('roi_pct'), 2)}% |",
+            f"| Multiplicative 去水 | {ls_mul.get('bets', 0)} | {_fmt_num(ls_mul.get('avg_odds'), 3)} | "
+            f"{_fmt_num(ls_mul.get('win_rate_pct'), 2)}% | {_fmt_num(ls_mul.get('roi_pct'), 2)}% |",
+            "",
+            f"- Power 去水相比傳統乘法去水減少冷門誤報：**{fp_red} 注**。",
+            "",
+            "## 3. 分聯賽表現（Power 去水 vs B365，EV >= 2%）",
+            "",
+            "| 聯賽 | 涵蓋賽季數 | 注數 | 平均賠率 | 勝率% | ROI% |",
+            "| :--- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+
+    csv_rows.append(
+        [
+            "longshot_gt5",
+            "odds>5.0",
+            "power",
+            "EV >= 2%",
+            ls_pow.get("bets", 0),
+            _fmt_num(ls_pow.get("avg_odds"), 3, ""),
+            _fmt_num(ls_pow.get("win_rate_pct"), 2, ""),
+            _fmt_num(ls_pow.get("roi_pct"), 2, ""),
+        ]
+    )
+    csv_rows.append(
+        [
+            "longshot_gt5",
+            "odds>5.0",
+            "multiplicative",
+            "EV >= 2%",
+            ls_mul.get("bets", 0),
+            _fmt_num(ls_mul.get("avg_odds"), 3, ""),
+            _fmt_num(ls_mul.get("win_rate_pct"), 2, ""),
+            _fmt_num(ls_mul.get("roi_pct"), 2, ""),
+        ]
+    )
+
+    for lg, stats in by_league.items():
+        n_seasons = len(seasons_used.get(lg, []))
+        md_lines.append(
+            f"| {lg} | {n_seasons} | {stats.get('bets', 0)} | "
+            f"{_fmt_num(stats.get('avg_odds'), 3)} | {_fmt_num(stats.get('win_rate_pct'), 2)}% | "
+            f"{_fmt_num(stats.get('roi_pct'), 2)}% |"
+        )
+        csv_rows.append(
+            [
+                "league",
+                lg,
+                "power_b365",
+                "EV >= 2%",
+                stats.get("bets", 0),
+                _fmt_num(stats.get("avg_odds"), 3, ""),
+                _fmt_num(stats.get("win_rate_pct"), 2, ""),
+                _fmt_num(stats.get("roi_pct"), 2, ""),
+            ]
+        )
+
+    md_lines.extend(
+        [
+            "",
+            "## 4. 分賠率區間表現（Power 去水 vs B365，EV >= 2%）",
+            "",
+            "| 賠率區間 | 注數 | 平均賠率 | 勝率% | ROI% |",
+            "| :--- | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for bucket, stats in by_bucket.items():
+        md_lines.append(
+            f"| {bucket} | {stats.get('bets', 0)} | {_fmt_num(stats.get('avg_odds'), 3)} | "
+            f"{_fmt_num(stats.get('win_rate_pct'), 2)}% | {_fmt_num(stats.get('roi_pct'), 2)}% |"
+        )
+        csv_rows.append(
+            [
+                "odds_bucket",
+                bucket,
+                "power_b365",
+                "EV >= 2%",
+                stats.get("bets", 0),
+                _fmt_num(stats.get("avg_odds"), 3, ""),
+                _fmt_num(stats.get("win_rate_pct"), 2, ""),
+                _fmt_num(stats.get("roi_pct"), 2, ""),
+            ]
+        )
+
+    live_csv_path: Path | None = None
+    if live_dashboard is not None:
+        live_rows = _extract_live_match_rows(live_dashboard)
+        matched_rows = [r for r in live_rows if r["has_fair"] or r["best_ev_pct"] is not None]
+        live_hkt = _to_hkt_str(live_dashboard.get("updated_at"))
+        md_lines.extend(
+            [
+                "",
+                "## 5. 當下馬會已配對場次 Top 10（依最佳 EV% 排序）",
+                "",
+                f"- **即時盤口快照時間**：`{live_hkt} HKT`（總馬會場數 `{len(live_rows)}` 場，已配對外圍 `{len(matched_rows)}` 場）",
+                "",
+            ]
+        )
+        if matched_rows:
+            md_lines.extend(
+                [
+                    "| 開賽時間(HKT) | 聯賽 | 對賽 | 方向 | 馬會賠率 | 應有公平賠率 | 最佳 EV% | 馬會抽水% | 參考來源 |",
+                    "| :--- | :--- | :--- | :---: | ---: | ---: | ---: | ---: | :--- |",
+                ]
+            )
+            for r in matched_rows[:10]:
+                side = r["best_side"] or "--"
+                hkjc_val = r.get(f"hkjc_{side.lower()}") if side in ("H", "D", "A") else None
+                fair_val = r.get(f"fair_{side.lower()}") if side in ("H", "D", "A") else None
+                md_lines.append(
+                    f"| {r['kickoff_hkt']} | {r['league']} | {r['home_team']} vs {r['away_team']} | "
+                    f"{side} | {_fmt_num(hkjc_val, 2)} | {_fmt_num(fair_val, 2)} | "
+                    f"{_fmt_num(r['best_ev_pct'], 2)}% | {_fmt_num(r['margin_pct'], 2)}% | "
+                    f"{r['ref_sources'] or '--'} |"
+                )
+        else:
+            md_lines.append(
+                "> 註：目前本地 `dashboard_live.json` 尚無含外圍公平賠率之配對場次（請執行 `python -m src.mode1_odds.run_pipeline` 或至 GitHub Actions 觸發 Mode 1 更新）。"
+            )
+
+        live_csv_rows = [
+            [
+                r["kickoff_hkt"],
+                r["league"],
+                r["home_team"],
+                r["away_team"],
+                _fmt_num(r["hkjc_h"], 2, ""),
+                _fmt_num(r["hkjc_d"], 2, ""),
+                _fmt_num(r["hkjc_a"], 2, ""),
+                _fmt_num(r["fair_h"], 2, ""),
+                _fmt_num(r["fair_d"], 2, ""),
+                _fmt_num(r["fair_a"], 2, ""),
+                _fmt_num(r["ev_h"], 2, ""),
+                _fmt_num(r["ev_d"], 2, ""),
+                _fmt_num(r["ev_a"], 2, ""),
+                _fmt_num(r["margin_pct"], 2, ""),
+                r["best_side"],
+                _fmt_num(r["best_ev_pct"], 2, ""),
+                r["ref_sources"],
+            ]
+            for r in live_rows
+        ]
+        live_csv_path = _write_csv(
+            report_dir / "mode1_live_fair_odds_latest.csv",
+            MODE1_LIVE_CSV_HEADERS,
+            live_csv_rows,
+        )
+
+    md_path = report_dir / "mode1_proxy_backtest_latest.md"
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    csv_path = _write_csv(
+        report_dir / "mode1_proxy_backtest_latest.csv",
+        MODE1_CSV_HEADERS,
+        csv_rows,
+    )
+
+    out = {"readme": readme_path, "md": md_path, "csv": csv_path}
+    if live_csv_path is not None:
+        out["live_csv"] = live_csv_path
+    return out
+
+
+def export_mode3_report(
+    baseline_data: dict[str, Any],
+    evolution_log: list[dict[str, Any]] | None = None,
+    report_dir: Path = DEFAULT_REPORT_DIR,
+) -> dict[str, Path]:
+    """Export Mode 3 Walk-Forward & Nested CV backtest report (.md + utf-8-sig .csv)."""
+    report_dir.mkdir(parents=True, exist_ok=True)
+    readme_path = ensure_report_readme(report_dir)
+
+    updated_utc = str(baseline_data.get("updated_at") or "")
+    updated_hkt = _to_hkt_str(updated_utc)
+    seasons = ", ".join(str(s) for s in (baseline_data.get("seasons") or []))
+    nested_cv = baseline_data.get("nested_cv") or {}
+    outer_holdout = baseline_data.get("outer_holdout_metrics") or {}
+    subsets = baseline_data.get("subsets") or {}
+    pinnacle_sub = subsets.get("pinnacle_subset") or {}
+    avg_sub = subsets.get("avg_fallback_subset") or {}
+
+    pinnacle_metrics = pinnacle_sub.get("metrics") or baseline_data.get("metrics") or {}
+    pinnacle_strat = pinnacle_sub.get("stratified_ev") or baseline_data.get("stratified_ev") or {}
+
+    md_lines: list[str] = [
+        "# Mode 3 AI Walk-Forward 與 Nested CV 回測報告",
+        "",
+        f"- **更新時間**：`{updated_hkt} HKT`（`{updated_utc}`）",
+        f"- **聯賽 / 模型版本**：`{baseline_data.get('league', 'EPL')}` / `{baseline_data.get('champion_version', '--')}`（後端 `{baseline_data.get('tree_backend', '--')}`）",
+        f"- **市場基準狀態**：`{baseline_data.get('benchmark_status', '--')}`",
+        f"- **歷史總場數**：`{baseline_data.get('history_matches', 0):,}` 場（賽季 `{seasons}`）；樣本外 `{baseline_data.get('oos_matches', 0):,}` 場（`{baseline_data.get('oos_start_date', '--')}..{baseline_data.get('oos_end_date', '--')}`）",
+        "",
+        "## 1. Nested Walk-Forward CV 切分與外層獨立驗收區",
+        "",
+        f"- **內層尋優區**：`{nested_cv.get('inner_matches', '--')}` 場（`date <= {nested_cv.get('inner_max_date', '--')}`）",
+        f"- **外層鎖定驗收區**：`{nested_cv.get('outer_matches', '--')}` 場（`date >= {nested_cv.get('outer_start_date', '--')}`，完全未參與 Optuna 調參）",
+        "",
+        "| 評估對象（外層驗收區） | LogLoss | Brier | 模擬注數 | 模擬 ROI% |",
+        "| :--- | ---: | ---: | ---: | ---: |",
+    ]
+
+    csv_rows: list[list[Any]] = []
+    for key, label in (
+        ("champion_outer", "Champion (調整前)"),
+        ("challenger_outer", "Challenger (本輪候選)"),
+        ("market_outer", "Pinnacle 收盤基準"),
+    ):
+        m = outer_holdout.get(key) or {}
+        if m:
+            md_lines.append(
+                f"| {label} | {_fmt_num(m.get('log_loss'), 4)} | {_fmt_num(m.get('brier_score'), 4)} | "
+                f"{m.get('sim_bets', 0)} | {_fmt_num(m.get('sim_roi_pct'), 2)}% |"
+            )
+            csv_rows.append(
+                [
+                    "outer_holdout",
+                    "outer_300",
+                    key,
+                    _fmt_num(m.get("log_loss"), 4, ""),
+                    _fmt_num(m.get("brier_score"), 4, ""),
+                    m.get("sim_bets", 0),
+                    _fmt_num(m.get("sim_roi_pct"), 2, ""),
+                    "",
+                    "",
+                ]
+            )
+
+    pin_count = pinnacle_sub.get("matches", baseline_data.get("oos_matches", 0))
+    md_lines.extend(
+        [
+            "",
+            f"## 2. 完整 `pinnacle_subset`（{pin_count} 場）各模型表現對比",
+            "",
+            "| 模型 | LogLoss | Brier | 模擬注數 | 模擬 ROI% |",
+            "| :--- | ---: | ---: | ---: | ---: |",
+        ]
+    )
+
+    model_labels = [
+        ("model_a_dc", "Model A: Dixon-Coles 泊松"),
+        ("model_b_tree", "Model B: 樹模型（精簡差值特徵）"),
+        ("ensemble_raw", "Raw Ensemble (DC + Tree)"),
+        ("ensemble_calibrated", "Ensemble + 溫度校準"),
+        ("model_c_market_anchored", "Model C: 市場先驗 L2 收縮融合"),
+        ("market_baseline", "Market Baseline (Pinnacle 收盤)"),
+    ]
+    for m_key, m_label in model_labels:
+        m = pinnacle_metrics.get(m_key)
+        if not m:
+            continue
+        md_lines.append(
+            f"| {m_label} | {_fmt_num(m.get('log_loss'), 4)} | {_fmt_num(m.get('brier_score'), 4)} | "
+            f"{m.get('sim_bets', 0)} | {_fmt_num(m.get('sim_roi_pct'), 2)}% |"
+        )
+        csv_rows.append(
+            [
+                "model_metrics",
+                "pinnacle_subset",
+                m_key,
+                _fmt_num(m.get("log_loss"), 4, ""),
+                _fmt_num(m.get("brier_score"), 4, ""),
+                m.get("sim_bets", 0),
+                _fmt_num(m.get("sim_roi_pct"), 2, ""),
+                "",
+                "",
+            ]
+        )
+
+    if avg_sub:
+        avg_metrics = avg_sub.get("metrics") or {}
+        for m_key, m in avg_metrics.items():
+            csv_rows.append(
+                [
+                    "model_metrics",
+                    "avg_fallback_subset",
+                    m_key,
+                    _fmt_num(m.get("log_loss"), 4, ""),
+                    _fmt_num(m.get("brier_score"), 4, ""),
+                    m.get("sim_bets", 0),
+                    _fmt_num(m.get("sim_roi_pct"), 2, ""),
+                    "",
+                    "",
+                ]
+            )
+        mc_avg = avg_metrics.get("model_c_market_anchored") or {}
+        mkt_avg = avg_metrics.get("market_baseline") or {}
+        md_lines.extend(
+            [
+                "",
+                f"- **已隔離 `avg_fallback_subset`（{avg_sub.get('matches', 0)} 場，缺 Pinnacle 賠率賽季）**："
+                f"Model C `LogLoss={_fmt_num(mc_avg.get('log_loss'), 4)}` / `Brier={_fmt_num(mc_avg.get('brier_score'), 4)}`（vs Avg 基準 `{_fmt_num(mkt_avg.get('log_loss'), 4)}` / `{_fmt_num(mkt_avg.get('brier_score'), 4)}`）。",
+            ]
+        )
+
+    md_lines.extend(
+        [
+            "",
+            "## 3. `pinnacle_subset` 同口徑開盤（`open_*`）分層 EV 回測",
+            "",
+            "| EV 門檻 | 無濾網注數 | 無濾網 ROI% | 無濾網平均 CLV% | 加濾網注數 | 加濾網 ROI% | 加濾網平均 CLV% | 跳過異常(>15%) |",
+            "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+
+    for ev_key in ("ev_0", "ev_3", "ev_5", "ev_8"):
+        tier = pinnacle_strat.get(ev_key) or {}
+        unfilt = tier.get("unfiltered") or {}
+        filt = tier.get("filtered") or {}
+        label = f"EV >= {tier.get('threshold_pct', ev_key.replace('ev_', ''))}%"
+        md_lines.append(
+            f"| {label} | {unfilt.get('bets', 0)} | {_fmt_num(unfilt.get('roi_pct'), 2)}% | "
+            f"{_fmt_num(unfilt.get('avg_clv_pct'), 2)}% | {filt.get('bets', 0)} | "
+            f"{_fmt_num(filt.get('roi_pct'), 2)}% | {_fmt_num(filt.get('avg_clv_pct'), 2)}% | "
+            f"{filt.get('anomaly_skipped', 0)} |"
+        )
+        csv_rows.append(
+            [
+                "stratified_ev_unfiltered",
+                "pinnacle_subset",
+                ev_key,
+                "",
+                "",
+                unfilt.get("bets", 0),
+                _fmt_num(unfilt.get("roi_pct"), 2, ""),
+                _fmt_num(unfilt.get("avg_clv_pct"), 2, ""),
+                0,
+            ]
+        )
+        csv_rows.append(
+            [
+                "stratified_ev_filtered",
+                "pinnacle_subset",
+                ev_key,
+                "",
+                "",
+                filt.get("bets", 0),
+                _fmt_num(filt.get("roi_pct"), 2, ""),
+                _fmt_num(filt.get("avg_clv_pct"), 2, ""),
+                filt.get("anomaly_skipped", 0),
+            ]
+        )
+
+    md_lines.extend(["", "## 4. Champion vs. Challenger 守門員進化紀錄", ""])
+    if evolution_log:
+        md_lines.extend(
+            [
+                "| 時間(HKT) | 判定 | 現役版本 | Champion LL / Brier | Challenger LL / Brier | 市場狀態 | Trials |",
+                "| :--- | :---: | :--- | :---: | :---: | :--- | ---: |",
+            ]
+        )
+        for entry in evolution_log[-10:]:
+            md_lines.append(
+                f"| {_to_hkt_str(entry.get('timestamp'))} | {entry.get('decision', '--')} | "
+                f"{entry.get('champion_version', '--')} | "
+                f"{_fmt_num(entry.get('champion_log_loss'), 4)} / {_fmt_num(entry.get('champion_brier'), 4)} | "
+                f"{_fmt_num(entry.get('challenger_log_loss'), 4)} / {_fmt_num(entry.get('challenger_brier'), 4)} | "
+                f"{entry.get('benchmark_status', '--')} | {entry.get('trials_completed', '--')} |"
+            )
+    else:
+        md_lines.append("> 尚無進化紀錄。")
+
+    md_path = report_dir / "mode3_backtest_latest.md"
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    csv_path = _write_csv(
+        report_dir / "mode3_backtest_latest.csv",
+        MODE3_CSV_HEADERS,
+        csv_rows,
+    )
+    return {"readme": readme_path, "md": md_path, "csv": csv_path}
+
+
+def export_all_from_disk(report_dir: Path = DEFAULT_REPORT_DIR) -> dict[str, Path]:
+    """Generate Mode 1 and Mode 3 reports from existing local history & dashboard JSONs."""
+    exported: dict[str, Path] = {"readme": ensure_report_readme(report_dir)}
+    m1 = _load_json_safe(DEFAULT_MODE1_JSON)
+    live = _load_json_safe(DEFAULT_LIVE_JSON)
+    if isinstance(m1, dict):
+        res1 = export_mode1_report(m1, live_dashboard=live if isinstance(live, dict) else None, report_dir=report_dir)
+        for k, v in res1.items():
+            if k != "readme":
+                exported[f"mode1_{k}"] = v
+
+    m3 = _load_json_safe(DEFAULT_MODE3_JSON)
+    evo = _load_json_safe(DEFAULT_EVO_JSON)
+    if isinstance(m3, dict):
+        res3 = export_mode3_report(m3, evolution_log=evo if isinstance(evo, list) else None, report_dir=report_dir)
+        for k, v in res3.items():
+            if k != "readme":
+                exported[f"mode3_{k}"] = v
+
+    return exported
+
+
+if __name__ == "__main__":
+    paths = export_all_from_disk()
+    for name, path in paths.items():
+        size_kb = path.stat().st_size / 1024.0
+        print(f"Exported {name}: {path} ({size_kb:.2f} KB)")

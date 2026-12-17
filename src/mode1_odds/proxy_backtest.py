@@ -13,6 +13,7 @@ from typing import Any
 import pandas as pd
 import requests
 
+from src.common.report_exporter import DEFAULT_LIVE_JSON, export_mode1_report
 from src.mode1_odds.devig import (
     calc_ev,
     devig_multiplicative,
@@ -223,6 +224,14 @@ def run_proxy_backtest(
     output_path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    if output_path == OUTPUT_PATH:
+        live_dash: dict[str, Any] | None = None
+        if DEFAULT_LIVE_JSON.exists():
+            try:
+                live_dash = json.loads(DEFAULT_LIVE_JSON.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                live_dash = None
+        export_mode1_report(report, live_dashboard=live_dash)
     return report
 
 

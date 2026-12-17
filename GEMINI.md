@@ -11,6 +11,7 @@
 - **No Data Leakage**: 所有特徵工程與回測必須嚴格遵守時間序列切分（Walk-forward / Time-series split），禁止使用未來比賽數據或隨機 K-Fold。
 - **Rigorous EV & De-vigging**: 計算 EV 前必須先對莊家賠率去水（如 Multiplicative 或 Shin 方法）以得出市場真實隱含機率；公式為 `EV = (P_model * Decimal_Odds) - 1`。
 - **Unit Tests for Math**: 凡涉及機率校準（Brier Score / Log Loss）、Poisson/Elo 計算、去水與 EV 邏輯，必須附帶最小化的 `pytest` 驗證案例。
+- **Backtest Report Output**: 凡執行或新增回測分析腳本時，預設必須透過 `src/common/report_exporter.py`（或同規格介面）將回測摘要與明細以 `.md` 與 `utf-8-sig` `.csv` 輸出至專案根目錄 `report/` 資料夾（採 `*_latest` 覆寫更新，避免累積大量歷史檔）。
 
 ## 3. Firebase Zero-Cost Guardrails
 - 禁止生成 Firebase Cloud Functions 程式碼；所有 Python 運算與爬蟲必須設計為本地或 GitHub Actions 執行。
