@@ -26,6 +26,15 @@
         ]
       },
       {
+        "source": "/*.css",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=60"
+          }
+        ]
+      },
+      {
         "source": "/index.html",
         "headers": [
           {

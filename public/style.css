@@ -1,0 +1,1204 @@
+/* Bet365-inspired Dark Charcoal + Emerald + Bright Yellow Odds Design System */
+
+:root {
+  --b365-green: #126e51;
+  --b365-green-light: #008a5e;
+  --b365-yellow: #ffdf1b;
+  --bg-base: #282828;
+  --bg-surface: #333333;
+  --bg-elevated: #3d3d3d;
+  --bg-hover: #474747;
+  --border-subtle: #454545;
+  --text-primary: #f0f0f0;
+  --text-muted: #a8a8a8;
+  --pos-ev: #34d399;
+  --neg-ev: #f87171;
+  --warn: #fbbf24;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-x: clip;
+  touch-action: manipulation;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.tabular,
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky Bet365 Header & Sub-tab Bar */
+.b365-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--b365-green);
+  border-bottom: 1px solid #0b4a36;
+}
+
+.b365-topbar {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.b365-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.b365-logo {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+.b365-logo span {
+  color: var(--b365-yellow);
+}
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.22);
+  color: #e2e8f0;
+}
+
+.mode-pill.is-live {
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #a7f3d0;
+}
+
+.mode-pill.is-mock {
+  border-color: rgba(255, 223, 27, 0.55);
+  color: var(--b365-yellow);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pos-ev);
+  display: inline-block;
+}
+
+.mode-pill.is-mock .live-dot {
+  background: var(--b365-yellow);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hdr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.24);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease;
+}
+
+.hdr-btn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.38);
+}
+
+.hdr-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hdr-btn.cloud-btn {
+  background: var(--b365-yellow);
+  color: #1a1a1a;
+  border-color: #e6c600;
+  font-weight: 700;
+}
+
+.hdr-btn.cloud-btn:hover:not(:disabled) {
+  background: #f5d300;
+}
+
+.hdr-btn.icon-only {
+  min-width: 44px;
+  padding: 0 10px;
+}
+
+.spin-icon {
+  width: 14px;
+  height: 14px;
+  animation: b365spin 0.8s linear infinite;
+}
+
+@keyframes b365spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Sub-Navigation Bar */
+.b365-subnav {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.b365-subnav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tab-scroller {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+}
+
+.tab-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  color: var(--b365-yellow);
+  border-bottom-color: var(--b365-yellow);
+}
+
+.subnav-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.toggle-all-btn {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toggle-all-btn:hover {
+  background: var(--bg-hover);
+}
+
+/* Main Container */
+.b365-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Toast & Banner */
+.toast-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.toast-bar.warn {
+  border-color: var(--warn);
+  color: #fde68a;
+}
+
+.toast-close {
+  min-width: 36px;
+  min-height: 36px;
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.status-banner {
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.status-banner.error {
+  border-color: var(--neg-ev);
+  color: #fecaca;
+  background: rgba(248, 113, 113, 0.12);
+}
+
+/* Collapsible Bet365 Category Cards */
+details.collapsible-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+details.collapsible-card.rec-card {
+  border-color: rgba(255, 223, 27, 0.35);
+}
+
+details.collapsible-card > summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: #2e2e2e;
+  border-left: 4px solid var(--b365-green-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  user-select: none;
+}
+
+details.collapsible-card.rec-card > summary {
+  border-left-color: var(--b365-yellow);
+  background: #303030;
+}
+
+details.collapsible-card > summary:hover {
+  background: var(--bg-elevated);
+}
+
+details.collapsible-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.chevron {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+details.collapsible-card[open] > summary .chevron {
+  transform: rotate(90deg);
+  color: var(--b365-yellow);
+}
+
+.summary-titles {
+  min-width: 0;
+}
+
+.summary-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+details.collapsible-card.rec-card .summary-title {
+  color: var(--b365-yellow);
+}
+
+.summary-sub {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.summary-badge {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.summary-badge.accent {
+  background: rgba(18, 110, 81, 0.35);
+  border-color: var(--b365-green-light);
+  color: #a7f3d0;
+}
+
+.card-body {
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* KPI Grids */
+.kpi-grid {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kpi-grid.cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.kpi-box {
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-box.span-full-mobile {
+  grid-column: span 2;
+}
+
+@media (min-width: 768px) {
+  .kpi-box.span-full-mobile {
+    grid-column: span 1;
+  }
+}
+
+.kpi-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.kpi-val {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.kpi-val.pos {
+  color: var(--pos-ev);
+}
+
+.kpi-val.yellow {
+  color: var(--b365-yellow);
+}
+
+.kpi-val.sky {
+  color: #7dd3fc;
+}
+
+.action-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid var(--b365-green-light);
+  background: var(--b365-green);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action-btn:hover:not(:disabled) {
+  background: var(--b365-green-light);
+}
+
+.action-btn:disabled {
+  opacity: 0.6;
+}
+
+/* Coupon Cards (Betting Recommendation Zones) */
+.coupon-grid {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .coupon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.coupon-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--pos-ev);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
+.coupon-card.conf {
+  border-left-color: var(--b365-yellow);
+}
+
+.coupon-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.coupon-teams {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.coupon-teams .vs {
+  color: var(--text-muted);
+  font-weight: 400;
+  margin: 0 4px;
+}
+
+.coupon-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.coupon-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.coupon-metrics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.odds-yellow-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+}
+
+.odds-yellow {
+  color: var(--b365-yellow);
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.odds-fair-sub {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-pill {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--pos-ev);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+.kelly-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--b365-yellow);
+  font-variant-numeric: tabular-nums;
+}
+
+.coupon-empty {
+  grid-column: 1 / -1;
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  background: var(--bg-base);
+  border-radius: 6px;
+  border: 1px dashed var(--border-subtle);
+}
+
+/* Badges & Chips */
+.badge-chip {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+
+.badge-chip.pos {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: var(--pos-ev);
+}
+
+.badge-chip.warn {
+  background: rgba(251, 191, 36, 0.15);
+  border-color: rgba(251, 191, 36, 0.4);
+  color: var(--warn);
+}
+
+.badge-chip.src {
+  background: rgba(18, 110, 81, 0.28);
+  border-color: rgba(0, 138, 94, 0.55);
+  color: #a7f3d0;
+}
+
+.badge-chip.gk { color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); }
+.badge-chip.df { color: #7dd3fc; border-color: rgba(125, 211, 252, 0.4); }
+.badge-chip.mf { color: #34d399; border-color: rgba(52, 211, 153, 0.4); }
+.badge-chip.fw { color: #fda4af; border-color: rgba(253, 164, 175, 0.4); }
+
+/* Filter & Market Toolbar */
+.toolbar-row {
+  padding: 10px 12px;
+  background: #2c2c2c;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pill-scroller {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+
+.pill-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.pill-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pill-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.pill-btn.active {
+  background: var(--b365-green);
+  border-color: var(--b365-green-light);
+  color: var(--b365-yellow);
+}
+
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.b365-select {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  cursor: pointer;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+/* Desktop Tables + Sticky First Column */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th {
+  padding: 10px 12px;
+  background: #2b2b2b;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.data-table tbody tr {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 54px;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.data-table .num-r {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.data-table .num-c {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sticky-col-table th:first-child,
+.sticky-col-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--bg-surface);
+  box-shadow: 2px 0 0 var(--border-subtle);
+}
+
+.sticky-col-table th:first-child {
+  z-index: 3;
+  background: #2b2b2b;
+}
+
+/* Bet365 Odds Tile (#3d3d3d + #ffdf1b) */
+.odds-tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.odds-tile.best-ev {
+  border-color: var(--pos-ev);
+  background: rgba(18, 110, 81, 0.25);
+}
+
+.odds-tile-top {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.odds-tile-hk {
+  color: var(--b365-yellow);
+  font-weight: 800;
+}
+
+.odds-tile-sep {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.odds-tile-fair {
+  color: #e2e8f0;
+  font-size: 11px;
+}
+
+.odds-tile-ev {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ev-pos { color: var(--pos-ev); }
+.ev-near { color: var(--warn); }
+.ev-neg { color: var(--neg-ev); }
+
+.detail-btn {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detail-btn:hover {
+  background: var(--bg-hover);
+}
+
+.detail-panel {
+  background: #242424;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.detail-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.detail-box-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.mov-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mov-row:last-child {
+  border-bottom: 0;
+}
+
+/* Mode 1 Responsive Breakpoint: Desktop Table (>= 768px) vs Mobile Compact Rows (< 768px) */
+.desktop-only-matches {
+  display: none;
+}
+
+.mobile-match-list {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .desktop-only-matches {
+    display: block;
+  }
+  .mobile-match-list {
+    display: none;
+  }
+}
+
+.b365-match-row {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
+.b365-match-main {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.b365-match-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.b365-match-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.b365-match-teams {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.b365-match-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.b365-match-odds-group {
+  display: grid;
+  gap: 4px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.b365-match-odds-group.cols-3 {
+  grid-template-columns: repeat(3, minmax(54px, 60px));
+}
+
+.b365-match-odds-group.cols-2 {
+  grid-template-columns: repeat(2, minmax(68px, 78px));
+}
+
+.b365-odds-btn {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 5px 4px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 52px;
+}
+
+.b365-odds-btn.best-ev {
+  border-color: var(--pos-ev);
+  background: rgba(18, 110, 81, 0.28);
+}
+
+.b365-odds-lbl {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.b365-odds-hk {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--b365-yellow);
+}
+
+.b365-odds-ev {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Grids for Mode 2 & 3 */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .split-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split-grid.mode2-bottom {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* Settings Modal (Mobile safe height) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.b365-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 16px; /* Prevents iOS auto-zoom on focus */
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.modal-link {
+  color: #7dd3fc;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.modal-link:hover {
+  text-decoration: underline;
+}
+
+.btn-secondary {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid var(--b365-green-light);
+  background: var(--b365-green);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.empty-cell {
+  padding: 20px 12px !important;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Mobile refinements (< 768px) */
+@media (max-width: 767px) {
+  .b365-topbar {
+    padding: 6px 10px;
+  }
+  .b365-logo {
+    font-size: 14px;
+  }
+  .hide-xs {
+    display: none;
+  }
+  .hdr-btn {
+    padding: 0 10px;
+  }
+  .b365-main {
+    padding: 8px;
+    gap: 10px;
+  }
+  .toolbar-row {
+    padding: 8px 10px;
+  }
+  .filter-controls {
+    width: 100%;
+  }
+  .b365-select {
+    flex: 1 1 130px;
+  }
+}
