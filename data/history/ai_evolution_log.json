@@ -16,5 +16,31 @@
       "min_child_samples": 44,
       "exp_decay_halflife": 760.0
     }
+  },
+  {
+    "timestamp": "2026-12-17T15:24:57.034313+00:00",
+    "decision": "PROMOTED",
+    "champion_version": "v3-nested",
+    "nested_cv": {
+      "inner_matches": 1370,
+      "inner_max_date": "2026-01-26",
+      "outer_start_date": "2026-01-31",
+      "outer_matches": 300,
+      "outer_market_log_loss": 1.0346,
+      "outer_market_brier": 0.6221
+    },
+    "champion_log_loss": 1.035,
+    "champion_brier": 0.6221,
+    "challenger_log_loss": 1.0341,
+    "challenger_brier": 0.6217,
+    "benchmark_status": "BELOW_MARKET_CALIBRATING",
+    "trials_completed": 25,
+    "best_params": {
+      "dc_weight": 0.482798848278003,
+      "learning_rate": 0.04938912129826985,
+      "num_leaves": 9,
+      "min_child_samples": 16,
+      "exp_decay_halflife": 760.0
+    }
   }
 ]

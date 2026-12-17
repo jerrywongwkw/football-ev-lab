@@ -12,12 +12,13 @@ from src.mode3_ai.features_and_models import (
     MarketAnchoredModel,
     TemperatureScaler,
     build_pre_match_features,
+    evaluate_same_timestamp_ev,
     generate_walk_forward_splits,
     multiclass_log_loss,
     run_walk_forward_backtest,
 )
 from src.mode3_ai.history_loader import get_mock_history_df
-from src.mode3_ai.self_optimize import evaluate_champion_vs_challenger
+from src.mode3_ai.self_optimize import evaluate_champion_vs_challenger, split_nested_holdout
 from src.mode3_ai.settlement import merge_mode3_into_dashboard, settle_signals
 
 
@@ -99,6 +100,60 @@ def test_gatekeeper_rejects_worse_and_promotes_better():
     assert evaluate_champion_vs_challenger(champ, worse_ll) == (False, "REJECTED")
     assert evaluate_champion_vs_challenger(champ, worse_bs) == (False, "REJECTED")
     assert evaluate_champion_vs_challenger(champ, better) == (True, "PROMOTED")
+
+
+def test_nested_cv_strict_date_isolation():
+    df = get_mock_history_df(n_matches=240)
+    inner_df, outer_cutoff = split_nested_holdout(df, holdout_matches=60)
+    outer_df = df[df["date"].astype(str) >= outer_cutoff]
+
+    assert not inner_df.empty and not outer_df.empty
+    assert str(inner_df["date"].max()) < str(outer_df["date"].min())
+    assert set(inner_df["date"]).isdisjoint(set(outer_df["date"]))
+
+
+def test_same_timestamp_ev_ignores_closing_odds_drift():
+    probs = np.array([[0.55, 0.25, 0.20], [0.40, 0.30, 0.30]])
+    y = np.array([0, 1])
+    open_odds = np.array([[2.00, 3.80, 4.50], [2.40, 3.30, 3.10]])
+    open_p = np.array([[0.48, 0.25, 0.27], [0.40, 0.29, 0.31]])
+
+    close_p_a = np.array([[0.50, 0.25, 0.25], [0.40, 0.30, 0.30]])
+    close_p_b = np.array([[0.30, 0.35, 0.35], [0.25, 0.35, 0.40]])
+
+    res_a = evaluate_same_timestamp_ev(probs, y, open_odds, open_p, close_p_a)
+    res_b = evaluate_same_timestamp_ev(probs, y, open_odds, open_p, close_p_b)
+
+    # Bet selection and ROI depend strictly on open_odds, never close_p
+    assert res_a["ev_0"]["unfiltered"]["bets"] == res_b["ev_0"]["unfiltered"]["bets"]
+    assert res_a["ev_0"]["unfiltered"]["roi_pct"] == res_b["ev_0"]["unfiltered"]["roi_pct"]
+    assert res_a["ev_0"]["unfiltered"]["avg_clv_pct"] != res_b["ev_0"]["unfiltered"]["avg_clv_pct"]
+
+
+def test_longshot_shrinkage_and_noise_filter():
+    # 4% longshot prior with noisy base models claiming 20%
+    p_ref = np.array([[0.70, 0.26, 0.04]])
+    p_a = np.array([[0.50, 0.30, 0.20]])
+    p_b = np.array([[0.50, 0.30, 0.20]])
+
+    mc = MarketAnchoredModel(alpha_a=0.10, alpha_b=0.10, max_logit_shift=0.25)
+    p_out = mc.predict_proba(p_ref, p_a, p_b)
+    # Bounded shift keeps 4% longshot strictly below 5.5% (cannot jump to 8-15%)
+    assert p_out[0, 2] < 0.055
+
+    # Verify noise filter rejects high-odds >5.0 and huge artificial EV >15%
+    open_odds = np.array([[1.40, 4.20, 24.00]])
+    res = evaluate_same_timestamp_ev(
+        np.array([[0.65, 0.25, 0.10]]),
+        np.array([0]),
+        open_odds,
+        p_ref,
+        p_ref,
+        thresholds=(0.0,),
+    )
+    assert res["ev_0"]["unfiltered"]["bets"] == 1
+    assert res["ev_0"]["filtered"]["bets"] == 0
+    assert res["ev_0"]["filtered"]["anomaly_skipped"] == 1
 
 
 def test_confluence_levels_and_direction_isolation():

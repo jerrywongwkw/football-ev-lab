@@ -301,6 +301,7 @@ def merge_mode3_into_dashboard(
         "avg_temperature": (baseline_data or {}).get("avg_temperature", 1.0),
         "avg_alpha_dc": (baseline_data or {}).get("avg_alpha_dc", 0.0),
         "avg_alpha_tree": (baseline_data or {}).get("avg_alpha_tree", 0.0),
+        "nested_cv": (baseline_data or {}).get("nested_cv"),
         "backtest_oos_matches": (baseline_data or {}).get("oos_matches", 0),
         "metrics": {
             "log_loss": mc_metrics.get("log_loss"),

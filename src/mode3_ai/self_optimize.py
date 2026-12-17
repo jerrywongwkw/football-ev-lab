@@ -1,4 +1,4 @@
-"""Weekly Optuna self-optimization & Champion vs. Challenger gatekeeper."""
+"""Weekly Optuna Nested Walk-Forward CV self-optimization & Champion/Challenger gatekeeper."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import optuna
+import pandas as pd
 
 from src.common.leagues_config import get_league_config
 from src.mode3_ai.features_and_models import run_walk_forward_backtest
@@ -43,6 +44,32 @@ def save_evolution_log(
     )
 
 
+def split_nested_holdout(
+    df: pd.DataFrame, holdout_matches: int = 300
+) -> tuple[pd.DataFrame, str]:
+    """Split df chronologically into inner Optuna tuning set and outer unseen holdout cutoff.
+
+    Guarantees inner_df['date'].max() < outer_cutoff_date with zero date overlap.
+    """
+    ordered = df.sort_values(["date", "home_team", "away_team"]).reset_index(drop=True)
+    target_holdout = min(holdout_matches, max(40, int(len(ordered) * 0.25)))
+    unique_dates = sorted(ordered["date"].astype(str).unique())
+
+    cum = 0
+    cutoff_date = unique_dates[-1]
+    for d in reversed(unique_dates):
+        cum += int((ordered["date"].astype(str) == d).sum())
+        cutoff_date = d
+        if cum >= target_holdout:
+            break
+
+    inner_df = ordered[ordered["date"].astype(str) < cutoff_date].copy()
+    if inner_df.empty:
+        raise ValueError("Inner tuning set is empty after holdout split.")
+    assert str(inner_df["date"].max()) < cutoff_date
+    return inner_df, cutoff_date
+
+
 def evaluate_champion_vs_challenger(
     champion_metrics: dict[str, Any],
     challenger_metrics: dict[str, Any],
@@ -58,25 +85,50 @@ def evaluate_champion_vs_challenger(
     return False, "REJECTED"
 
 
+def _bt_with_params(
+    df: pd.DataFrame,
+    params: dict[str, Any] | None,
+    min_train: int,
+    step_size: int,
+    eval_start_date: str | None = None,
+) -> dict[str, Any]:
+    p = params or {}
+    return run_walk_forward_backtest(
+        df,
+        min_train_matches=min_train,
+        step_size=step_size,
+        dc_weight=float(p.get("dc_weight", 0.35)),
+        lgbm_params={
+            "learning_rate": float(p.get("learning_rate", 0.04)),
+            "num_leaves": int(p.get("num_leaves", 15)),
+            "min_child_samples": int(p.get("min_child_samples", 25)),
+        },
+        exp_decay_halflife=p.get("exp_decay_halflife"),
+        eval_start_date=eval_start_date,
+    )
+
+
 def run_self_optimize(
     league_code: str = "EPL",
     n_trials: int = 25,
     timeout_sec: int = 60,
+    holdout_matches: int = 300,
     use_mock: bool = False,
     baseline_path: Path = BASELINE_PATH,
     evolution_log_path: Path = EVOLUTION_LOG_PATH,
     dashboard_path: Path = DASHBOARD_PATH,
 ) -> dict[str, Any]:
-    """Run Optuna hyperparameter search and Champion/Challenger gatekeeper."""
+    """Run Nested Walk-Forward Optuna tuning (inner) and Champion/Challenger gatekeeper (outer)."""
     cfg = get_league_config(league_code)
     df, err = load_or_fetch_history(cfg["code"], use_mock=use_mock)
     if df.empty:
         raise RuntimeError(f"Empty history for self-optimization ({err})")
 
-    min_train = 120 if use_mock else 380
-    step_size = 60 if use_mock else 190
+    min_train = 100 if use_mock else 380
+    step_size = 50 if use_mock else 190
+    inner_df, outer_cutoff_date = split_nested_holdout(df, holdout_matches=holdout_matches)
 
-    # Load or initialize Champion baseline
+    # Load or initialize Champion baseline on full dataset
     baseline: dict[str, Any] = {}
     if baseline_path.exists():
         try:
@@ -84,102 +136,98 @@ def run_self_optimize(
         except (OSError, ValueError):
             baseline = {}
 
-    if not baseline or "model_c_market_anchored" not in (baseline.get("metrics") or {}):
-        bt_init = run_walk_forward_backtest(
-            df, min_train_matches=min_train, step_size=step_size
-        )
-        baseline = {
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            "league": cfg["code"],
-            "champion_version": "v1-market-anchored",
-            "history_matches": int(len(df)),
-            "seasons": sorted(df["season"].astype(str).unique().tolist()),
-            **bt_init,
-        }
-        baseline_path.parent.mkdir(parents=True, exist_ok=True)
-        baseline_path.write_text(
-            json.dumps(baseline, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
-
+    champ_params = baseline.get("best_params") or {}
     champ_version = str(baseline.get("champion_version") or "v1-market-anchored")
-    champ_mc = (baseline.get("metrics") or {}).get("model_c_market_anchored") or {}
+
+    # Evaluate Champion strictly on the unseen outer holdout set
+    champ_outer_bt = _bt_with_params(
+        df, champ_params, min_train, step_size, eval_start_date=outer_cutoff_date
+    )
+    champ_outer_mc = champ_outer_bt["subsets"]["overall"]["metrics"]["model_c_market_anchored"]
+    outer_mkt = champ_outer_bt["subsets"]["overall"]["metrics"]["market_baseline"]
 
     def _objective(trial: optuna.Trial) -> float:
-        dc_w = trial.suggest_float("dc_weight", 0.20, 0.55)
-        lr = trial.suggest_float("learning_rate", 0.02, 0.08)
-        leaves = trial.suggest_int("num_leaves", 7, 31)
-        min_child = trial.suggest_int("min_child_samples", 15, 45)
-        halflife = trial.suggest_categorical("exp_decay_halflife", [None, 380.0, 760.0])
-
-        res = run_walk_forward_backtest(
-            df,
-            min_train_matches=min_train,
-            step_size=step_size,
-            dc_weight=dc_w,
-            lgbm_params={
-                "learning_rate": lr,
-                "num_leaves": leaves,
-                "min_child_samples": min_child,
-            },
-            exp_decay_halflife=halflife,
-        )
-        return float(res["metrics"]["model_c_market_anchored"]["log_loss"])
+        trial_params = {
+            "dc_weight": trial.suggest_float("dc_weight", 0.20, 0.55),
+            "learning_rate": trial.suggest_float("learning_rate", 0.02, 0.08),
+            "num_leaves": trial.suggest_int("num_leaves", 7, 31),
+            "min_child_samples": trial.suggest_int("min_child_samples", 15, 45),
+            "exp_decay_halflife": trial.suggest_categorical(
+                "exp_decay_halflife", [None, 380.0, 760.0]
+            ),
+        }
+        res = _bt_with_params(inner_df, trial_params, min_train, step_size)
+        return float(res["subsets"]["overall"]["metrics"]["model_c_market_anchored"]["log_loss"])
 
     study = optuna.create_study(
         direction="minimize", sampler=optuna.samplers.TPESampler(seed=42)
     )
     study.optimize(_objective, n_trials=n_trials, timeout=timeout_sec)
-
     best_params = dict(study.best_params)
-    chal_bt = run_walk_forward_backtest(
-        df,
-        min_train_matches=min_train,
-        step_size=step_size,
-        dc_weight=float(best_params["dc_weight"]),
-        lgbm_params={
-            "learning_rate": float(best_params["learning_rate"]),
-            "num_leaves": int(best_params["num_leaves"]),
-            "min_child_samples": int(best_params["min_child_samples"]),
-        },
-        exp_decay_halflife=best_params["exp_decay_halflife"],
-    )
-    chal_mc = chal_bt["metrics"]["model_c_market_anchored"]
 
-    promoted, decision = evaluate_champion_vs_challenger(champ_mc, chal_mc)
+    # Evaluate Challenger strictly on the unseen outer holdout set
+    chal_outer_bt = _bt_with_params(
+        df, best_params, min_train, step_size, eval_start_date=outer_cutoff_date
+    )
+    chal_outer_mc = chal_outer_bt["subsets"]["overall"]["metrics"]["model_c_market_anchored"]
+
+    promoted, decision = evaluate_champion_vs_challenger(champ_outer_mc, chal_outer_mc)
     now_iso = datetime.now(timezone.utc).isoformat()
 
     evo_log = load_evolution_log(evolution_log_path)
     next_ver_num = sum(1 for e in evo_log if e.get("decision") == "PROMOTED") + 2
-    new_version = f"v{next_ver_num}-optuna" if promoted else champ_version
+    new_version = f"v{next_ver_num}-nested" if promoted else champ_version
+
+    nested_info = {
+        "inner_matches": int(len(inner_df)),
+        "inner_max_date": str(inner_df["date"].max()),
+        "outer_start_date": outer_cutoff_date,
+        "outer_matches": int(champ_outer_bt["oos_matches"]),
+        "outer_market_log_loss": outer_mkt.get("log_loss"),
+        "outer_market_brier": outer_mkt.get("brier_score"),
+    }
 
     evo_entry = {
         "timestamp": now_iso,
         "decision": decision,
         "champion_version": new_version,
-        "champion_log_loss": champ_mc.get("log_loss"),
-        "champion_brier": champ_mc.get("brier_score"),
-        "challenger_log_loss": chal_mc.get("log_loss"),
-        "challenger_brier": chal_mc.get("brier_score"),
-        "benchmark_status": chal_bt["benchmark_status"] if promoted else baseline.get("benchmark_status"),
+        "nested_cv": nested_info,
+        "champion_log_loss": champ_outer_mc.get("log_loss"),
+        "champion_brier": champ_outer_mc.get("brier_score"),
+        "challenger_log_loss": chal_outer_mc.get("log_loss"),
+        "challenger_brier": chal_outer_mc.get("brier_score"),
+        "benchmark_status": (
+            chal_outer_bt["benchmark_status"]
+            if promoted
+            else champ_outer_bt["benchmark_status"]
+        ),
         "trials_completed": len(study.trials),
         "best_params": best_params,
     }
     evo_log.append(evo_entry)
     save_evolution_log(evo_log, evolution_log_path)
 
-    if promoted:
-        baseline = {
-            "updated_at": now_iso,
-            "league": cfg["code"],
-            "champion_version": new_version,
-            "history_matches": int(len(df)),
-            "seasons": sorted(df["season"].astype(str).unique().tolist()),
-            "best_params": best_params,
-            **chal_bt,
-        }
-        baseline_path.write_text(
-            json.dumps(baseline, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+    active_params = best_params if promoted else champ_params
+    full_bt = _bt_with_params(df, active_params, min_train, step_size)
+    baseline = {
+        "updated_at": now_iso,
+        "league": cfg["code"],
+        "champion_version": new_version,
+        "history_matches": int(len(df)),
+        "seasons": sorted(df["season"].astype(str).unique().tolist()),
+        "best_params": active_params,
+        "nested_cv": nested_info,
+        "outer_holdout_metrics": {
+            "champion_outer": champ_outer_mc,
+            "challenger_outer": chal_outer_mc,
+            "market_outer": outer_mkt,
+        },
+        **full_bt,
+    }
+    baseline_path.parent.mkdir(parents=True, exist_ok=True)
+    baseline_path.write_text(
+        json.dumps(baseline, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
     merge_mode3_into_dashboard(
         baseline_data=baseline,
@@ -191,17 +239,20 @@ def run_self_optimize(
         "decision": decision,
         "champion_version": new_version,
         "benchmark_status": baseline.get("benchmark_status"),
-        "champion_metrics": champ_mc,
-        "challenger_metrics": chal_mc,
+        "nested_cv": nested_info,
+        "champion_outer": champ_outer_mc,
+        "challenger_outer": chal_outer_mc,
+        "market_outer": outer_mkt,
         "trials_completed": len(study.trials),
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Mode 3 Optuna self-optimization.")
+    parser = argparse.ArgumentParser(description="Run Mode 3 Nested CV Optuna self-optimization.")
     parser.add_argument("--league", default="EPL")
     parser.add_argument("--trials", type=int, default=25)
     parser.add_argument("--timeout", type=int, default=60)
+    parser.add_argument("--holdout", type=int, default=300)
     parser.add_argument("--mock", action="store_true")
     args = parser.parse_args()
 
@@ -209,15 +260,19 @@ def main() -> None:
         league_code=args.league,
         n_trials=args.trials,
         timeout_sec=args.timeout,
+        holdout_matches=args.holdout,
         use_mock=args.mock,
     )
+    ncv = res["nested_cv"]
     print(
-        f"Mode 3 Self-Optimize ({res['decision']}): "
+        f"Mode 3 Nested Self-Optimize ({res['decision']}): "
         f"version={res['champion_version']}, "
         f"benchmark={res['benchmark_status']}, "
-        f"champ_LL={res['champion_metrics'].get('log_loss')}, "
-        f"chal_LL={res['challenger_metrics'].get('log_loss')}, "
-        f"trials={res['trials_completed']}"
+        f"inner<={ncv['inner_max_date']} ({ncv['inner_matches']}), "
+        f"outer>={ncv['outer_start_date']} ({ncv['outer_matches']}), "
+        f"champ_outer_LL={res['champion_outer'].get('log_loss')}, "
+        f"chal_outer_LL={res['challenger_outer'].get('log_loss')}, "
+        f"mkt_outer_LL={res['market_outer'].get('log_loss')}"
     )
 
 

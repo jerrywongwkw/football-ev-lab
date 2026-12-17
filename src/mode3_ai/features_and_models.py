@@ -1,4 +1,4 @@
-"""No-leakage rolling features (with shots/corners), Model C Market-Anchored, and stratified EV."""
+"""No-leakage differential features, L2-shrunk Model C, and same-timestamp EV evaluation."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize, minimize_scalar
 
-from src.common.devig import calc_ev, devig_power
+from src.common.devig import calc_clv, calc_ev, devig_power
 from src.mode2_players.match_predictor import dixon_coles_matrix, matrix_to_markets
 
 try:
@@ -27,6 +27,7 @@ PRIOR_SHOTS = 11.5
 PRIOR_SOT = 4.0
 PRIOR_CORNERS = 5.0
 
+# Reduced-overfitting differential/ratio features; closing odds strictly excluded
 FEATURE_COLS = [
     "h_gf_5",
     "h_ga_5",
@@ -42,14 +43,10 @@ FEATURE_COLS = [
     "a_ema_def",
     "h_home_gd_5",
     "a_away_gd_5",
-    "h_shots_5",
-    "a_shots_5",
-    "h_sot_5",
-    "a_sot_5",
-    "h_corners_5",
-    "a_corners_5",
     "shot_diff_5",
     "sot_diff_5",
+    "corner_diff_5",
+    "sot_ratio_diff_5",
     "h_rest_days",
     "a_rest_days",
     "proxy_att_diff",
@@ -71,7 +68,7 @@ def _safe_devig_probs(h: float, d: float, a: float) -> tuple[float, float, float
 def build_pre_match_features(
     df: pd.DataFrame,
 ) -> tuple[pd.DataFrame, np.ndarray, pd.DataFrame]:
-    """Build strictly pre-match rolling features with zero future data leakage.
+    """Build strictly pre-match rolling differential features with zero leakage.
 
     PSCH/PSCD/PSCA closing odds are NEVER included in FEATURE_COLS.
     """
@@ -112,6 +109,9 @@ def build_pre_match_features(
         h_corners_5 = float(np.mean(corners_hist[ht])) if corners_hist[ht] else PRIOR_CORNERS
         a_corners_5 = float(np.mean(corners_hist[at])) if corners_hist[at] else PRIOR_CORNERS
 
+        h_sot_ratio = h_sot_5 / max(h_shots_5, 1.0)
+        a_sot_ratio = a_sot_5 / max(a_shots_5, 1.0)
+
         h_att = ema_att[ht]
         h_def = ema_def[ht]
         a_att = ema_att[at]
@@ -143,14 +143,10 @@ def build_pre_match_features(
                 "a_ema_def": a_def,
                 "h_home_gd_5": float(np.mean(home_gd_hist[ht])) if home_gd_hist[ht] else 0.0,
                 "a_away_gd_5": float(np.mean(away_gd_hist[at])) if away_gd_hist[at] else 0.0,
-                "h_shots_5": h_shots_5,
-                "a_shots_5": a_shots_5,
-                "h_sot_5": h_sot_5,
-                "a_sot_5": a_sot_5,
-                "h_corners_5": h_corners_5,
-                "a_corners_5": a_corners_5,
                 "shot_diff_5": h_shots_5 - a_shots_5,
                 "sot_diff_5": h_sot_5 - a_sot_5,
+                "corner_diff_5": h_corners_5 - a_corners_5,
+                "sot_ratio_diff_5": h_sot_ratio - a_sot_ratio,
                 "h_rest_days": h_rest,
                 "a_rest_days": a_rest,
                 "proxy_att_diff": h_att - a_def,
@@ -169,6 +165,9 @@ def build_pre_match_features(
                 "fthg": int(row.fthg),
                 "ftag": int(row.ftag),
                 "ftr": str(row.ftr),
+                "open_h": float(row.open_h),
+                "open_d": float(row.open_d),
+                "open_a": float(row.open_a),
                 "ref_h": ref_h,
                 "ref_d": ref_d,
                 "ref_a": ref_a,
@@ -182,7 +181,7 @@ def build_pre_match_features(
         )
         targets.append(OUTCOME_TO_IDX[str(row.ftr)])
 
-        # Post-match rolling state update strictly AFTER extracting pre-match features
+        # Post-match state update strictly AFTER extracting pre-match features
         hg = int(row.fthg)
         ag = int(row.ftag)
         gf_hist[ht].append(hg)
@@ -281,7 +280,7 @@ class TreeProbModel:
 
 
 class TemperatureScaler:
-    """Scalar Temperature Scaling calibration for multiclass probability vectors."""
+    """Scalar Temperature Scaling calibration for standalone ensemble."""
 
     def __init__(self, temperature: float = 1.0) -> None:
         self.temperature = float(temperature)
@@ -312,30 +311,39 @@ class TemperatureScaler:
 
 
 class MarketAnchoredModel:
-    """Model C: Market-Anchored Logit Residual Blending (pre-match ref prior + DC + Tree)."""
+    """Model C: L2-shrunk & bounded logit residual blending anchored to Power-devigged opening prior.
+
+    Avoids global T > 1.3 flattening that inflates extreme longshot probabilities.
+    """
 
     def __init__(
-        self, alpha_a: float = 0.10, alpha_b: float = 0.15, temperature: float = 1.0
+        self,
+        alpha_a: float = 0.06,
+        alpha_b: float = 0.08,
+        max_logit_shift: float = 0.25,
+        l2_reg: float = 0.05,
     ) -> None:
         self.alpha_a = float(alpha_a)
         self.alpha_b = float(alpha_b)
-        self.temperature = float(temperature)
+        self.max_logit_shift = float(max_logit_shift)
+        self.l2_reg = float(l2_reg)
 
     @staticmethod
-    def _blend_logits(
+    def _blend_bounded(
         p_ref: np.ndarray,
         p_a: np.ndarray,
         p_b: np.ndarray,
         alpha_a: float,
         alpha_b: float,
-        temp: float,
+        max_logit_shift: float,
     ) -> np.ndarray:
-        w_ref = max(0.0, 1.0 - alpha_a - alpha_b)
-        logits = (
-            w_ref * np.log(np.clip(p_ref, 1e-12, 1.0))
-            + alpha_a * np.log(np.clip(p_a, 1e-12, 1.0))
-            + alpha_b * np.log(np.clip(p_b, 1e-12, 1.0))
-        ) / max(temp, 1e-3)
+        log_ref = np.log(np.clip(p_ref, 1e-12, 1.0))
+        log_a = np.log(np.clip(p_a, 1e-12, 1.0))
+        log_b = np.log(np.clip(p_b, 1e-12, 1.0))
+
+        delta = alpha_a * (log_a - log_ref) + alpha_b * (log_b - log_ref)
+        delta_clipped = np.clip(delta, -max_logit_shift, max_logit_shift)
+        logits = log_ref + delta_clipped
         logits -= np.max(logits, axis=1, keepdims=True)
         exp_l = np.exp(logits)
         probs = exp_l / exp_l.sum(axis=1, keepdims=True)
@@ -353,29 +361,29 @@ class MarketAnchoredModel:
             return self
 
         def _obj(params: np.ndarray) -> float:
-            aa, ab, temp = float(params[0]), float(params[1]), float(params[2])
-            if aa < 0.0 or ab < 0.0 or (aa + ab) > 0.60 or temp < 0.5 or temp > 3.0:
+            aa, ab = float(params[0]), float(params[1])
+            if aa < 0.0 or ab < 0.0 or (aa + ab) > 0.50:
                 return 10.0
-            probs = self._blend_logits(p_ref, p_a, p_b, aa, ab, temp)
-            return multiclass_log_loss(probs, y_val)
+            probs = self._blend_bounded(p_ref, p_a, p_b, aa, ab, self.max_logit_shift)
+            return multiclass_log_loss(probs, y_val) + self.l2_reg * (aa * aa + ab * ab)
 
         res = minimize(
             _obj,
-            x0=np.array([0.10, 0.15, 1.0]),
+            x0=np.array([0.06, 0.08]),
             method="Nelder-Mead",
             options={"maxiter": 120},
         )
         if res.success:
-            aa, ab, temp = float(res.x[0]), float(res.x[1]), float(res.x[2])
-            if aa >= 0.0 and ab >= 0.0 and (aa + ab) <= 0.60 and 0.5 <= temp <= 3.0:
-                self.alpha_a, self.alpha_b, self.temperature = aa, ab, temp
+            aa, ab = float(res.x[0]), float(res.x[1])
+            if aa >= 0.0 and ab >= 0.0 and (aa + ab) <= 0.50:
+                self.alpha_a, self.alpha_b = aa, ab
         return self
 
     def predict_proba(
         self, p_ref: np.ndarray, p_a: np.ndarray, p_b: np.ndarray
     ) -> np.ndarray:
-        return self._blend_logits(
-            p_ref, p_a, p_b, self.alpha_a, self.alpha_b, self.temperature
+        return self._blend_bounded(
+            p_ref, p_a, p_b, self.alpha_a, self.alpha_b, self.max_logit_shift
         )
 
 
@@ -391,67 +399,125 @@ def multiclass_brier_score(probs: np.ndarray, y_true: np.ndarray) -> float:
     return float(np.mean(np.sum((probs - one_hot) ** 2, axis=1)))
 
 
-def _simulate_ev_tier(
-    probs: np.ndarray, y_true: np.ndarray, odds_mat: np.ndarray, threshold: float
-) -> tuple[int, float]:
-    """Max 1 bet per match (highest EV outcome >= threshold)."""
+def evaluate_predictions(
+    probs: np.ndarray,
+    y_true: np.ndarray,
+    eval_odds: np.ndarray,
+    ev_threshold: float = 0.025,
+) -> dict[str, Any]:
+    """Compute Log Loss, Brier Score, and same-timestamp max-1-bet-per-match ROI."""
+    if len(y_true) == 0:
+        return {"log_loss": None, "brier_score": None, "sim_bets": 0, "sim_roi_pct": 0.0}
+    ll = multiclass_log_loss(probs, y_true)
+    bs = multiclass_brier_score(probs, y_true)
+
     bets = 0
     pnl = 0.0
     for i in range(len(y_true)):
         best_ev = -1.0
         best_sel = -1
         for k in range(3):
-            odds = float(odds_mat[i, k])
+            odds = float(eval_odds[i, k])
             if odds <= 1.0:
                 continue
             ev = calc_ev(float(probs[i, k]), odds)
-            if ev >= threshold and ev > best_ev:
+            if ev >= ev_threshold and ev > best_ev:
                 best_ev = ev
                 best_sel = k
         if best_sel >= 0:
             bets += 1
-            pnl += (float(odds_mat[i, best_sel]) - 1.0) if int(y_true[i]) == best_sel else -1.0
+            pnl += (float(eval_odds[i, best_sel]) - 1.0) if int(y_true[i]) == best_sel else -1.0
+
     roi = (pnl / bets * 100.0) if bets > 0 else 0.0
-    return bets, round(roi, 2)
-
-
-def evaluate_predictions(
-    probs: np.ndarray,
-    y_true: np.ndarray,
-    close_odds: np.ndarray,
-    ev_threshold: float = 0.025,
-) -> dict[str, Any]:
-    """Compute Log Loss, Brier Score, and max-1-bet-per-match ROI."""
-    ll = multiclass_log_loss(probs, y_true)
-    bs = multiclass_brier_score(probs, y_true)
-    bets, roi = _simulate_ev_tier(probs, y_true, close_odds, ev_threshold)
     return {
         "log_loss": round(ll, 4),
         "brier_score": round(bs, 4),
         "sim_bets": bets,
-        "sim_roi_pct": roi,
+        "sim_roi_pct": round(roi, 2),
     }
 
 
-def evaluate_stratified_ev(
+def evaluate_same_timestamp_ev(
     probs: np.ndarray,
     y_true: np.ndarray,
-    ref_odds: np.ndarray,
-    close_odds: np.ndarray,
+    open_odds: np.ndarray,
+    open_devig_probs: np.ndarray,
+    close_probs: np.ndarray,
     thresholds: tuple[float, ...] = (0.0, 0.03, 0.05, 0.08),
+    max_odds_filter: float = 5.0,
+    min_delta_p_filter: float = 0.015,
+    max_ev_cap_filter: float = 0.15,
 ) -> dict[str, dict[str, Any]]:
-    """Stratified EV report (0%/3%/5%/8%) comparing ref/avg odds vs Pinnacle closing."""
+    """Evaluate opening-anchored model strictly against same-timestamp opening odds.
+
+    Compares unfiltered bets vs noise-filtered bets (odds <= 5.0, delta_p >= 1.5%, EV <= 15%).
+    Closing probs are used ONLY for CLV diagnostics, never for EV triggering or PnL.
+    """
     out: dict[str, dict[str, Any]] = {}
     for th in thresholds:
         key = f"ev_{int(round(th * 100))}"
-        ref_bets, ref_roi = _simulate_ev_tier(probs, y_true, ref_odds, th)
-        cls_bets, cls_roi = _simulate_ev_tier(probs, y_true, close_odds, th)
+        un_bets = un_pnl = 0.0
+        fl_bets = fl_pnl = 0.0
+        un_clvs: list[float] = []
+        fl_clvs: list[float] = []
+        anomaly_skipped = 0
+
+        for i in range(len(y_true)):
+            # Pick highest-EV direction against opening odds (max 1 bet/match)
+            best_ev = -1.0
+            best_sel = -1
+            for k in range(3):
+                odds = float(open_odds[i, k])
+                if odds <= 1.0:
+                    continue
+                ev = calc_ev(float(probs[i, k]), odds)
+                if ev >= th and ev > best_ev:
+                    best_ev = ev
+                    best_sel = k
+
+            if best_sel < 0:
+                continue
+
+            odds_taken = float(open_odds[i, best_sel])
+            won = int(y_true[i]) == best_sel
+            pnl_i = (odds_taken - 1.0) if won else -1.0
+            close_fair_odds = 1.0 / max(float(close_probs[i, best_sel]), 1e-6)
+            clv_i = calc_clv(odds_taken, close_fair_odds) * 100.0
+
+            un_bets += 1
+            un_pnl += pnl_i
+            un_clvs.append(clv_i)
+
+            delta_p = float(probs[i, best_sel]) - float(open_devig_probs[i, best_sel])
+            if best_ev > max_ev_cap_filter:
+                anomaly_skipped += 1
+                continue
+            if odds_taken <= max_odds_filter and delta_p >= min_delta_p_filter:
+                fl_bets += 1
+                fl_pnl += pnl_i
+                fl_clvs.append(clv_i)
+
+        un_n = int(un_bets)
+        fl_n = int(fl_bets)
+        un_roi = round((un_pnl / un_n * 100.0), 2) if un_n > 0 else 0.0
+        fl_roi = round((fl_pnl / fl_n * 100.0), 2) if fl_n > 0 else 0.0
+        un_clv = round(float(np.mean(un_clvs)), 2) if un_clvs else 0.0
+        fl_clv = round(float(np.mean(fl_clvs)), 2) if fl_clvs else 0.0
+
         out[key] = {
             "threshold_pct": int(round(th * 100)),
-            "vs_ref_bets": ref_bets,
-            "vs_ref_roi_pct": ref_roi,
-            "vs_close_bets": cls_bets,
-            "vs_close_roi_pct": cls_roi,
+            "unfiltered": {"bets": un_n, "roi_pct": un_roi, "avg_clv_pct": un_clv},
+            "filtered": {
+                "bets": fl_n,
+                "roi_pct": fl_roi,
+                "avg_clv_pct": fl_clv,
+                "anomaly_skipped": anomaly_skipped,
+            },
+            # Backward-compatible keys for frontend Mode 3 table
+            "vs_ref_bets": un_n,
+            "vs_ref_roi_pct": un_roi,
+            "vs_close_bets": fl_n,
+            "vs_close_roi_pct": fl_roi,
         }
     return out
 
@@ -504,6 +570,44 @@ def _exp_decay_weights(n: int, halflife: float | None) -> np.ndarray | None:
     return np.power(0.5, ages / halflife)
 
 
+def _evaluate_subset(
+    mask: np.ndarray,
+    p_a: np.ndarray,
+    p_b: np.ndarray,
+    p_ens: np.ndarray,
+    p_cal: np.ndarray,
+    p_c: np.ndarray,
+    p_mkt: np.ndarray,
+    y_all: np.ndarray,
+    open_all: np.ndarray,
+    open_p_all: np.ndarray,
+) -> dict[str, Any]:
+    if not np.any(mask):
+        return {"matches": 0, "metrics": {}, "stratified_ev": {}}
+
+    y_sub = y_all[mask]
+    open_sub = open_all[mask]
+    open_p_sub = open_p_all[mask]
+    close_p_sub = p_mkt[mask]
+
+    metrics = {
+        "model_a_dc": evaluate_predictions(p_a[mask], y_sub, open_sub),
+        "model_b_tree": evaluate_predictions(p_b[mask], y_sub, open_sub),
+        "ensemble_raw": evaluate_predictions(p_ens[mask], y_sub, open_sub),
+        "ensemble_calibrated": evaluate_predictions(p_cal[mask], y_sub, open_sub),
+        "model_c_market_anchored": evaluate_predictions(p_c[mask], y_sub, open_sub),
+        "market_baseline": evaluate_predictions(close_p_sub, y_sub, open_sub),
+    }
+    strat = evaluate_same_timestamp_ev(
+        p_c[mask], y_sub, open_sub, open_p_sub, close_p_sub
+    )
+    return {
+        "matches": int(np.sum(mask)),
+        "metrics": metrics,
+        "stratified_ev": strat,
+    }
+
+
 def run_walk_forward_backtest(
     df: pd.DataFrame,
     min_train_matches: int = 380,
@@ -511,8 +615,9 @@ def run_walk_forward_backtest(
     dc_weight: float = 0.35,
     lgbm_params: dict[str, Any] | None = None,
     exp_decay_halflife: float | None = None,
+    eval_start_date: str | None = None,
 ) -> dict[str, Any]:
-    """Execute strict Walk-Forward OOS backtest including Market-Anchored Model C."""
+    """Execute strict Walk-Forward OOS backtest with same-timestamp EV and subset isolation."""
     X, y, meta = build_pre_match_features(df)
     splits = generate_walk_forward_splits(
         meta["date"], min_train_matches=min_train_matches, step_size=step_size
@@ -521,13 +626,20 @@ def run_walk_forward_backtest(
         raise ValueError("Insufficient historical matches to generate Walk-Forward splits.")
 
     oos_a, oos_b, oos_ens, oos_cal, oos_c, oos_mkt = [], [], [], [], [], []
-    oos_y, oos_close_odds, oos_ref_odds = [], [], []
+    oos_y, oos_open_odds, oos_open_p, oos_seasons, oos_dates = [], [], [], [], []
     temps: list[float] = []
     alphas_a, alphas_b = [], []
     tree_backend = "unknown"
 
     for train_idx, test_idx in splits:
         assert meta.loc[train_idx, "date"].max() < meta.loc[test_idx, "date"].min()
+        if eval_start_date is not None:
+            test_mask = meta.loc[test_idx, "date"].to_numpy() >= eval_start_date
+            if not np.any(test_mask):
+                continue
+            eval_test_idx = test_idx[test_mask]
+        else:
+            eval_test_idx = test_idx
 
         val_cut = max(20, int(len(train_idx) * 0.8))
         sub_tr = train_idx[:val_cut]
@@ -556,13 +668,13 @@ def run_walk_forward_backtest(
         tree_model = TreeProbModel(lgbm_params).fit(X.iloc[train_idx], y[train_idx], sample_weight=w_full)
         tree_backend = tree_model.backend
 
-        p_a = dc_model.predict_proba(X.iloc[test_idx])
-        p_b = tree_model.predict_proba(X.iloc[test_idx])
+        p_a = dc_model.predict_proba(X.iloc[eval_test_idx])
+        p_b = tree_model.predict_proba(X.iloc[eval_test_idx])
         p_ens = dc_weight * p_a + (1.0 - dc_weight) * p_b
         p_cal = scaler.transform(p_ens)
-        p_ref_test = X.iloc[test_idx][["mkt_open_pH", "mkt_open_pD", "mkt_open_pA"]].to_numpy(dtype=float)
+        p_ref_test = X.iloc[eval_test_idx][["mkt_open_pH", "mkt_open_pD", "mkt_open_pA"]].to_numpy(dtype=float)
         p_c = mc_model.predict_proba(p_ref_test, p_a, p_b)
-        p_mkt = meta.iloc[test_idx][["close_pH", "close_pD", "close_pA"]].to_numpy(dtype=float)
+        p_mkt = meta.iloc[eval_test_idx][["close_pH", "close_pD", "close_pA"]].to_numpy(dtype=float)
 
         oos_a.append(p_a)
         oos_b.append(p_b)
@@ -570,28 +682,50 @@ def run_walk_forward_backtest(
         oos_cal.append(p_cal)
         oos_c.append(p_c)
         oos_mkt.append(p_mkt)
-        oos_y.append(y[test_idx])
-        oos_close_odds.append(meta.iloc[test_idx][["close_h", "close_d", "close_a"]].to_numpy(dtype=float))
-        oos_ref_odds.append(meta.iloc[test_idx][["ref_h", "ref_d", "ref_a"]].to_numpy(dtype=float))
+        oos_y.append(y[eval_test_idx])
+        oos_open_odds.append(meta.iloc[eval_test_idx][["open_h", "open_d", "open_a"]].to_numpy(dtype=float))
+        oos_open_p.append(p_ref_test)
+        oos_seasons.append(meta.iloc[eval_test_idx]["season"].astype(str).to_numpy())
+        oos_dates.append(meta.iloc[eval_test_idx]["date"].astype(str).to_numpy())
 
-    y_all = np.concatenate(oos_y)
-    close_all = np.concatenate(oos_close_odds)
-    ref_all = np.concatenate(oos_ref_odds)
+    if not oos_y:
+        raise ValueError("No OOS matches matched eval_start_date.")
+
+    p_a_all = np.concatenate(oos_a)
+    p_b_all = np.concatenate(oos_b)
+    p_ens_all = np.concatenate(oos_ens)
+    p_cal_all = np.concatenate(oos_cal)
     p_c_all = np.concatenate(oos_c)
+    p_mkt_all = np.concatenate(oos_mkt)
+    y_all = np.concatenate(oos_y)
+    open_all = np.concatenate(oos_open_odds)
+    open_p_all = np.concatenate(oos_open_p)
+    seasons_all = np.concatenate(oos_seasons)
+    dates_all = np.concatenate(oos_dates)
 
-    metrics = {
-        "model_a_dc": evaluate_predictions(np.concatenate(oos_a), y_all, close_all),
-        "model_b_tree": evaluate_predictions(np.concatenate(oos_b), y_all, close_all),
-        "ensemble_raw": evaluate_predictions(np.concatenate(oos_ens), y_all, close_all),
-        "ensemble_calibrated": evaluate_predictions(np.concatenate(oos_cal), y_all, close_all),
-        "model_c_market_anchored": evaluate_predictions(p_c_all, y_all, close_all),
-        "market_baseline": evaluate_predictions(np.concatenate(oos_mkt), y_all, close_all),
-    }
+    pin_mask = seasons_all != "2627"
+    avg_mask = seasons_all == "2627"
+    all_mask = np.ones(len(y_all), dtype=bool)
 
-    mc_m = metrics["model_c_market_anchored"]
-    mkt_m = metrics["market_baseline"]
-    beating = mc_m["log_loss"] < mkt_m["log_loss"] and mc_m["brier_score"] < mkt_m["brier_score"]
-    benchmark_status = "BEATING_MARKET" if beating else "BELOW_MARKET_CALIBRATING"
+    overall_res = _evaluate_subset(
+        all_mask, p_a_all, p_b_all, p_ens_all, p_cal_all, p_c_all, p_mkt_all, y_all, open_all, open_p_all
+    )
+    pin_res = _evaluate_subset(
+        pin_mask, p_a_all, p_b_all, p_ens_all, p_cal_all, p_c_all, p_mkt_all, y_all, open_all, open_p_all
+    )
+    avg_res = _evaluate_subset(
+        avg_mask, p_a_all, p_b_all, p_ens_all, p_cal_all, p_c_all, p_mkt_all, y_all, open_all, open_p_all
+    )
+
+    primary = pin_res if pin_res["matches"] > 0 else overall_res
+    mc_m = primary["metrics"]["model_c_market_anchored"]
+    mkt_m = primary["metrics"]["market_baseline"]
+    beating = (
+        mc_m["log_loss"] is not None
+        and mkt_m["log_loss"] is not None
+        and mc_m["log_loss"] < mkt_m["log_loss"]
+        and mc_m["brier_score"] < mkt_m["brier_score"]
+    )
 
     return {
         "tree_backend": tree_backend,
@@ -599,11 +733,16 @@ def run_walk_forward_backtest(
         "avg_temperature": round(float(np.mean(temps)), 4),
         "avg_alpha_dc": round(float(np.mean(alphas_a)), 4),
         "avg_alpha_tree": round(float(np.mean(alphas_b)), 4),
-        "folds_count": len(splits),
+        "folds_count": len(oos_y),
         "oos_matches": int(len(y_all)),
-        "oos_start_date": str(meta.iloc[splits[0][1][0]]["date"]),
-        "oos_end_date": str(meta.iloc[splits[-1][1][-1]]["date"]),
-        "benchmark_status": benchmark_status,
-        "metrics": metrics,
-        "stratified_ev": evaluate_stratified_ev(p_c_all, y_all, ref_all, close_all),
+        "oos_start_date": str(dates_all[0]),
+        "oos_end_date": str(dates_all[-1]),
+        "benchmark_status": "BEATING_MARKET" if beating else "BELOW_MARKET_CALIBRATING",
+        "metrics": primary["metrics"],
+        "stratified_ev": primary["stratified_ev"],
+        "subsets": {
+            "pinnacle_subset": pin_res,
+            "avg_fallback_subset": avg_res,
+            "overall": overall_res,
+        },
     }
