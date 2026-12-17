@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football EV Lab — 量化賠率研究儀表板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <!-- Top Navigation -->
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-mono font-bold text-emerald-400 tracking-tight text-base">FOOTBALL EV LAB</span>
+        <span id="mode-badge" class="hidden text-xs font-mono px-2 py-0.5 rounded border"></span>
+      </div>
+      <nav class="flex items-center gap-2 text-xs sm:text-sm overflow-x-auto">
+        <button type="button" data-tab="mode1" class="tab-btn px-3 py-1.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-medium whitespace-nowrap">
+          模式 1：賠率異動（啟用中）
+        </button>
+        <button type="button" data-tab="mode2" class="tab-btn px-3 py-1.5 rounded text-slate-400 border border-slate-800 hover:text-slate-200 whitespace-nowrap">
+          模式 2：球員評分（開發中）
+        </button>
+        <button type="button" data-tab="mode3" class="tab-btn px-3 py-1.5 rounded text-slate-400 border border-slate-800 hover:text-slate-200 whitespace-nowrap">
+          模式 3：AI 自我優化（開發中）
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Mode 1 View -->
+    <section id="panel-mode1" class="space-y-6">
+      <!-- Summary Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5 col-span-2 lg:col-span-1 flex flex-col justify-between">
+          <div class="text-xs text-slate-400">最後更新 (HKT)</div>
+          <div id="stat-updated" class="font-mono text-sm font-semibold text-slate-100 mt-1">--</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">監控場數</div>
+          <div id="stat-total" class="font-mono text-xl font-bold text-slate-100 mt-1">0</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">正 EV 推薦數 (≥2.5%)</div>
+          <div id="stat-value-count" class="font-mono text-xl font-bold text-emerald-400 mt-1">0</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
+          <div class="text-xs text-slate-400">最高 EV%</div>
+          <div id="stat-max-ev" class="font-mono text-xl font-bold text-amber-400 mt-1">0.00%</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5 flex items-center justify-center col-span-2 lg:col-span-1">
+          <button id="reload-btn" type="button" class="w-full py-2 px-3 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-100 transition-colors">
+            手動重新載入
+          </button>
+        </div>
+      </div>
+
+      <!-- Error / Status Banner -->
+      <div id="status-banner" class="hidden rounded-lg border px-4 py-3 text-sm"></div>
+
+      <!-- Value Bets Section -->
+      <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider">正 EV 推薦區 (Value Bets ≥ 2.5%)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">以 Pinnacle Power 去水真實機率對比馬會賠率，1/4 Kelly 計算建議注碼（上限 5%）</p>
+          </div>
+          <span id="vb-badge" class="font-mono text-xs px-2 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">0 筆</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">聯賽 / 開賽 (HKT)</th>
+                <th class="px-4 py-2.5">對賽隊伍</th>
+                <th class="px-4 py-2.5">盤口 / 選項</th>
+                <th class="px-4 py-2.5 text-right">馬會賠率</th>
+                <th class="px-4 py-2.5 text-right">外圍真實機率</th>
+                <th class="px-4 py-2.5 text-right">EV%</th>
+                <th class="px-4 py-2.5 text-right">1/4 Kelly</th>
+              </tr>
+            </thead>
+            <tbody id="value-bets-body" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- All Matches Monitor Table -->
+      <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">全部賽事監控表</h2>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <select id="filter-league" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-slate-200">
+              <option value="ALL">全部聯賽</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300">
+              <input id="filter-ev" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-emerald-500" />
+              只看正 EV
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300">
+              <input id="filter-steam" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-amber-500" />
+              只看 Steam 異動
+            </label>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">聯賽 / 開賽 (HKT)</th>
+                <th class="px-4 py-2.5">對賽隊伍</th>
+                <th class="px-4 py-2.5 text-center">馬會 HAD (主/和/客)</th>
+                <th class="px-4 py-2.5 text-center">馬會大小球</th>
+                <th class="px-4 py-2.5 text-center">狀態標籤</th>
+                <th class="px-4 py-2.5 text-right">明細</th>
+              </tr>
+            </thead>
+            <tbody id="matches-body" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- Mode 2 & 3 Placeholders -->
+    <section id="panel-mode2" class="hidden bg-slate-900 border border-slate-800 rounded-lg p-8 text-center space-y-2">
+      <div class="text-sm font-semibold text-slate-200">模式 2：球員與陣容評分模型（開發中）</div>
+      <p class="text-xs text-slate-400">將整合先發陣容、傷停影響與 xG/xA 球員預期貢獻。</p>
+    </section>
+    <section id="panel-mode3" class="hidden bg-slate-900 border border-slate-800 rounded-lg p-8 text-center space-y-2">
+      <div class="text-sm font-semibold text-slate-200">模式 3：AI 自我優化與 CLV 回測（開發中）</div>
+      <p class="text-xs text-slate-400">將追蹤 Brier Score、Log Loss 與長期 Closing Line Value 表現。</p>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

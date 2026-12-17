@@ -1,0 +1,13 @@
+# 排除龐大數據檔與模型產物，避免 Agent 讀取消耗配額
+data/raw/
+data/processed/*.csv
+models/*.pkl
+models/*.joblib
+*.parquet
+
+# 排除依賴與編譯產物
+.venv/
+__pycache__/
+node_modules/
+.firebase/
+*.log

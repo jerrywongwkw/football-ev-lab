@@ -1,0 +1,84 @@
+"""Mode 1 automated odds pipeline: fetch -> snapshot -> analyze -> dashboard JSON."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+from src.mode1_odds.analyzer import analyze_matches, load_snapshots
+from src.mode1_odds.hkjc_fetcher import fetch_hkjc_matches
+from src.mode1_odds.sharp_fetcher import fetch_sharp_odds
+
+SNAPSHOTS_DIR = Path("data/snapshots")
+DASHBOARD_OUTPUT_PATH = Path("public/data/dashboard_live.json")
+
+
+def _append_snapshot(
+    snapshot_path: Path, timestamp: str, matches: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Append current odds snapshot to daily JSON file and return full history."""
+    snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+    history = load_snapshots(snapshot_path)
+    history.append({"timestamp": timestamp, "matches": matches})
+    snapshot_path.write_text(
+        json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return history
+
+
+def run_pipeline(use_mock: bool = False) -> dict[str, Any]:
+    """Execute end-to-end Mode 1 pipeline and write public/data/dashboard_live.json."""
+    now_utc = datetime.now(timezone.utc)
+    now_iso = now_utc.isoformat()
+    today_str = now_utc.strftime("%Y-%m-%d")
+
+    api_key = os.getenv("ODDS_API_KEY", "").strip()
+    is_mock_sharp = use_mock or not api_key or api_key.upper() == "MOCK"
+
+    matches = fetch_hkjc_matches(use_mock=use_mock)
+    if not matches and not use_mock and api_key.upper() == "MOCK":
+        matches = fetch_hkjc_matches(use_mock=True)
+    sharp_map = fetch_sharp_odds(matches, use_mock=is_mock_sharp, now_utc=now_utc)
+
+    snapshot_path = SNAPSHOTS_DIR / f"{today_str}.json"
+    history = _append_snapshot(snapshot_path, now_iso, matches)
+
+    analysis = analyze_matches(matches, sharp_map, history)
+    dashboard = {
+        "updated_at": now_iso,
+        "mode": "mock" if (use_mock or is_mock_sharp) else "live",
+        **analysis,
+    }
+
+    DASHBOARD_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    DASHBOARD_OUTPUT_PATH.write_text(
+        json.dumps(dashboard, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return dashboard
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run Mode 1 Odds & EV pipeline.")
+    parser.add_argument(
+        "--mock",
+        action="store_true",
+        help="Run with offline mock HKJC & Pinnacle data.",
+    )
+    args = parser.parse_args()
+    result = run_pipeline(use_mock=args.mock)
+    summary = result["summary"]
+    print(
+        f"Pipeline complete ({result['mode']}): "
+        f"{summary['total_matches']} matches, "
+        f"{summary['value_bets_count']} value bets, "
+        f"max EV={summary['max_ev_pct']}%."
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,114 @@
+[
+  {
+    "timestamp": "2026-12-17T13:07:22.260880+00:00",
+    "matches": [
+      {
+        "match_id": "HKJC_MOCK_001",
+        "league": "EPL",
+        "home_team": "Arsenal",
+        "away_team": "Chelsea",
+        "kickoff_utc": "2026-12-17T13:32:22.260880+00:00",
+        "had": {
+          "H": 1.88,
+          "D": 3.55,
+          "A": 3.9
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.82,
+          "U": 1.98
+        }
+      },
+      {
+        "match_id": "HKJC_MOCK_002",
+        "league": "La Liga",
+        "home_team": "Real Madrid",
+        "away_team": "Atletico Madrid",
+        "kickoff_utc": "2026-12-17T15:02:22.260880+00:00",
+        "had": {
+          "H": 2.02,
+          "D": 3.4,
+          "A": 3.45
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.95,
+          "U": 1.85
+        }
+      },
+      {
+        "match_id": "HKJC_MOCK_003",
+        "league": "Serie A",
+        "home_team": "Inter Milan",
+        "away_team": "AC Milan",
+        "kickoff_utc": "2026-12-17T18:07:22.260880+00:00",
+        "had": {
+          "H": 2.15,
+          "D": 3.3,
+          "A": 3.2
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.88,
+          "U": 1.92
+        }
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-17T13:09:03.386801+00:00",
+    "matches": [
+      {
+        "match_id": "HKJC_MOCK_001",
+        "league": "EPL",
+        "home_team": "Arsenal",
+        "away_team": "Chelsea",
+        "kickoff_utc": "2026-12-17T13:34:05.200603+00:00",
+        "had": {
+          "H": 1.88,
+          "D": 3.55,
+          "A": 3.9
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.82,
+          "U": 1.98
+        }
+      },
+      {
+        "match_id": "HKJC_MOCK_002",
+        "league": "La Liga",
+        "home_team": "Real Madrid",
+        "away_team": "Atletico Madrid",
+        "kickoff_utc": "2026-12-17T15:04:05.200603+00:00",
+        "had": {
+          "H": 2.02,
+          "D": 3.4,
+          "A": 3.45
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.95,
+          "U": 1.85
+        }
+      },
+      {
+        "match_id": "HKJC_MOCK_003",
+        "league": "Serie A",
+        "home_team": "Inter Milan",
+        "away_team": "AC Milan",
+        "kickoff_utc": "2026-12-17T18:09:05.200603+00:00",
+        "had": {
+          "H": 2.15,
+          "D": 3.3,
+          "A": 3.2
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.88,
+          "U": 1.92
+        }
+      }
+    ]
+  }
+]
