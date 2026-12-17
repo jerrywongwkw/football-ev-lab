@@ -103,6 +103,8 @@ def get_mock_hkjc_matches(now_utc: datetime | None = None) -> list[dict[str, Any
             "kickoff_utc": (now + timedelta(minutes=25)).isoformat(),
             "had": {"H": 1.88, "D": 3.55, "A": 3.90},
             "hilo": {"line": 2.5, "O": 1.82, "U": 1.98},
+            "ou25": {"line": 2.5, "O": 1.82, "U": 1.98},
+            "ah": {"line": -0.5, "H": 1.92, "A": 1.96},
         },
         {
             "match_id": "HKJC_MOCK_002",
@@ -112,6 +114,8 @@ def get_mock_hkjc_matches(now_utc: datetime | None = None) -> list[dict[str, Any
             "kickoff_utc": (now + timedelta(minutes=115)).isoformat(),
             "had": {"H": 2.02, "D": 3.40, "A": 3.45},
             "hilo": {"line": 2.5, "O": 1.95, "U": 1.85},
+            "ou25": {"line": 2.5, "O": 1.95, "U": 1.85},
+            "ah": {"line": -0.25, "H": 1.84, "A": 2.04},
         },
         {
             "match_id": "HKJC_MOCK_003",
@@ -121,6 +125,8 @@ def get_mock_hkjc_matches(now_utc: datetime | None = None) -> list[dict[str, Any
             "kickoff_utc": (now + timedelta(hours=5)).isoformat(),
             "had": {"H": 2.15, "D": 3.30, "A": 3.20},
             "hilo": {"line": 2.5, "O": 1.88, "U": 1.92},
+            "ou25": {"line": 2.5, "O": 1.88, "U": 1.92},
+            "ah": {"line": -0.25, "H": 1.94, "A": 1.92},
         },
     ]
 
@@ -164,8 +170,46 @@ def _parse_condition(cond: Any) -> float | None:
         return None
 
 
+def parse_hkjc_ah_line(cond: Any) -> float | None:
+    """Normalize HKJC HDC condition string (e.g. '[-0.5/-1]', '0.0/+0.5', '0') to home line float."""
+    if cond is None:
+        return None
+    raw = str(cond).strip().lstrip("[").rstrip("]").replace(" ", "")
+    if not raw:
+        return None
+    if "/" in raw:
+        parts = raw.split("/", 1)
+        try:
+            a = float(parts[0])
+            b = float(parts[1])
+        except ValueError:
+            return None
+        if a < 0 and not parts[1].startswith(("+", "-")) and b > 0:
+            b = -b
+        return round((a + b) / 2.0, 2)
+    try:
+        return round(float(raw), 2)
+    except ValueError:
+        return None
+
+
+def _extract_combos(line_obj: dict[str, Any]) -> dict[str, float]:
+    combos: dict[str, float] = {}
+    for c in line_obj.get("combinations") or []:
+        key = c.get("str")
+        odds_raw = c.get("currentOdds")
+        if key and odds_raw:
+            try:
+                val = float(odds_raw)
+                if val > 1.0:
+                    combos[str(key)] = val
+            except (TypeError, ValueError):
+                continue
+    return combos
+
+
 def _parse_pool(pools: list[dict[str, Any]], pool_type: str) -> dict[str, Any] | None:
-    """Extract HAD or HIL odds from HKJC foPools structure."""
+    """Extract HAD or main HIL odds from HKJC foPools structure."""
     for pool in pools or []:
         if pool.get("oddsType") != pool_type:
             continue
@@ -173,19 +217,7 @@ def _parse_pool(pools: list[dict[str, Any]], pool_type: str) -> dict[str, Any] |
         line_obj = _select_hilo_line(lines) if pool_type == "HIL" else (lines[0] if lines else None)
         if not line_obj:
             continue
-
-        combos: dict[str, float] = {}
-        for c in line_obj.get("combinations") or []:
-            key = c.get("str")
-            odds_raw = c.get("currentOdds")
-            if key and odds_raw:
-                try:
-                    val = float(odds_raw)
-                    if val > 1.0:
-                        combos[str(key)] = val
-                except (TypeError, ValueError):
-                    continue
-
+        combos = _extract_combos(line_obj)
         if pool_type == "HAD" and {"H", "D", "A"} <= combos.keys():
             return {"H": combos["H"], "D": combos["D"], "A": combos["A"]}
         if pool_type == "HIL" and {"H", "L"} <= combos.keys():
@@ -193,6 +225,38 @@ def _parse_pool(pools: list[dict[str, Any]], pool_type: str) -> dict[str, Any] |
             if line_val is None:
                 continue
             return {"line": line_val, "O": combos["H"], "U": combos["L"]}
+    return None
+
+
+def _parse_ou25_pool(pools: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Extract exact 2.5 O/U line from HKJC HIL foPools (never mixes other goal lines)."""
+    for pool in pools or []:
+        if pool.get("oddsType") != "HIL":
+            continue
+        for line_obj in pool.get("lines") or []:
+            line_val = _parse_condition(line_obj.get("condition"))
+            if line_val is None or abs(line_val - 2.5) > 1e-6:
+                continue
+            combos = _extract_combos(line_obj)
+            if {"H", "L"} <= combos.keys():
+                return {"line": 2.5, "O": combos["H"], "U": combos["L"]}
+    return None
+
+
+def _parse_hdc_pool(pools: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Extract Asian Handicap (HDC) main line & Home/Away odds from HKJC foPools."""
+    for pool in pools or []:
+        if pool.get("oddsType") != "HDC":
+            continue
+        lines = pool.get("lines") or []
+        ordered = sorted(lines, key=lambda ln: 0 if ln.get("main") is True else 1)
+        for line_obj in ordered:
+            line_val = parse_hkjc_ah_line(line_obj.get("condition"))
+            if line_val is None:
+                continue
+            combos = _extract_combos(line_obj)
+            if {"H", "A"} <= combos.keys():
+                return {"line": line_val, "H": combos["H"], "A": combos["A"]}
     return None
 
 
@@ -217,6 +281,8 @@ def _normalize_match(raw: dict[str, Any]) -> dict[str, Any] | None:
         "kickoff_utc": str(kickoff),
         "had": _parse_pool(pools, "HAD"),
         "hilo": _parse_pool(pools, "HIL"),
+        "ou25": _parse_ou25_pool(pools),
+        "ah": _parse_hdc_pool(pools),
     }
 
 
@@ -254,11 +320,11 @@ def _post_json(url: str, payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def _fetch_odds_batch(match_ids: list[str]) -> list[dict[str, Any]]:
-    """Fetch matchList with HAD and HIL odds for a batch of matchIds."""
+    """Fetch matchList with HAD, HIL, and HDC odds for a batch of matchIds."""
     variables = {
         "matchIds": match_ids,
-        "fbOddsTypes": ["HAD", "HIL"],
-        "fbOddsTypesM": ["HAD", "HIL"],
+        "fbOddsTypes": ["HAD", "HIL", "HDC"],
+        "fbOddsTypesM": ["HAD", "HIL", "HDC"],
         "inplayOnly": False,
         "featuredMatchesOnly": False,
         "earlySettlementOnly": False,
@@ -320,7 +386,7 @@ def fetch_hkjc_matches(
     parsed: list[dict[str, Any]] = []
     for raw in raw_with_odds:
         item = _normalize_match(raw)
-        if item and (item["had"] or item["hilo"]):
+        if item and (item["had"] or item["hilo"] or item["ah"] or item["ou25"]):
             parsed.append(item)
     return parsed
 

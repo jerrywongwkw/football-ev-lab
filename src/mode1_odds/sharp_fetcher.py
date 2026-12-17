@@ -55,16 +55,22 @@ def _get_mock_sharp_odds(matches: list[dict[str, Any]]) -> dict[str, dict[str, A
             "source": "mock_pinnacle",
             "had": {"H": 1.76, "D": 3.85, "A": 4.65},  # Home HKJC 1.88 gives +EV
             "hilo": {"line": 2.5, "O": 1.86, "U": 2.02},
+            "ou25": {"line": 2.5, "O": 1.86, "U": 2.02},
+            "ah": {"line": -0.5, "H": 1.80, "A": 2.15},
         },
         "HKJC_MOCK_002": {
             "source": "mock_pinnacle",
             "had": {"H": 2.06, "D": 3.45, "A": 3.60},
             "hilo": {"line": 2.5, "O": 1.84, "U": 2.04},  # Over HKJC 1.95 gives +EV
+            "ou25": {"line": 2.5, "O": 1.84, "U": 2.04},
+            "ah": {"line": -0.25, "H": 1.88, "A": 2.02},
         },
         "HKJC_MOCK_003": {
             "source": "mock_pinnacle",
             "had": {"H": 2.18, "D": 3.35, "A": 3.30},
             "hilo": {"line": 2.5, "O": 1.90, "U": 1.96},
+            "ou25": {"line": 2.5, "O": 1.90, "U": 1.96},
+            "ah": {"line": -0.25, "H": 1.96, "A": 1.94},
         },
     }
 
@@ -94,6 +100,7 @@ def _extract_pinnacle_markets(event: dict[str, Any]) -> dict[str, Any] | None:
     ev_away = event.get("away_team")
     had: dict[str, float] | None = None
     hilo: dict[str, float] | None = None
+    ah: dict[str, float] | None = None
 
     for market in pinnacle.get("markets") or []:
         key = market.get("key")
@@ -122,10 +129,20 @@ def _extract_pinnacle_markets(event: dict[str, Any]) -> dict[str, Any] | None:
                     "O": float(over["price"]),
                     "U": float(under["price"]),
                 }
+        elif key == "spreads":
+            h_out = next((o for o in outcomes if o.get("name") == ev_home), None)
+            a_out = next((o for o in outcomes if o.get("name") == ev_away), None)
+            if h_out and a_out and h_out.get("price") and a_out.get("price") and h_out.get("point") is not None:
+                ah = {
+                    "line": round(float(h_out["point"]), 2),
+                    "H": float(h_out["price"]),
+                    "A": float(a_out["price"]),
+                }
 
-    if not (had or hilo):
+    if not (had or hilo or ah):
         return None
-    return {"source": "pinnacle", "had": had, "hilo": hilo}
+    ou25 = hilo if (hilo and abs(float(hilo["line"]) - 2.5) < 1e-6) else None
+    return {"source": "pinnacle", "had": had, "hilo": hilo, "ou25": ou25, "ah": ah}
 
 
 def _load_sharp_cache(cache_path: Path) -> dict[str, Any]:
@@ -261,7 +278,7 @@ def fetch_sharp_odds_with_meta(
         params = {
             "apiKey": api_key,
             "regions": "eu",
-            "markets": "h2h,totals",
+            "markets": "h2h,spreads,totals",
             "bookmakers": "pinnacle",
             "oddsFormat": "decimal",
         }

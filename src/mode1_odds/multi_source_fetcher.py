@@ -85,18 +85,36 @@ def fetch_espn_odds() -> tuple[list[dict[str, Any]], dict[str, Any]]:
                     continue
 
                 hilo_obj = None
+                ou25_obj = None
                 tot = o0.get("total") or {}
-                ov_close = (tot.get("over") or {}).get("close") or {}
-                un_close = (tot.get("under") or {}).get("close") or {}
-                line_raw = str(ov_close.get("line") or "").lstrip("oOuU")
-                ov_dec = american_to_decimal(ov_close.get("odds"))
-                un_dec = american_to_decimal(un_close.get("odds"))
+                for slot in ("close", "open"):
+                    ov_slot = (tot.get("over") or {}).get(slot) or {}
+                    un_slot = (tot.get("under") or {}).get(slot) or {}
+                    line_raw = str(ov_slot.get("line") or "").lstrip("oOuU")
+                    ov_dec = american_to_decimal(ov_slot.get("odds"))
+                    un_dec = american_to_decimal(un_slot.get("odds"))
+                    try:
+                        line_val = float(line_raw) if line_raw else None
+                    except ValueError:
+                        line_val = None
+                    if line_val is not None and ov_dec and un_dec and ov_dec > 1.0 and un_dec > 1.0:
+                        if hilo_obj is None:
+                            hilo_obj = {"line": line_val, "O": ov_dec, "U": un_dec}
+                        if abs(line_val - 2.5) < 1e-6 and ou25_obj is None:
+                            ou25_obj = {"line": 2.5, "O": ov_dec, "U": un_dec}
+
+                ah_obj = None
+                ps = o0.get("pointSpread") or {}
+                ps_h_slot = (ps.get("home") or {}).get("close") or (ps.get("home") or {}).get("open") or {}
+                ps_a_slot = (ps.get("away") or {}).get("close") or (ps.get("away") or {}).get("open") or {}
                 try:
-                    line_val = float(line_raw) if line_raw else None
-                except ValueError:
-                    line_val = None
-                if line_val and ov_dec and un_dec and ov_dec > 1.0 and un_dec > 1.0:
-                    hilo_obj = {"line": line_val, "O": ov_dec, "U": un_dec}
+                    ah_line_val = float(ps_h_slot.get("line")) if ps_h_slot.get("line") not in (None, "") else None
+                except (TypeError, ValueError):
+                    ah_line_val = None
+                ah_h_dec = american_to_decimal(ps_h_slot.get("odds"))
+                ah_a_dec = american_to_decimal(ps_a_slot.get("odds"))
+                if ah_line_val is not None and ah_h_dec and ah_a_dec and ah_h_dec > 1.0 and ah_a_dec > 1.0:
+                    ah_obj = {"line": round(ah_line_val, 2), "H": ah_h_dec, "A": ah_a_dec}
 
                 events_out.append(
                     {
@@ -107,6 +125,8 @@ def fetch_espn_odds() -> tuple[list[dict[str, Any]], dict[str, Any]]:
                         "kickoff_utc": str(ev.get("date") or ""),
                         "had": {"H": dh, "D": dd, "A": da},
                         "hilo": hilo_obj,
+                        "ou25": ou25_obj,
+                        "ah": ah_obj,
                     }
                 )
                 slug_hit = True
@@ -312,6 +332,29 @@ def _match_free_event(
     return None
 
 
+def _fuse_two_way(
+    items: list[tuple[str, dict[str, float]]],
+    keys: tuple[str, str],
+) -> tuple[dict[str, float], dict[str, float], list[str]]:
+    total_w = sum(SOURCE_WEIGHTS.get(name, 0.15) for name, _ in items) or 1.0
+    prob_acc = {keys[0]: 0.0, keys[1]: 0.0}
+    odds_acc = {keys[0]: 0.0, keys[1]: 0.0}
+    srcs: list[str] = []
+    for name, mkt in items:
+        w = SOURCE_WEIGHTS.get(name, 0.15) / total_w
+        pv = devig_power_safe([mkt[keys[0]], mkt[keys[1]]])
+        for k, p in zip(keys, pv):
+            prob_acc[k] += w * float(p)
+            odds_acc[k] += w * float(mkt[k])
+        srcs.append(name)
+    p_sum = sum(prob_acc.values()) or 1.0
+    return (
+        {k: prob_acc[k] / p_sum for k in keys},
+        {k: round(odds_acc[k], 3) for k in keys},
+        srcs,
+    )
+
+
 def build_consensus_sharp_map(
     hkjc_matches: list[dict[str, Any]],
     odds_api_map: dict[str, dict[str, Any]],
@@ -326,10 +369,27 @@ def build_consensus_sharp_map(
             if had:
                 pv = devig_power_safe([had["H"], had["D"], had["A"]])
                 fair_probs = {"H": pv[0], "D": pv[1], "A": pv[2]}
+            ah = entry.get("ah")
+            fair_ah = None
+            if ah:
+                pv_ah = devig_power_safe([ah["H"], ah["A"]])
+                fair_ah = {"H": pv_ah[0], "A": pv_ah[1]}
+            ou25 = entry.get("ou25") or (
+                entry.get("hilo") if entry.get("hilo") and abs(float(entry["hilo"].get("line") or 0) - 2.5) < 1e-6 else None
+            )
+            fair_ou = None
+            if ou25:
+                pv_ou = devig_power_safe([ou25["O"], ou25["U"]])
+                fair_ou = {"O": pv_ou[0], "U": pv_ou[1]}
+            src_name = entry.get("source", "mock_pinnacle")
             out[mid] = {
                 **entry,
                 "fair_probs_had": fair_probs,
-                "ref_sources": [entry.get("source", "mock_pinnacle")],
+                "fair_probs_ah": fair_ah,
+                "fair_probs_ou": fair_ou,
+                "ref_sources": [src_name],
+                "ah_ref_sources": [src_name] if ah else [],
+                "ou_ref_sources": [src_name] if ou25 else [],
             }
         return out, {"mode": "mock", "matched_matches": len(out)}
 
@@ -342,11 +402,11 @@ def build_consensus_sharp_map(
 
     for m in hkjc_matches:
         mid = m["match_id"]
-        src_entries: list[tuple[str, dict[str, float], dict[str, Any] | None]] = []
+        raw_hits: list[tuple[str, dict[str, Any]]] = []
 
         oa = odds_api_map.get(mid)
-        if oa and oa.get("had"):
-            src_entries.append(("odds_api", oa["had"], oa.get("hilo")))
+        if oa:
+            raw_hits.append(("odds_api", oa))
 
         for src_name, ev_pool in (
             ("polymarket", poly_evs),
@@ -354,41 +414,83 @@ def build_consensus_sharp_map(
             ("espn", espn_evs),
         ):
             hit = _match_free_event(m, ev_pool)
-            if hit and hit.get("had"):
-                src_entries.append((src_name, hit["had"], hit.get("hilo")))
+            if hit:
+                raw_hits.append((src_name, hit))
 
-        if not src_entries:
+        if not raw_hits:
             continue
 
         matched_count += 1
-        total_w = sum(SOURCE_WEIGHTS.get(name, 0.15) for name, _, _ in src_entries)
-        prob_acc = {"H": 0.0, "D": 0.0, "A": 0.0}
-        odds_acc = {"H": 0.0, "D": 0.0, "A": 0.0}
-        sources_used: list[str] = []
-        hilo_choice: dict[str, Any] | None = None
+        had_entries = [(n, h["had"]) for n, h in raw_hits if h.get("had")]
+        fair_probs_had: dict[str, float] | None = None
+        ref_had: dict[str, float] | None = None
+        had_sources: list[str] = []
+        if had_entries:
+            total_w = sum(SOURCE_WEIGHTS.get(name, 0.15) for name, _ in had_entries) or 1.0
+            prob_acc = {"H": 0.0, "D": 0.0, "A": 0.0}
+            odds_acc = {"H": 0.0, "D": 0.0, "A": 0.0}
+            for name, had in had_entries:
+                w = SOURCE_WEIGHTS.get(name, 0.15) / total_w
+                pv = devig_power_safe([had["H"], had["D"], had["A"]])
+                for k, p in zip(("H", "D", "A"), pv):
+                    prob_acc[k] += w * float(p)
+                    odds_acc[k] += w * float(had[k])
+                had_sources.append(name)
+            p_sum = sum(prob_acc.values()) or 1.0
+            fair_probs_had = {k: prob_acc[k] / p_sum for k in ("H", "D", "A")}
+            ref_had = {k: round(odds_acc[k], 3) for k in ("H", "D", "A")}
 
-        for name, had, hilo in src_entries:
-            w = SOURCE_WEIGHTS.get(name, 0.15) / total_w
-            pv = devig_power_safe([had["H"], had["D"], had["A"]])
-            for k, p in zip(("H", "D", "A"), pv):
-                prob_acc[k] += w * float(p)
-                odds_acc[k] += w * float(had[k])
-            sources_used.append(name)
-            if hilo_choice is None and hilo:
-                hilo_choice = hilo
-            elif name == "odds_api" and hilo:
-                hilo_choice = hilo
+        # Exact line matching for Asian Handicap
+        hk_ah = m.get("ah")
+        ah_entries: list[tuple[str, dict[str, float]]] = []
+        if hk_ah and hk_ah.get("line") is not None:
+            hk_ah_line = float(hk_ah["line"])
+            for name, h in raw_hits:
+                r_ah = h.get("ah")
+                if r_ah and r_ah.get("line") is not None and abs(float(r_ah["line"]) - hk_ah_line) < 1e-6:
+                    ah_entries.append((name, r_ah))
+        fair_probs_ah: dict[str, float] | None = None
+        ref_ah: dict[str, Any] | None = None
+        ah_sources: list[str] = []
+        if ah_entries and hk_ah:
+            fair_probs_ah, ah_odds, ah_sources = _fuse_two_way(ah_entries, ("H", "A"))
+            ref_ah = {"line": float(hk_ah["line"]), **ah_odds}
 
-        p_sum = sum(prob_acc.values()) or 1.0
-        fair_probs = {k: prob_acc[k] / p_sum for k in ("H", "D", "A")}
-        ref_odds = {k: round(odds_acc[k], 3) for k in ("H", "D", "A")}
+        # Exact 2.5 line matching for Over/Under 2.5
+        hk_ou25 = m.get("ou25") or (
+            m.get("hilo") if m.get("hilo") and abs(float(m["hilo"].get("line") or 0) - 2.5) < 1e-6 else None
+        )
+        ou_entries: list[tuple[str, dict[str, float]]] = []
+        if hk_ou25:
+            for name, h in raw_hits:
+                r_ou = h.get("ou25") or (
+                    h.get("hilo") if h.get("hilo") and abs(float(h["hilo"].get("line") or 0) - 2.5) < 1e-6 else None
+                )
+                if r_ou:
+                    ou_entries.append((name, r_ou))
+        fair_probs_ou: dict[str, float] | None = None
+        ref_ou: dict[str, Any] | None = None
+        ou_sources: list[str] = []
+        if ou_entries:
+            fair_probs_ou, ou_odds, ou_sources = _fuse_two_way(ou_entries, ("O", "U"))
+            ref_ou = {"line": 2.5, **ou_odds}
+
+        hilo_choice = next((h["hilo"] for n, h in raw_hits if n == "odds_api" and h.get("hilo")), None)
+        if hilo_choice is None:
+            hilo_choice = next((h["hilo"] for _, h in raw_hits if h.get("hilo")), None)
 
         consensus_map[mid] = {
-            "source": "+".join(sources_used),
-            "ref_sources": sources_used,
-            "had": ref_odds,
-            "fair_probs_had": fair_probs,
+            "source": "+".join(had_sources or ah_sources or ou_sources),
+            "ref_sources": had_sources,
+            "had": ref_had,
+            "fair_probs_had": fair_probs_had,
             "hilo": hilo_choice,
+            "ah": ref_ah,
+            "fair_probs_ah": fair_probs_ah,
+            "ah_ref_sources": ah_sources,
+            "ou25": ref_ou,
+            "fair_probs_ou": fair_probs_ou,
+            "ou_ref_sources": ou_sources,
         }
 
     diagnostics = {

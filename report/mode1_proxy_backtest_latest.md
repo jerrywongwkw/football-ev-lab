@@ -52,6 +52,17 @@
 
 ## 5. 當下馬會已配對場次 Top 10（依最佳 EV% 排序）
 
-- **即時盤口快照時間**：`2026-12-17 23:15 HKT`（總馬會場數 `84` 場，已配對外圍 `0` 場）
+- **即時盤口快照時間**：`2026-12-18 00:24 HKT`（總馬會場數 `84` 場，已配對外圍 `26` 場）
 
-> 註：目前本地 `dashboard_live.json` 尚無含外圍公平賠率之配對場次（請執行 `python -m src.mode1_odds.run_pipeline` 或至 GitHub Actions 觸發 Mode 1 更新）。
+| 開賽時間(HKT) | 聯賽 | 對賽 | 方向 | 馬會賠率 | 應有公平賠率 | 最佳 EV% | 馬會抽水% | 參考來源 |
+| :--- | :--- | :--- | :---: | ---: | ---: | ---: | ---: | :--- |
+| 2026-12-19 22:00 | Serie A | Sassuolo vs Parma | A | 4.20 | 4.23 | -0.61% | 13.36% | kalshi |
+| 2026-12-18 04:00 | Spanish Cup | Real Avila vs Real Madrid | A | 1.01 | 1.04 | -3.04% | 9.35% | polymarket |
+| 2026-12-18 04:00 | UE Conference | Midtjylland vs Hajduk Split | A | 6.30 | 6.52 | -3.36% | 13.53% | polymarket |
+| 2026-12-18 04:00 | UE Conference | AA Gent vs Brann | D | 3.75 | 3.90 | -3.75% | 13.30% | polymarket |
+| 2026-12-19 12:00 | A-League Men | Wellington Phoenix vs Auckland FC | A | 3.50 | 3.65 | -3.99% | 13.32% | espn |
+| 2026-12-19 23:00 | EPL | Manchester City vs Hull City | A | 11.00 | 11.63 | -5.45% | 13.30% | polymarket, kalshi, espn |
+| 2026-12-18 04:00 | UE Conference | Monaco vs Lincoln Red Imps | H | 1.01 | 1.07 | -5.59% | 13.27% | polymarket |
+| 2026-12-19 23:15 | Spanish Division 1 | Valencia vs Espanyol | A | 3.50 | 3.72 | -5.90% | 13.30% | kalshi, espn |
+| 2026-12-18 04:00 | UE Conference | Panathinaikos vs Brighton | D | 3.65 | 3.90 | -6.31% | 13.31% | polymarket |
+| 2026-12-18 04:00 | UE Conference | Crvena Zvezda vs Trabzonspor | D | 3.55 | 3.80 | -6.51% | 13.41% | polymarket |

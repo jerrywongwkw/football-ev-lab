@@ -46,6 +46,23 @@ MODE1_LIVE_CSV_HEADERS = [
     "最佳方向",
     "最佳EV%",
     "參考來源",
+    "讓球線",
+    "馬會AH主",
+    "馬會AH客",
+    "公平AH主",
+    "公平AH客",
+    "AH主EV%",
+    "AH客EV%",
+    "AH抽水%",
+    "AH來源",
+    "馬會大2.5",
+    "馬會細2.5",
+    "公平大2.5",
+    "公平細2.5",
+    "大2.5EV%",
+    "細2.5EV%",
+    "OU抽水%",
+    "OU來源",
 ]
 
 MODE3_CSV_HEADERS = [
@@ -189,7 +206,15 @@ def _extract_live_match_rows(live_dashboard: dict[str, Any]) -> list[dict[str, A
             valid_ev = [(k, v) for k, v in ev.items() if v is not None]
             if valid_ev:
                 best_side, best_ev = max(valid_ev, key=lambda item: float(item[1]))
-        has_fair = any(fair.get(k) is not None for k in ("H", "D", "A"))
+        hk_ah = m.get("hkjc_ah") or []
+        f_ah = m.get("fair_ah") or []
+        e_ah = m.get("ev_ah") or []
+        ah_srcs = m.get("ah_ref_sources") or []
+        hk_ou = m.get("hkjc_ou") or []
+        f_ou = m.get("fair_ou") or []
+        e_ou = m.get("ev_ou") or []
+        ou_srcs = m.get("ou_ref_sources") or []
+        has_fair = any(fair.get(k) is not None for k in ("H", "D", "A")) or len(f_ah) == 2 or len(f_ou) == 2
         rows.append(
             {
                 "kickoff_hkt": _to_hkt_str(m.get("kickoff_utc")),
@@ -209,6 +234,23 @@ def _extract_live_match_rows(live_dashboard: dict[str, Any]) -> list[dict[str, A
                 "best_side": best_side,
                 "best_ev_pct": float(best_ev) if best_ev is not None else None,
                 "ref_sources": ", ".join(str(s) for s in ref_sources) if ref_sources else "",
+                "ah_line": m.get("ah_line"),
+                "hkjc_ah_h": hk_ah[0] if len(hk_ah) == 2 else None,
+                "hkjc_ah_a": hk_ah[1] if len(hk_ah) == 2 else None,
+                "fair_ah_h": f_ah[0] if len(f_ah) == 2 else None,
+                "fair_ah_a": f_ah[1] if len(f_ah) == 2 else None,
+                "ev_ah_h": e_ah[0] if len(e_ah) == 2 else None,
+                "ev_ah_a": e_ah[1] if len(e_ah) == 2 else None,
+                "ah_margin": m.get("hkjc_ah_margin"),
+                "ah_sources": ", ".join(str(s) for s in ah_srcs) if ah_srcs else "",
+                "hkjc_ou_o": hk_ou[0] if len(hk_ou) == 2 else None,
+                "hkjc_ou_u": hk_ou[1] if len(hk_ou) == 2 else None,
+                "fair_ou_o": f_ou[0] if len(f_ou) == 2 else None,
+                "fair_ou_u": f_ou[1] if len(f_ou) == 2 else None,
+                "ev_ou_o": e_ou[0] if len(e_ou) == 2 else None,
+                "ev_ou_u": e_ou[1] if len(e_ou) == 2 else None,
+                "ou_margin": m.get("hkjc_ou_margin"),
+                "ou_sources": ", ".join(str(s) for s in ou_srcs) if ou_srcs else "",
                 "has_fair": has_fair,
             }
         )
@@ -434,6 +476,23 @@ def export_mode1_report(
                 r["best_side"],
                 _fmt_num(r["best_ev_pct"], 2, ""),
                 r["ref_sources"],
+                _fmt_num(r["ah_line"], 2, ""),
+                _fmt_num(r["hkjc_ah_h"], 2, ""),
+                _fmt_num(r["hkjc_ah_a"], 2, ""),
+                _fmt_num(r["fair_ah_h"], 2, ""),
+                _fmt_num(r["fair_ah_a"], 2, ""),
+                _fmt_num(r["ev_ah_h"], 2, ""),
+                _fmt_num(r["ev_ah_a"], 2, ""),
+                _fmt_num(r["ah_margin"], 2, ""),
+                r["ah_sources"],
+                _fmt_num(r["hkjc_ou_o"], 2, ""),
+                _fmt_num(r["hkjc_ou_u"], 2, ""),
+                _fmt_num(r["fair_ou_o"], 2, ""),
+                _fmt_num(r["fair_ou_u"], 2, ""),
+                _fmt_num(r["ev_ou_o"], 2, ""),
+                _fmt_num(r["ev_ou_u"], 2, ""),
+                _fmt_num(r["ou_margin"], 2, ""),
+                r["ou_sources"],
             ]
             for r in live_rows
         ]

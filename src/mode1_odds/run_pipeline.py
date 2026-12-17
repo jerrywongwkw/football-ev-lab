@@ -130,7 +130,7 @@ def run_pipeline(
                 "away_team": b.get("away_team"),
                 "market": b.get("market"),
                 "selection": b.get("selection"),
-                "line": 2.5 if str(b.get("market") or "").upper() == "HILO" else "",
+                "line": b.get("line", 2.5 if str(b.get("market") or "").upper() == "HILO" else ""),
                 "odds": b.get("hkjc_odds"),
                 "model_prob": round(float(b["true_prob_pct"]) / 100.0, 4) if b.get("true_prob_pct") is not None else "",
                 "ev_pct": b.get("ev_pct"),

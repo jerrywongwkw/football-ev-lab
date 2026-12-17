@@ -10,7 +10,9 @@
   const state = {
     data: null,
     expandedIds: new Set(),
+    mode1Market: "1X2",
     mode2Pos: "ALL",
+    activeTab: "mode1",
     pollTimerId: null,
   };
 
@@ -21,6 +23,7 @@
     topRefreshLabel: document.getElementById("top-refresh-label"),
     cloudDispatchBtn: document.getElementById("cloud-dispatch-btn"),
     settingsBtn: document.getElementById("settings-btn"),
+    toggleAllBtn: document.getElementById("toggle-all-sections-btn"),
     settingsModal: document.getElementById("settings-modal"),
     settingsCloseBtn: document.getElementById("settings-close-btn"),
     patInput: document.getElementById("pat-input"),
@@ -30,6 +33,9 @@
     refreshToast: document.getElementById("refresh-toast"),
     refreshToastText: document.getElementById("refresh-toast-text"),
     refreshToastClose: document.getElementById("refresh-toast-close"),
+    m1KpiPreview: document.getElementById("m1-kpi-preview"),
+    m1MatchesBadge: document.getElementById("m1-matches-badge"),
+    matchesThead: document.getElementById("matches-thead"),
     statUpdated: document.getElementById("stat-updated"),
     statTotal: document.getElementById("stat-total"),
     statValueCount: document.getElementById("stat-value-count"),
@@ -46,12 +52,16 @@
     m2Updated: document.getElementById("m2-updated"),
     m2Sources: document.getElementById("m2-sources"),
     m2Matched: document.getElementById("m2-matched"),
+    m2VbBadge: document.getElementById("m2-vb-badge"),
+    m2VbBody: document.getElementById("m2-vb-body"),
     m2PredBadge: document.getElementById("m2-pred-badge"),
     m2PredictionsBody: document.getElementById("m2-predictions-body"),
     m2PlayersBody: document.getElementById("m2-players-body"),
     m2TeamsBody: document.getElementById("m2-teams-body"),
     confBadge: document.getElementById("conf-badge"),
     confluenceBody: document.getElementById("confluence-body"),
+    m3VbBadge: document.getElementById("m3-vb-badge"),
+    m3VbBody: document.getElementById("m3-vb-body"),
     m3Version: document.getElementById("m3-version"),
     m3Logloss: document.getElementById("m3-logloss"),
     m3Status: document.getElementById("m3-status"),
@@ -97,6 +107,29 @@
     els.statusBanner.classList.add("hidden");
   }
 
+  function updateToggleAllLabel() {
+    if (!els.toggleAllBtn) return;
+    const panel = document.getElementById(`panel-${state.activeTab}`);
+    if (!panel) return;
+    const cards = Array.from(panel.querySelectorAll("details.collapsible-card"));
+    const allOpen = cards.length > 0 && cards.every((d) => d.open);
+    els.toggleAllBtn.textContent = allOpen ? "全部摺疊" : "全部展開";
+  }
+
+  function setupToggleAll() {
+    if (!els.toggleAllBtn) return;
+    els.toggleAllBtn.addEventListener("click", () => {
+      const panel = document.getElementById(`panel-${state.activeTab}`);
+      if (!panel) return;
+      const cards = Array.from(panel.querySelectorAll("details.collapsible-card"));
+      const anyClosed = cards.some((d) => !d.open);
+      cards.forEach((d) => {
+        d.open = anyClosed;
+      });
+      updateToggleAllLabel();
+    });
+  }
+
   function setupTabs() {
     const buttons = document.querySelectorAll(".tab-btn");
     const panels = {
@@ -108,6 +141,7 @@
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.tab;
+        state.activeTab = target;
         Object.entries(panels).forEach(([key, panel]) => {
           panel.classList.toggle("hidden", key !== target);
         });
@@ -117,16 +151,22 @@
             ? "tab-btn px-3 py-1.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-medium whitespace-nowrap"
             : "tab-btn px-3 py-1.5 rounded text-slate-400 border border-slate-800 hover:text-slate-200 whitespace-nowrap";
         });
+        updateToggleAllLabel();
       });
     });
+    updateToggleAllLabel();
   }
 
   function renderSummary(data) {
     const summary = data.summary || {};
-    els.statUpdated.textContent = formatHKT(data.updated_at);
+    const hktTime = formatHKT(data.updated_at);
+    els.statUpdated.textContent = hktTime;
     els.statTotal.textContent = String(summary.total_matches ?? 0);
     els.statValueCount.textContent = String(summary.value_bets_count ?? 0);
     els.statMaxEv.textContent = `${Number(summary.max_ev_pct ?? 0).toFixed(2)}%`;
+    if (els.m1KpiPreview) {
+      els.m1KpiPreview.textContent = `${hktTime} · ${summary.total_matches ?? 0} 場 · 最高 EV ${Number(summary.max_ev_pct ?? 0).toFixed(2)}%`;
+    }
 
     const isMock = String(data.mode || "").toUpperCase() === "MOCK";
     els.modeBadge.textContent = isMock ? "MOCK MODE" : "LIVE";
@@ -150,6 +190,14 @@
         const steamBadge = hasSteam
           ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40">STEAM</span>'
           : "";
+        let pickText = selLabel[vb.selection] || escapeHtml(vb.selection);
+        if (vb.market === "AH" && vb.line != null) {
+          const ln = Number(vb.line);
+          const sideTxt = vb.selection === "H" ? `主 (${ln > 0 ? "+" : ""}${ln})` : `客 (${-ln > 0 ? "+" : ""}${-ln})`;
+          pickText = sideTxt;
+        } else if (vb.market === "HILO" && vb.line != null) {
+          pickText = `${vb.selection === "O" ? "大球" : "小球"} (${vb.line})`;
+        }
         return `
           <tr class="hover:bg-slate-800/40">
             <td class="px-4 py-2.5 whitespace-nowrap">
@@ -161,7 +209,7 @@
               ${steamBadge}
             </td>
             <td class="px-4 py-2.5 font-mono text-slate-200">
-              ${escapeHtml(vb.market)} · <span class="text-emerald-300">${selLabel[vb.selection] || escapeHtml(vb.selection)}</span>
+              ${escapeHtml(vb.market)} · <span class="text-emerald-300">${escapeHtml(pickText)}</span>
             </td>
             <td class="px-4 py-2.5 text-right font-mono text-slate-100">${Number(vb.hkjc_odds).toFixed(2)}</td>
             <td class="px-4 py-2.5 text-right font-mono text-slate-300">${Number(vb.true_prob_pct).toFixed(2)}%</td>
@@ -223,38 +271,148 @@
     `;
   }
 
+  function _getMarketViewMeta(m, mkt) {
+    if (mkt === "AH") {
+      const hk = Array.isArray(m.hkjc_ah) && m.hkjc_ah.length === 2 ? m.hkjc_ah : null;
+      const fair = Array.isArray(m.fair_ah) && m.fair_ah.length === 2 ? m.fair_ah : null;
+      const ev = Array.isArray(m.ev_ah) && m.ev_ah.length === 2 ? m.ev_ah : null;
+      const bestEv = ev ? Math.max(Number(ev[0]), Number(ev[1])) : null;
+      return {
+        hasFair: Boolean(fair),
+        bestEv,
+        margin: m.hkjc_ah_margin,
+        sources: m.ah_ref_sources || [],
+        hk,
+        fair,
+        ev,
+        line: m.ah_line,
+      };
+    }
+    if (mkt === "OU25") {
+      const hk = Array.isArray(m.hkjc_ou) && m.hkjc_ou.length === 2 ? m.hkjc_ou : null;
+      const fair = Array.isArray(m.fair_ou) && m.fair_ou.length === 2 ? m.fair_ou : null;
+      const ev = Array.isArray(m.ev_ou) && m.ev_ou.length === 2 ? m.ev_ou : null;
+      const bestEv = ev ? Math.max(Number(ev[0]), Number(ev[1])) : null;
+      return {
+        hasFair: Boolean(fair),
+        bestEv,
+        margin: m.hkjc_ou_margin,
+        sources: m.ou_ref_sources || [],
+        hk,
+        fair,
+        ev,
+        line: m.ou_line,
+      };
+    }
+    const hk = m.hkjc_1x2 || m.hkjc_had || null;
+    const fair = m.fair_1x2 || null;
+    const ev = m.ev_1x2 || null;
+    return {
+      hasFair: Boolean(fair),
+      bestEv: m.best_ev_pct != null ? Number(m.best_ev_pct) : null,
+      margin: m.hkjc_margin_pct,
+      sources: m.ref_sources || [],
+      hk,
+      fair,
+      ev,
+      line: null,
+    };
+  }
+
+  function setupMode1MarketTabs() {
+    const btns = document.querySelectorAll(".m1-mkt-btn");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode1Market = btn.dataset.mkt || "1X2";
+        btns.forEach((b) => {
+          const active = b.dataset.mkt === state.mode1Market;
+          b.className = active
+            ? "m1-mkt-btn px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40"
+            : "m1-mkt-btn px-2.5 py-1 rounded text-slate-400 border border-slate-800 hover:text-slate-200";
+        });
+        renderMatches();
+      });
+    });
+  }
+
   function renderMatches() {
     if (!state.data || !els.matchesBody) return;
     const matches = state.data.matches || [];
+    const mkt = state.mode1Market || "1X2";
     const valueIds = new Set((state.data.value_bets || []).map((v) => v.match_id));
+
+    if (els.matchesThead) {
+      if (mkt === "AH") {
+        els.matchesThead.innerHTML = `
+          <tr>
+            <th class="px-4 py-2.5">聯賽 / 開賽 (HKT)</th>
+            <th class="px-4 py-2.5">對賽隊伍</th>
+            <th class="px-3 py-2.5 text-center">盤口線 (主)</th>
+            <th class="px-3 py-2.5 text-center">上盤/主 馬會 vs 公平</th>
+            <th class="px-3 py-2.5 text-center">下盤/客 馬會 vs 公平</th>
+            <th class="px-3 py-2.5 text-center">抽水% / 來源</th>
+            <th class="px-4 py-2.5 text-right">明細</th>
+          </tr>`;
+      } else if (mkt === "OU25") {
+        els.matchesThead.innerHTML = `
+          <tr>
+            <th class="px-4 py-2.5">聯賽 / 開賽 (HKT)</th>
+            <th class="px-4 py-2.5">對賽隊伍</th>
+            <th class="px-3 py-2.5 text-center">球線</th>
+            <th class="px-3 py-2.5 text-center">大球 (2.5) 馬會 vs 公平</th>
+            <th class="px-3 py-2.5 text-center">小球 (2.5) 馬會 vs 公平</th>
+            <th class="px-3 py-2.5 text-center">抽水% / 來源</th>
+            <th class="px-4 py-2.5 text-right">明細</th>
+          </tr>`;
+      } else {
+        els.matchesThead.innerHTML = `
+          <tr>
+            <th class="px-4 py-2.5">聯賽 / 開賽 (HKT)</th>
+            <th class="px-4 py-2.5">對賽隊伍</th>
+            <th class="px-3 py-2.5 text-center">主 (H) 馬會 vs 公平</th>
+            <th class="px-3 py-2.5 text-center">和 (D) 馬會 vs 公平</th>
+            <th class="px-3 py-2.5 text-center">客 (A) 馬會 vs 公平</th>
+            <th class="px-3 py-2.5 text-center">抽水% / 來源</th>
+            <th class="px-4 py-2.5 text-right">明細</th>
+          </tr>`;
+      }
+    }
 
     const viewMode = els.filterView ? els.filterView.value : "ALL";
     const league = els.filterLeague.value;
     const onlyEv = els.filterEv.checked;
     const onlySteam = els.filterSteam.checked;
 
-    const filtered = matches.filter((m) => {
-      const hasFair = Boolean(m.fair_1x2);
-      const bestEv = m.best_ev_pct;
-      if (viewMode === "MATCHED" && !hasFair) return false;
-      if (viewMode === "POS_EV" && (bestEv == null || Number(bestEv) < 0.0)) return false;
-      if (viewMode === "NEAR_FAIR" && (bestEv == null || Number(bestEv) < -3.0)) return false;
-      if (league !== "ALL" && m.league !== league) return false;
-      if (onlyEv && !valueIds.has(m.match_id)) return false;
-      if (onlySteam && !m.steam_alert) return false;
-      return true;
-    });
+    const decorated = matches
+      .map((m) => ({ m, meta: _getMarketViewMeta(m, mkt) }))
+      .filter(({ m, meta }) => {
+        if (viewMode === "MATCHED" && !meta.hasFair) return false;
+        if (viewMode === "POS_EV" && (meta.bestEv == null || meta.bestEv < 0.0)) return false;
+        if (viewMode === "NEAR_FAIR" && (meta.bestEv == null || meta.bestEv < -3.0)) return false;
+        if (league !== "ALL" && m.league !== league) return false;
+        if (onlyEv && !valueIds.has(m.match_id)) return false;
+        if (onlySteam && !m.steam_alert) return false;
+        return true;
+      });
 
-    filtered.sort((a, b) => {
-      const aHas = a.best_ev_pct != null;
-      const bHas = b.best_ev_pct != null;
+    decorated.sort((a, b) => {
+      const aHas = a.meta.bestEv != null;
+      const bHas = b.meta.bestEv != null;
       if (aHas && !bHas) return -1;
       if (!aHas && bHas) return 1;
-      if (aHas && bHas) return Number(b.best_ev_pct) - Number(a.best_ev_pct);
-      return String(a.kickoff_utc || "").localeCompare(String(b.kickoff_utc || ""));
+      if (aHas && bHas) return Number(b.meta.bestEv) - Number(a.meta.bestEv);
+      const aHk = a.meta.hk != null;
+      const bHk = b.meta.hk != null;
+      if (aHk !== bHk) return aHk ? -1 : 1;
+      return String(a.m.kickoff_utc || "").localeCompare(String(b.m.kickoff_utc || ""));
     });
 
-    if (!filtered.length) {
+    if (els.m1MatchesBadge) {
+      const matchedInMkt = matches.filter((m) => _getMarketViewMeta(m, mkt).hasFair).length;
+      els.m1MatchesBadge.textContent = `${decorated.length} 場（已配對 ${matchedInMkt}）`;
+    }
+
+    if (!decorated.length) {
       els.matchesBody.innerHTML =
         '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">無符合篩選條件的賽事（可切換「全部馬會賽事」查看所有盤口）</td></tr>';
       return;
@@ -268,16 +426,11 @@
       mock_pinnacle: "Mock",
     };
 
-    els.matchesBody.innerHTML = filtered
-      .map((m) => {
-        const hk = m.hkjc_1x2 || m.hkjc_had || {};
-        const fair = m.fair_1x2 || {};
-        const ev = m.ev_1x2 || {};
-        const bestSide = m.best_side;
-
+    els.matchesBody.innerHTML = decorated
+      .map(({ m, meta }) => {
         const marginText =
-          m.hkjc_margin_pct != null ? `水 ${Number(m.hkjc_margin_pct).toFixed(1)}%` : "--";
-        const srcs = m.ref_sources || [];
+          meta.margin != null ? `水 ${Number(meta.margin).toFixed(1)}%` : "--";
+        const srcs = meta.sources || [];
         const srcHtml = srcs.length
           ? srcs
               .map(
@@ -295,6 +448,41 @@
           badges.push('<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/40">STEAM</span>');
         }
 
+        let marketCells = "";
+        if (mkt === "AH") {
+          const lineStr = meta.line != null ? `${Number(meta.line) > 0 ? "+" : ""}${Number(meta.line).toFixed(2)}` : "--";
+          const hk = meta.hk || [];
+          const fair = meta.fair || [];
+          const ev = meta.ev || [];
+          const bestIdx = ev.length === 2 ? (ev[0] >= ev[1] ? 0 : 1) : -1;
+          marketCells = `
+            <td class="px-3 py-2.5 text-center font-mono text-sky-300 font-semibold">${escapeHtml(lineStr)}</td>
+            <td class="px-3 py-2.5 text-center">${formatFairCell(hk[0], fair[0], ev[0], bestIdx === 0)}</td>
+            <td class="px-3 py-2.5 text-center">${formatFairCell(hk[1], fair[1], ev[1], bestIdx === 1)}</td>
+          `;
+        } else if (mkt === "OU25") {
+          const lineStr = meta.line != null ? Number(meta.line).toFixed(1) : "--";
+          const hk = meta.hk || [];
+          const fair = meta.fair || [];
+          const ev = meta.ev || [];
+          const bestIdx = ev.length === 2 ? (ev[0] >= ev[1] ? 0 : 1) : -1;
+          marketCells = `
+            <td class="px-3 py-2.5 text-center font-mono text-sky-300 font-semibold">${escapeHtml(lineStr)}</td>
+            <td class="px-3 py-2.5 text-center">${formatFairCell(hk[0], fair[0], ev[0], bestIdx === 0)}</td>
+            <td class="px-3 py-2.5 text-center">${formatFairCell(hk[1], fair[1], ev[1], bestIdx === 1)}</td>
+          `;
+        } else {
+          const hk = meta.hk || {};
+          const fair = meta.fair || {};
+          const ev = meta.ev || {};
+          const bestSide = m.best_side;
+          marketCells = `
+            <td class="px-3 py-2.5 text-center">${formatFairCell(hk.H, fair.H, ev.H, bestSide === "H")}</td>
+            <td class="px-3 py-2.5 text-center">${formatFairCell(hk.D, fair.D, ev.D, bestSide === "D")}</td>
+            <td class="px-3 py-2.5 text-center">${formatFairCell(hk.A, fair.A, ev.A, bestSide === "A")}</td>
+          `;
+        }
+
         const isExpanded = state.expandedIds.has(m.match_id);
         const movHad = (m.movement && m.movement.had) || {};
         const movHilo = (m.movement && m.movement.hilo) || {};
@@ -302,6 +490,9 @@
         const probHilo = (m.true_probs && m.true_probs.hilo) || {};
         const hiloLine = m.hkjc_hilo ? `[${m.hkjc_hilo.line}] ${Number(m.hkjc_hilo.O).toFixed(2)} / ${Number(m.hkjc_hilo.U).toFixed(2)}` : "--";
         const fairHiloLine = m.fair_hilo ? `公平 ${Number(m.fair_hilo.O).toFixed(2)} / ${Number(m.fair_hilo.U).toFixed(2)}` : "暫無外圍配對";
+        const ahSummary = m.hkjc_ah
+          ? `AH [${m.ah_line}] ${Number(m.hkjc_ah[0]).toFixed(2)}/${Number(m.hkjc_ah[1]).toFixed(2)}` + (m.fair_ah ? ` (公平 ${Number(m.fair_ah[0]).toFixed(2)}/${Number(m.fair_ah[1]).toFixed(2)})` : "")
+          : "AH 無";
 
         const detailRow = isExpanded
           ? `
@@ -315,7 +506,7 @@
                     ${formatMovementRow("客勝 (A)", movHad.A, probHad.A)}
                   </div>
                   <div class="bg-slate-900/90 border border-slate-800 rounded p-3">
-                    <div class="text-xs font-semibold text-slate-300 mb-2">大小球 (${hiloLine} · ${fairHiloLine})</div>
+                    <div class="text-xs font-semibold text-slate-300 mb-2">大小球 (${hiloLine} · ${fairHiloLine}) · ${escapeHtml(ahSummary)}</div>
                     ${formatMovementRow("大球 (O)", movHilo.O, probHilo.O)}
                     ${formatMovementRow("小球 (U)", movHilo.U, probHilo.U)}
                   </div>
@@ -335,9 +526,7 @@
               <div>${escapeHtml(m.home_team)} <span class="text-slate-500">vs</span> ${escapeHtml(m.away_team)}</div>
               <div class="mt-0.5 space-x-1">${badges.join(" ")}</div>
             </td>
-            <td class="px-3 py-2.5 text-center">${formatFairCell(hk.H, fair.H, ev.H, bestSide === "H")}</td>
-            <td class="px-3 py-2.5 text-center">${formatFairCell(hk.D, fair.D, ev.D, bestSide === "D")}</td>
-            <td class="px-3 py-2.5 text-center">${formatFairCell(hk.A, fair.A, ev.A, bestSide === "A")}</td>
+            ${marketCells}
             <td class="px-3 py-2.5 text-center">
               <div class="font-mono text-[11px] text-slate-300 mb-1">${marginText}</div>
               <div class="flex flex-wrap justify-center gap-1">${srcHtml}</div>
@@ -464,6 +653,34 @@
     }
 
     const preds = epl.predictions || [];
+    if (els.m2VbBadge && els.m2VbBody) {
+      const m2Vbs = [];
+      preds.forEach((pr) => {
+        (pr.value_bets || []).forEach((vb) => {
+          m2Vbs.push({ pr, vb });
+        });
+      });
+      m2Vbs.sort((a, b) => Number(b.vb.ev_pct ?? 0) - Number(a.vb.ev_pct ?? 0));
+      els.m2VbBadge.textContent = `${m2Vbs.length} 筆`;
+      if (!m2Vbs.length) {
+        els.m2VbBody.innerHTML =
+          '<tr><td colspan="7" class="px-4 py-4 text-center text-slate-500">目前無符合 EV ≥ 2.5% 的 Mode 2 投注建議</td></tr>';
+      } else {
+        els.m2VbBody.innerHTML = m2Vbs
+          .map(({ pr, vb }) => `
+            <tr class="hover:bg-slate-800/40">
+              <td class="px-4 py-2.5 font-mono text-xs text-slate-400 whitespace-nowrap">${formatHKT(pr.kickoff_utc)}</td>
+              <td class="px-4 py-2.5 font-medium text-slate-100">${escapeHtml(pr.home_team)} <span class="text-slate-500">vs</span> ${escapeHtml(pr.away_team)}</td>
+              <td class="px-4 py-2.5 font-mono text-slate-200">${escapeHtml(vb.market)} · <span class="text-emerald-300">${escapeHtml(vb.selection)}</span></td>
+              <td class="px-4 py-2.5 text-right font-mono text-slate-100">${Number(vb.hkjc_odds ?? 0).toFixed(2)}</td>
+              <td class="px-4 py-2.5 text-right font-mono text-slate-300">${Number(vb.model_prob_pct ?? 0).toFixed(2)}%</td>
+              <td class="px-4 py-2.5 text-right font-mono font-bold text-emerald-400">+${Number(vb.ev_pct ?? 0).toFixed(2)}%</td>
+              <td class="px-4 py-2.5 text-right font-mono text-amber-300">${Number(vb.kelly_stake_pct ?? 0).toFixed(2)}%</td>
+            </tr>
+          `)
+          .join("");
+      }
+    }
     els.m2PredBadge.textContent = `${preds.length} 場`;
     if (!preds.length) {
       els.m2PredictionsBody.innerHTML =
@@ -811,6 +1028,29 @@
     }
 
     const preds = m3.predictions || [];
+    if (els.m3VbBadge && els.m3VbBody) {
+      const m3Vbs = preds.filter((pr) => Boolean(pr.best_selection));
+      els.m3VbBadge.textContent = `${m3Vbs.length} 筆`;
+      if (!m3Vbs.length) {
+        els.m3VbBody.innerHTML =
+          '<tr><td colspan="5" class="px-4 py-4 text-center text-slate-500">目前無符合 EV ≥ 2.5% 的 Mode 3 投注建議</td></tr>';
+      } else {
+        els.m3VbBody.innerHTML = m3Vbs
+          .map((pr) => {
+            const p = pr.probs_1x2 || {};
+            return `
+              <tr class="hover:bg-slate-800/40">
+                <td class="px-4 py-2.5 font-mono text-xs text-slate-400 whitespace-nowrap">${formatHKT(pr.kickoff_utc)}</td>
+                <td class="px-4 py-2.5 text-slate-100 font-medium">${escapeHtml(pr.home_team)} <span class="text-slate-500">vs</span> ${escapeHtml(pr.away_team)}</td>
+                <td class="px-3 py-2.5 font-mono text-emerald-300 font-bold">HAD · ${escapeHtml(pr.best_selection)}</td>
+                <td class="px-3 py-2.5 text-center font-mono text-xs text-slate-300">${(Number(p.H ?? 0) * 100).toFixed(1)}% / ${(Number(p.D ?? 0) * 100).toFixed(1)}% / ${(Number(p.A ?? 0) * 100).toFixed(1)}%</td>
+                <td class="px-4 py-2.5 text-right font-mono text-xs"><span class="text-emerald-400 font-bold">+${Number(pr.best_ev_pct ?? 0).toFixed(2)}%</span> <span class="text-amber-300">(${Number(pr.kelly_stake_pct ?? 0).toFixed(2)}%)</span></td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+    }
     if (!preds.length) {
       els.m3PredsBody.innerHTML =
         '<tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">目前無 Mode 3 賽程預測</td></tr>';
@@ -890,7 +1130,7 @@
       }
       renderValueBets(data.value_bets || [], steamIds);
       populateLeagueFilter(data.matches || []);
-      if (els.filterView && !(data.matches || []).some((m) => Boolean(m.fair_1x2))) {
+      if (els.filterView && !(data.matches || []).some((m) => Boolean(m.fair_1x2 || m.fair_ah || m.fair_ou))) {
         els.filterView.value = "ALL";
       }
       renderMatches();
@@ -925,6 +1165,8 @@
   }
 
   setupTabs();
+  setupToggleAll();
+  setupMode1MarketTabs();
   setupMode2Filters();
   setupCloudSettingsModal();
   updateCloudControls();

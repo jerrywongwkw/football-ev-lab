@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Football EV Lab — 量化賠率研究儀表板</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    details.collapsible-card > summary { list-style: none; cursor: pointer; }
+    details.collapsible-card > summary::-webkit-details-marker { display: none; }
+    details.collapsible-card[open] > summary .chevron { transform: rotate(90deg); }
+  </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
   <!-- Top Navigation -->
@@ -28,6 +33,9 @@
         </button>
       </div>
       <nav class="flex items-center gap-2 text-xs sm:text-sm overflow-x-auto">
+        <button id="toggle-all-sections-btn" type="button" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 whitespace-nowrap">
+          全部展開
+        </button>
         <button type="button" data-tab="mode1" class="tab-btn px-3 py-1.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-medium whitespace-nowrap">
           模式 1：賠率異動（啟用中）
         </button>
@@ -48,45 +56,57 @@
       <button id="refresh-toast-close" type="button" class="text-slate-500 hover:text-slate-200">✕</button>
     </div>
     <!-- Mode 1 View -->
-    <section id="panel-mode1" class="space-y-6">
-      <!-- Summary Bar -->
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5 col-span-2 lg:col-span-1 flex flex-col justify-between">
-          <div class="text-xs text-slate-400">最後更新 (HKT)</div>
-          <div id="stat-updated" class="font-mono text-sm font-semibold text-slate-100 mt-1">--</div>
-        </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">監控場數</div>
-          <div id="stat-total" class="font-mono text-xl font-bold text-slate-100 mt-1">0</div>
-        </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">正 EV 推薦數 (≥2.5%)</div>
-          <div id="stat-value-count" class="font-mono text-xl font-bold text-emerald-400 mt-1">0</div>
-        </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">最高 EV%</div>
-          <div id="stat-max-ev" class="font-mono text-xl font-bold text-amber-400 mt-1">0.00%</div>
-        </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5 flex items-center justify-center col-span-2 lg:col-span-1">
-          <button id="reload-btn" type="button" class="w-full py-2 px-3 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-100 transition-colors">
-            手動重新載入
-          </button>
-        </div>
-      </div>
-
+    <section id="panel-mode1" class="space-y-4">
       <!-- Error / Status Banner -->
       <div id="status-banner" class="hidden rounded-lg border px-4 py-3 text-sm"></div>
 
-      <!-- Confluence High-Confidence Section -->
-      <section id="confluence-section" class="bg-slate-900 border border-amber-500/30 rounded-lg overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-          <div>
-            <h2 class="text-sm font-semibold text-amber-300 uppercase tracking-wider">三模式共振高信心區 (Confluence ≥ 2/3)</h2>
-            <p class="text-xs text-slate-400 mt-0.5">需至少 2 個獨立模式同時指向相同盤口與投注方向（EV ≥ 2.5%）</p>
+      <!-- Summary Bar (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
+            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">系統狀態與 KPI 摘要</h2>
+          </div>
+          <span id="m1-kpi-preview" class="font-mono text-xs text-slate-400">--</span>
+        </summary>
+        <div class="p-4 border-t border-slate-800 grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5 col-span-2 lg:col-span-1 flex flex-col justify-between">
+            <div class="text-xs text-slate-400">最後更新 (HKT)</div>
+            <div id="stat-updated" class="font-mono text-sm font-semibold text-slate-100 mt-1">--</div>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">監控場數</div>
+            <div id="stat-total" class="font-mono text-xl font-bold text-slate-100 mt-1">0</div>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">正 EV 推薦數 (≥2.5%)</div>
+            <div id="stat-value-count" class="font-mono text-xl font-bold text-emerald-400 mt-1">0</div>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">最高 EV%</div>
+            <div id="stat-max-ev" class="font-mono text-xl font-bold text-amber-400 mt-1">0.00%</div>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5 flex items-center justify-center col-span-2 lg:col-span-1">
+            <button id="reload-btn" type="button" class="w-full py-2 px-3 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-100 transition-colors">
+              手動重新載入
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <!-- Confluence High-Confidence Section (Default OPEN) -->
+      <details id="confluence-section" class="collapsible-card bg-slate-900 border border-amber-500/30 rounded-lg overflow-hidden" open>
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-amber-300 transition-transform duration-150">▶</span>
+            <div>
+              <h2 class="text-sm font-semibold text-amber-300 uppercase tracking-wider">三模式共振高信心區 (Confluence ≥ 2/3)</h2>
+              <p class="text-xs text-slate-400 mt-0.5">需至少 2 個獨立模式同時指向相同盤口與投注方向（EV ≥ 2.5%）</p>
+            </div>
           </div>
           <span id="conf-badge" class="font-mono text-xs px-2 py-1 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30">0 筆</span>
-        </div>
-        <div class="overflow-x-auto">
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
               <tr>
@@ -103,18 +123,21 @@
             </tbody>
           </table>
         </div>
-      </section>
+      </details>
 
-      <!-- Value Bets Section -->
-      <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-          <div>
-            <h2 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider">正 EV 推薦區 (Value Bets ≥ 2.5%)</h2>
-            <p class="text-xs text-slate-400 mt-0.5">以 Pinnacle Power 去水真實機率對比馬會賠率，1/4 Kelly 計算建議注碼（上限 5%）</p>
+      <!-- Value Bets Section (Default OPEN) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden" open>
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-emerald-400 transition-transform duration-150">▶</span>
+            <div>
+              <h2 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider">正 EV 推薦區 (Value Bets ≥ 2.5%)</h2>
+              <p class="text-xs text-slate-400 mt-0.5">涵蓋 1X2、亞洲讓球 (AH) 與大小球 (O/U 2.5)，1/4 Kelly 建議注碼（上限 5%）</p>
+            </div>
           </div>
           <span id="vb-badge" class="font-mono text-xs px-2 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">0 筆</span>
-        </div>
-        <div class="overflow-x-auto">
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
               <tr>
@@ -130,90 +153,147 @@
             <tbody id="value-bets-body" class="divide-y divide-slate-800/70"></tbody>
           </table>
         </div>
-      </section>
+      </details>
 
-      <!-- All Matches Comparison Table -->
-      <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">全場賠率對照（應有公平賠率 vs 馬會實際賠率）</h2>
-            <p class="text-xs text-slate-400 mt-0.5">以多源共識 Power 去水算出應有公平賠率，依最佳 EV% 由高至低排序</p>
+      <!-- All Matches Comparison Table (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
+            <div>
+              <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">全場賠率對照（應有公平賠率 vs 馬會實際賠率）</h2>
+              <p class="text-xs text-slate-400 mt-0.5">支援切換 1X2 主客和 / 亞洲讓球 (AH) / 大小球 (O/U 2.5)，嚴格相同盤口線配對</p>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 text-xs">
-            <select id="filter-view" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-slate-200">
-              <option value="MATCHED">全部已配對</option>
-              <option value="ALL">全部馬會賽事</option>
-              <option value="POS_EV">僅正 EV (≥ 0%)</option>
-              <option value="NEAR_FAIR">接近公平 (≥ -3%)</option>
-            </select>
-            <select id="filter-league" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-slate-200">
-              <option value="ALL">全部聯賽</option>
-            </select>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300">
-              <input id="filter-ev" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-emerald-500" />
-              只看推薦 (≥2.5%)
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300">
-              <input id="filter-steam" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-amber-500" />
-              只看 Steam 異動
-            </label>
+          <span id="m1-matches-badge" class="font-mono text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">0 場</span>
+        </summary>
+        <div class="border-t border-slate-800">
+          <div class="px-4 py-3 bg-slate-950/40 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div id="market-tabs" class="flex items-center gap-1.5 text-xs font-mono">
+              <button type="button" data-mkt="1X2" class="m1-mkt-btn px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">1X2 主客和</button>
+              <button type="button" data-mkt="AH" class="m1-mkt-btn px-2.5 py-1 rounded text-slate-400 border border-slate-800 hover:text-slate-200">亞洲讓球 (AH)</button>
+              <button type="button" data-mkt="OU25" class="m1-mkt-btn px-2.5 py-1 rounded text-slate-400 border border-slate-800 hover:text-slate-200">大小球 (O/U 2.5)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 text-xs">
+              <select id="filter-view" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-slate-200">
+                <option value="MATCHED">全部已配對</option>
+                <option value="ALL">全部馬會賽事</option>
+                <option value="POS_EV">僅正 EV (≥ 0%)</option>
+                <option value="NEAR_FAIR">接近公平 (≥ -3%)</option>
+              </select>
+              <select id="filter-league" class="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-slate-200">
+                <option value="ALL">全部聯賽</option>
+              </select>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300">
+                <input id="filter-ev" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-emerald-500" />
+                只看推薦 (≥2.5%)
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300">
+                <input id="filter-steam" type="checkbox" class="rounded bg-slate-950 border-slate-700 text-amber-500" />
+                只看 Steam 異動
+              </label>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead id="matches-thead" class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+                <tr>
+                  <th class="px-4 py-2.5">聯賽 / 開賽 (HKT)</th>
+                  <th class="px-4 py-2.5">對賽隊伍</th>
+                  <th class="px-3 py-2.5 text-center">主 (H) 馬會 vs 公平</th>
+                  <th class="px-3 py-2.5 text-center">和 (D) 馬會 vs 公平</th>
+                  <th class="px-3 py-2.5 text-center">客 (A) 馬會 vs 公平</th>
+                  <th class="px-3 py-2.5 text-center">抽水% / 來源</th>
+                  <th class="px-4 py-2.5 text-right">明細</th>
+                </tr>
+              </thead>
+              <tbody id="matches-body" class="divide-y divide-slate-800/70"></tbody>
+            </table>
           </div>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs sm:text-sm">
-            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
-              <tr>
-                <th class="px-4 py-2.5">聯賽 / 開賽 (HKT)</th>
-                <th class="px-4 py-2.5">對賽隊伍</th>
-                <th class="px-3 py-2.5 text-center">主 (H) 馬會 vs 公平</th>
-                <th class="px-3 py-2.5 text-center">和 (D) 馬會 vs 公平</th>
-                <th class="px-3 py-2.5 text-center">客 (A) 馬會 vs 公平</th>
-                <th class="px-3 py-2.5 text-center">抽水% / 來源</th>
-                <th class="px-4 py-2.5 text-right">明細</th>
-              </tr>
-            </thead>
-            <tbody id="matches-body" class="divide-y divide-slate-800/70"></tbody>
-          </table>
-        </div>
-      </section>
+      </details>
     </section>
 
     <!-- Mode 2 View -->
-    <section id="panel-mode2" class="hidden space-y-6">
-      <!-- Mode 2 Summary Bar -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">評分更新 (HKT)</div>
-          <div id="m2-updated" class="font-mono text-sm font-semibold text-slate-100 mt-1">--</div>
+    <section id="panel-mode2" class="hidden space-y-4">
+      <!-- Mode 2 Value Bets Recommendation (Default OPEN) -->
+      <details class="collapsible-card bg-slate-900 border border-emerald-500/30 rounded-lg overflow-hidden" open>
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-emerald-400 transition-transform duration-150">▶</span>
+            <div>
+              <h2 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider">Mode 2 正 EV 投注建議區 (≥ 2.5%)</h2>
+              <p class="text-xs text-slate-400 mt-0.5">球員首發／傷停調整後之 Dixon-Coles 獨立高價值建議</p>
+            </div>
+          </div>
+          <span id="m2-vb-badge" class="font-mono text-xs px-2 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">0 筆</span>
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">開賽 (HKT)</th>
+                <th class="px-4 py-2.5">對賽隊伍</th>
+                <th class="px-4 py-2.5">盤口 / 選項</th>
+                <th class="px-4 py-2.5 text-right">馬會賠率</th>
+                <th class="px-4 py-2.5 text-right">模型機率</th>
+                <th class="px-4 py-2.5 text-right">EV%</th>
+                <th class="px-4 py-2.5 text-right">1/4 Kelly</th>
+              </tr>
+            </thead>
+            <tbody id="m2-vb-body" class="divide-y divide-slate-800/70">
+              <tr><td colspan="7" class="px-4 py-4 text-center text-slate-500">載入資料中...</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">聯賽範圍</div>
-          <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] font-mono">
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">EPL 啟用中</span>
-            <span class="px-2 py-0.5 rounded bg-slate-800/70 text-slate-500 border border-slate-800">德甲（預留）</span>
-            <span class="px-2 py-0.5 rounded bg-slate-800/70 text-slate-500 border border-slate-800">西甲（預留）</span>
+      </details>
+
+      <!-- Mode 2 Summary Bar (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
+            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">模式 2 KPI 摘要與數據源</h2>
+          </div>
+          <span class="font-mono text-xs text-slate-400">EPL 啟用中</span>
+        </summary>
+        <div class="p-4 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">評分更新 (HKT)</div>
+            <div id="m2-updated" class="font-mono text-sm font-semibold text-slate-100 mt-1">--</div>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">聯賽範圍</div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">EPL 啟用中</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800/70 text-slate-500 border border-slate-800">德甲（預留）</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800/70 text-slate-500 border border-slate-800">西甲（預留）</span>
+            </div>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">生效數據源</div>
+            <div id="m2-sources" class="font-mono text-sm font-semibold text-sky-300 mt-1">--</div>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">雙源對齊球員數</div>
+            <div id="m2-matched" class="font-mono text-lg font-bold text-emerald-400 mt-1">--</div>
           </div>
         </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">生效數據源</div>
-          <div id="m2-sources" class="font-mono text-sm font-semibold text-sky-300 mt-1">--</div>
-        </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">雙源對齊球員數</div>
-          <div id="m2-matched" class="font-mono text-lg font-bold text-emerald-400 mt-1">--</div>
-        </div>
-      </div>
+      </details>
 
-      <!-- Mode 2 Dixon-Coles Predictions -->
-      <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-          <div>
-            <h2 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider">Dixon-Coles 賽程預測與 Mode 2 EV</h2>
-            <p class="text-xs text-slate-400 mt-0.5">首發／傷停調整後之 1X2 與大小球 2.5 模型機率，對比馬會賠率（無 ≥2.5% 正 EV 時顯示中性提示）</p>
+      <!-- Mode 2 Dixon-Coles Predictions (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
+            <div>
+              <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Dixon-Coles 全場賽程預測表</h2>
+              <p class="text-xs text-slate-400 mt-0.5">首發／傷停調整後之 1X2 與大小球 2.5 模型機率，對比馬會賠率</p>
+            </div>
           </div>
           <span id="m2-pred-badge" class="font-mono text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">0 場</span>
-        </div>
-        <div class="overflow-x-auto">
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
               <tr>
@@ -231,17 +311,22 @@
             </tbody>
           </table>
         </div>
-      </section>
+      </details>
 
-      <!-- Player Ratings & Team Ratings Grid -->
-      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <!-- Player Ratings Leaderboard -->
-        <section class="xl:col-span-2 bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <!-- Player Ratings Leaderboard (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
             <div>
               <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">球員評分榜（Top 代表）</h2>
               <p class="text-xs text-slate-400 mt-0.5">貝氏收縮 + 同位置 Z-Score 平滑映射（0–99.5）</p>
             </div>
+          </div>
+          <span class="font-mono text-xs text-slate-400">GK / DF / MF / FW</span>
+        </summary>
+        <div class="border-t border-slate-800">
+          <div class="px-4 py-2.5 bg-slate-950/40 border-b border-slate-800 flex items-center justify-end">
             <div id="m2-pos-filters" class="flex items-center gap-1.5 text-xs font-mono">
               <button type="button" data-pos="ALL" class="m2-pos-btn px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">ALL</button>
               <button type="button" data-pos="GK" class="m2-pos-btn px-2.5 py-1 rounded text-slate-400 border border-slate-800 hover:text-slate-200">GK</button>
@@ -268,146 +353,205 @@
               </tbody>
             </table>
           </div>
-        </section>
+        </div>
+      </details>
 
-        <!-- Team Attack/Defense Ratings -->
-        <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-800">
-            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">球隊攻防評分</h2>
-            <p class="text-xs text-slate-400 mt-0.5">預計首發 XI 加權彙總</p>
+      <!-- Team Attack/Defense Ratings (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
+            <div>
+              <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">球隊攻防評分</h2>
+              <p class="text-xs text-slate-400 mt-0.5">預計首發 XI 加權彙總</p>
+            </div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs sm:text-sm">
-              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
-                <tr>
-                  <th class="px-4 py-2.5">球隊</th>
-                  <th class="px-3 py-2.5 text-right">進攻</th>
-                  <th class="px-3 py-2.5 text-right">防守</th>
-                  <th class="px-4 py-2.5 text-right">綜合</th>
-                </tr>
-              </thead>
-              <tbody id="m2-teams-body" class="divide-y divide-slate-800/70">
-                <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
+          <span class="font-mono text-xs text-slate-400">EPL 20 隊</span>
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">球隊</th>
+                <th class="px-3 py-2.5 text-right">進攻</th>
+                <th class="px-3 py-2.5 text-right">防守</th>
+                <th class="px-4 py-2.5 text-right">綜合</th>
+              </tr>
+            </thead>
+            <tbody id="m2-teams-body" class="divide-y divide-slate-800/70">
+              <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
     <!-- Mode 3 View -->
-    <section id="panel-mode3" class="hidden space-y-6">
-      <!-- Mode 3 KPI Summary -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">現役 Champion 版本</div>
-          <div id="m3-version" class="font-mono text-sm font-bold text-slate-100 mt-1">--</div>
+    <section id="panel-mode3" class="hidden space-y-4">
+      <!-- Mode 3 Value Bets Recommendation (Default OPEN) -->
+      <details class="collapsible-card bg-slate-900 border border-emerald-500/30 rounded-lg overflow-hidden" open>
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-emerald-400 transition-transform duration-150">▶</span>
+            <div>
+              <h2 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider">Mode 3 正 EV 投注建議區 (≥ 2.5%)</h2>
+              <p class="text-xs text-slate-400 mt-0.5">AI 融合模型高價值訊號（若顯示「校準中」請配合參考盤交叉確認）</p>
+            </div>
+          </div>
+          <span id="m3-vb-badge" class="font-mono text-xs px-2 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">0 筆</span>
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">開賽 (HKT)</th>
+                <th class="px-4 py-2.5">對賽隊伍</th>
+                <th class="px-3 py-2.5">建議方向</th>
+                <th class="px-3 py-2.5 text-center">1X2 模型機率</th>
+                <th class="px-4 py-2.5 text-right">EV% / 1/4 Kelly</th>
+              </tr>
+            </thead>
+            <tbody id="m3-vb-body" class="divide-y divide-slate-800/70">
+              <tr><td colspan="5" class="px-4 py-4 text-center text-slate-500">載入資料中...</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">Model C LogLoss vs Pinnacle</div>
-          <div id="m3-logloss" class="font-mono text-sm font-bold text-sky-300 mt-1">--</div>
-        </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">基準對照狀態</div>
-          <div id="m3-status" class="mt-1.5">--</div>
-        </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg p-3.5">
-          <div class="text-xs text-slate-400">實單結算 (場數 / ROI / CLV)</div>
-          <div id="m3-settled" class="font-mono text-sm font-semibold text-emerald-300 mt-1">--</div>
-        </div>
-      </div>
+      </details>
 
-      <!-- Model Comparison & Stratified EV Grid -->
-      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-800">
-            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Walk-Forward 模型對比</h2>
-            <p class="text-xs text-slate-400 mt-0.5">嚴格時間序列樣本外驗證（含射門特徵與市場先驗錨定 Model C）</p>
+      <!-- Mode 3 KPI Summary (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
+            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">模式 3 KPI 摘要與基準狀態</h2>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs sm:text-sm">
-              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
-                <tr>
-                  <th class="px-4 py-2.5">模型</th>
-                  <th class="px-3 py-2.5 text-right">LogLoss</th>
-                  <th class="px-3 py-2.5 text-right">Brier</th>
-                  <th class="px-3 py-2.5 text-right">注數</th>
-                  <th class="px-4 py-2.5 text-right">模擬 ROI</th>
-                </tr>
-              </thead>
-              <tbody id="m3-models-body" class="divide-y divide-slate-800/70">
-                <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
-              </tbody>
-            </table>
+          <span class="font-mono text-xs text-slate-400">Champion / LogLoss / CLV</span>
+        </summary>
+        <div class="p-4 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">現役 Champion 版本</div>
+            <div id="m3-version" class="font-mono text-sm font-bold text-slate-100 mt-1">--</div>
           </div>
-        </section>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">Model C LogLoss vs Pinnacle</div>
+            <div id="m3-logloss" class="font-mono text-sm font-bold text-sky-300 mt-1">--</div>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">基準對照狀態</div>
+            <div id="m3-status" class="mt-1.5">--</div>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-3.5">
+            <div class="text-xs text-slate-400">實單結算 (場數 / ROI / CLV)</div>
+            <div id="m3-settled" class="font-mono text-sm font-semibold text-emerald-300 mt-1">--</div>
+          </div>
+        </div>
+      </details>
 
-        <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-800">
-            <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">分層 EV 回測表現 (Model C)</h2>
-            <p class="text-xs text-slate-400 mt-0.5">每場最多下 1 注，區分參考開盤/平均盤與 Pinnacle 收盤基準</p>
+      <!-- Walk-Forward Model Comparison (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
+            <div>
+              <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Walk-Forward 模型對比</h2>
+              <p class="text-xs text-slate-400 mt-0.5">嚴格時間序列樣本外驗證（含射門差值特徵與市場先驗錨定 Model C）</p>
+            </div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs sm:text-sm">
-              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
-                <tr>
-                  <th class="px-4 py-2.5">EV 門檻</th>
-                  <th class="px-3 py-2.5 text-right">對比參考盤 (注數/ROI)</th>
-                  <th class="px-4 py-2.5 text-right">對比 Pinnacle 收盤 (注數/ROI)</th>
-                </tr>
-              </thead>
-              <tbody id="m3-strat-body" class="divide-y divide-slate-800/70">
-                <tr><td colspan="3" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">模型</th>
+                <th class="px-3 py-2.5 text-right">LogLoss</th>
+                <th class="px-3 py-2.5 text-right">Brier</th>
+                <th class="px-3 py-2.5 text-right">注數</th>
+                <th class="px-4 py-2.5 text-right">模擬 ROI</th>
+              </tr>
+            </thead>
+            <tbody id="m3-models-body" class="divide-y divide-slate-800/70">
+              <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
 
-      <!-- Mode 3 Predictions & Evolution Log -->
-      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-800">
+      <!-- Stratified EV Backtest (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
+            <div>
+              <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">分層 EV 回測表現 (Model C)</h2>
+              <p class="text-xs text-slate-400 mt-0.5">同口徑開盤回測，對比無濾網 vs 雜訊濾網</p>
+            </div>
+          </div>
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">EV 門檻</th>
+                <th class="px-3 py-2.5 text-right">無濾網 (注數/ROI)</th>
+                <th class="px-4 py-2.5 text-right">加濾網 (注數/ROI)</th>
+              </tr>
+            </thead>
+            <tbody id="m3-strat-body" class="divide-y divide-slate-800/70">
+              <tr><td colspan="3" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Mode 3 Predictions Preview (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
             <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">近期 Mode 3 預測預覽</h2>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs sm:text-sm">
-              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
-                <tr>
-                  <th class="px-4 py-2.5">開賽 (HKT)</th>
-                  <th class="px-4 py-2.5">對賽隊伍</th>
-                  <th class="px-3 py-2.5 text-center">1X2 機率</th>
-                  <th class="px-4 py-2.5 text-right">最佳 EV / 注碼</th>
-                </tr>
-              </thead>
-              <tbody id="m3-preds-body" class="divide-y divide-slate-800/70">
-                <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">開賽 (HKT)</th>
+                <th class="px-4 py-2.5">對賽隊伍</th>
+                <th class="px-3 py-2.5 text-center">1X2 機率</th>
+                <th class="px-4 py-2.5 text-right">最佳 EV / 注碼</th>
+              </tr>
+            </thead>
+            <tbody id="m3-preds-body" class="divide-y divide-slate-800/70">
+              <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
 
-        <section class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-800">
+      <!-- Evolution Log (Default Collapsed) -->
+      <details class="collapsible-card bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+        <summary class="px-4 py-3 flex items-center justify-between hover:bg-slate-800/40 select-none">
+          <div class="flex items-center gap-2">
+            <span class="chevron inline-block text-slate-400 transition-transform duration-150">▶</span>
             <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Champion vs. Challenger 進化紀錄</h2>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs sm:text-sm">
-              <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
-                <tr>
-                  <th class="px-4 py-2.5">時間 (HKT)</th>
-                  <th class="px-3 py-2.5">判定</th>
-                  <th class="px-3 py-2.5 text-right">現役 LL</th>
-                  <th class="px-4 py-2.5 text-right">挑戰者 LL / Brier</th>
-                </tr>
-              </thead>
-              <tbody id="m3-evo-body" class="divide-y divide-slate-800/70">
-                <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
+        </summary>
+        <div class="overflow-x-auto border-t border-slate-800">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800 font-mono text-xs">
+              <tr>
+                <th class="px-4 py-2.5">時間 (HKT)</th>
+                <th class="px-3 py-2.5">判定</th>
+                <th class="px-3 py-2.5 text-right">現役 LL</th>
+                <th class="px-4 py-2.5 text-right">挑戰者 LL / Brier</th>
+              </tr>
+            </thead>
+            <tbody id="m3-evo-body" class="divide-y divide-slate-800/70">
+              <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">載入資料中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
   </main>
 
@@ -443,6 +587,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261217f"></script>
+  <script src="./app.js?v=20261218a"></script>
 </body>
 </html>
