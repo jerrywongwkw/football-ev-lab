@@ -1,6 +1,6 @@
 {
   "league": "EPL",
-  "updated_at": "2026-12-20T04:51:28.601280+00:00",
+  "updated_at": "2026-12-20T12:04:09.262552+00:00",
   "data_sources": [
     "fpl"
   ],
@@ -15,17 +15,17 @@
   "teams": {
     "Arsenal": {
       "attack": 65.82,
-      "defense": 74.1,
-      "overall": 72.5
+      "defense": 74.09,
+      "overall": 72.49
     },
     "Aston Villa": {
-      "attack": 68.72,
+      "attack": 68.73,
       "defense": 58.81,
       "overall": 62.97
     },
     "Bournemouth": {
       "attack": 64.17,
-      "defense": 65.18,
+      "defense": 65.17,
       "overall": 65.33
     },
     "Brentford": {
@@ -36,7 +36,7 @@
     "Brighton": {
       "attack": 63.26,
       "defense": 72.53,
-      "overall": 69.56
+      "overall": 69.55
     },
     "Chelsea": {
       "attack": 59.33,
@@ -45,16 +45,16 @@
     },
     "Coventry City": {
       "attack": 54.38,
-      "defense": 54.17,
+      "defense": 54.16,
       "overall": 54.29
     },
     "Crystal Palace": {
       "attack": 56.89,
-      "defense": 48.88,
+      "defense": 48.89,
       "overall": 51.41
     },
     "Everton": {
-      "attack": 64.18,
+      "attack": 64.19,
       "defense": 64.72,
       "overall": 62.23
     },
@@ -64,52 +64,52 @@
       "overall": 61.14
     },
     "Hull City": {
-      "attack": 51.08,
+      "attack": 51.09,
       "defense": 71.2,
-      "overall": 60.89
+      "overall": 60.88
     },
     "Ipswich Town": {
       "attack": 53.89,
-      "defense": 51.14,
+      "defense": 51.15,
       "overall": 52.03
     },
     "Leeds": {
-      "attack": 63.85,
-      "defense": 74.86,
+      "attack": 63.86,
+      "defense": 74.84,
       "overall": 69.54
     },
     "Liverpool": {
-      "attack": 68.75,
-      "defense": 70.24,
-      "overall": 70.14
+      "attack": 68.71,
+      "defense": 70.3,
+      "overall": 70.18
     },
     "Man City": {
-      "attack": 76.76,
-      "defense": 63.46,
-      "overall": 69.27
+      "attack": 76.77,
+      "defense": 63.44,
+      "overall": 69.26
     },
     "Man Utd": {
-      "attack": 68.32,
+      "attack": 68.33,
       "defense": 49.53,
-      "overall": 58.92
+      "overall": 58.93
     },
     "Newcastle": {
       "attack": 52.28,
-      "defense": 63.92,
+      "defense": 63.91,
       "overall": 59.7
     },
     "Nott'm Forest": {
       "attack": 62.0,
-      "defense": 61.73,
+      "defense": 61.72,
       "overall": 61.64
     },
     "Spurs": {
       "attack": 57.31,
-      "defense": 70.28,
-      "overall": 64.75
+      "defense": 70.32,
+      "overall": 64.77
     },
     "Sunderland": {
-      "attack": 59.4,
+      "attack": 59.41,
       "defense": 60.46,
       "overall": 60.14
     }
@@ -156,8 +156,8 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 85.01,
-      "attack_score": 84.85,
+      "rating": 85.02,
+      "attack_score": 84.86,
       "defense_score": 63.01
     },
     {
@@ -201,9 +201,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 83.64,
+      "rating": 83.65,
       "attack_score": 50.0,
-      "defense_score": 83.64
+      "defense_score": 83.65
     },
     {
       "fpl_id": 572,
@@ -293,7 +293,7 @@
       "pos_group": "MF",
       "rating": 82.67,
       "attack_score": 87.53,
-      "defense_score": 56.33
+      "defense_score": 56.34
     },
     {
       "fpl_id": 366,
@@ -306,13 +306,13 @@
       "assists": 8,
       "xG": 3.52,
       "xA": 3.87,
-      "xGConceded": 18.09,
+      "xGConceded": 17.96,
       "goals_conceded": 13,
       "clean_sheets": 6,
       "saves": 0,
       "penalties_saved": 0,
       "penalties_missed": 0,
-      "bps": 417,
+      "bps": 420,
       "yellow_cards": 1,
       "red_cards": 0,
       "own_goals": 0,
@@ -336,9 +336,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 82.23,
+      "rating": 82.33,
       "attack_score": 86.3,
-      "defense_score": 68.24
+      "defense_score": 68.43
     },
     {
       "fpl_id": 223,
@@ -381,7 +381,7 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 81.41,
+      "rating": 81.42,
       "attack_score": 83.45,
       "defense_score": 51.55
     },
@@ -426,8 +426,8 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 81.34,
-      "attack_score": 81.1,
+      "rating": 81.35,
+      "attack_score": 81.11,
       "defense_score": 47.63
     },
     {
@@ -516,9 +516,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 80.81,
+      "rating": 80.79,
       "attack_score": 82.29,
-      "defense_score": 77.87
+      "defense_score": 77.85
     },
     {
       "fpl_id": 399,
@@ -563,7 +563,7 @@
       "pos_group": "MF",
       "rating": 80.73,
       "attack_score": 85.38,
-      "defense_score": 58.88
+      "defense_score": 58.85
     },
     {
       "fpl_id": 426,
@@ -653,7 +653,7 @@
       "pos_group": "MF",
       "rating": 79.61,
       "attack_score": 84.65,
-      "defense_score": 64.64
+      "defense_score": 64.6
     },
     {
       "fpl_id": 12,
@@ -697,8 +697,8 @@
       ],
       "pos_group": "MF",
       "rating": 79.31,
-      "attack_score": 82.32,
-      "defense_score": 73.34
+      "attack_score": 82.33,
+      "defense_score": 73.31
     },
     {
       "fpl_id": 398,
@@ -742,8 +742,8 @@
       ],
       "pos_group": "MF",
       "rating": 78.52,
-      "attack_score": 87.4,
-      "defense_score": 56.98
+      "attack_score": 87.41,
+      "defense_score": 56.96
     },
     {
       "fpl_id": 115,
@@ -786,9 +786,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 78.45,
+      "rating": 78.44,
       "attack_score": 95.78,
-      "defense_score": 60.64
+      "defense_score": 60.62
     },
     {
       "fpl_id": 330,
@@ -831,9 +831,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 77.92,
+      "rating": 77.91,
       "attack_score": 84.4,
-      "defense_score": 73.89
+      "defense_score": 73.87
     },
     {
       "fpl_id": 334,
@@ -876,9 +876,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 77.45,
+      "rating": 77.44,
       "attack_score": 52.75,
-      "defense_score": 82.4
+      "defense_score": 82.39
     },
     {
       "fpl_id": 400,
@@ -921,9 +921,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 77.42,
+      "rating": 77.41,
       "attack_score": 80.04,
-      "defense_score": 66.89
+      "defense_score": 66.86
     },
     {
       "fpl_id": 582,
@@ -966,7 +966,7 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 77.01,
+      "rating": 77.02,
       "attack_score": 75.27,
       "defense_score": 56.51
     },
@@ -1013,7 +1013,7 @@
       "pos_group": "MF",
       "rating": 77.01,
       "attack_score": 85.5,
-      "defense_score": 55.79
+      "defense_score": 55.76
     },
     {
       "fpl_id": 480,
@@ -1058,7 +1058,7 @@
       "pos_group": "MF",
       "rating": 76.97,
       "attack_score": 85.3,
-      "defense_score": 55.57
+      "defense_score": 55.54
     },
     {
       "fpl_id": 68,
@@ -1103,7 +1103,7 @@
       "pos_group": "MF",
       "rating": 76.91,
       "attack_score": 81.4,
-      "defense_score": 62.41
+      "defense_score": 62.39
     },
     {
       "fpl_id": 1,
@@ -1191,9 +1191,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 76.77,
+      "rating": 76.75,
       "attack_score": 59.15,
-      "defense_score": 80.02
+      "defense_score": 80.0
     },
     {
       "fpl_id": 369,
@@ -1237,8 +1237,8 @@
       ],
       "pos_group": "MF",
       "rating": 76.57,
-      "attack_score": 81.88,
-      "defense_score": 63.67
+      "attack_score": 81.89,
+      "defense_score": 63.65
     },
     {
       "fpl_id": 368,
@@ -1251,7 +1251,7 @@
       "assists": 1,
       "xG": 2.98,
       "xA": 2.53,
-      "xGConceded": 14.28,
+      "xGConceded": 14.15,
       "goals_conceded": 10,
       "clean_sheets": 6,
       "saves": 0,
@@ -1281,9 +1281,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 76.45,
-      "attack_score": 79.53,
-      "defense_score": 70.86
+      "rating": 76.51,
+      "attack_score": 79.54,
+      "defense_score": 71.08
     },
     {
       "fpl_id": 82,
@@ -1326,9 +1326,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 76.39,
+      "rating": 76.4,
       "attack_score": 50.0,
-      "defense_score": 76.39
+      "defense_score": 76.4
     },
     {
       "fpl_id": 112,
@@ -1341,7 +1341,7 @@
       "assists": 0,
       "xG": 1.97,
       "xA": 0.98,
-      "xGConceded": 16.31,
+      "xGConceded": 16.26,
       "goals_conceded": 15,
       "clean_sheets": 6,
       "saves": 0,
@@ -1371,9 +1371,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 76.12,
+      "rating": 76.15,
       "attack_score": 75.01,
-      "defense_score": 75.82
+      "defense_score": 75.87
     },
     {
       "fpl_id": 332,
@@ -1416,9 +1416,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 76.03,
+      "rating": 76.02,
       "attack_score": 70.4,
-      "defense_score": 76.45
+      "defense_score": 76.44
     },
     {
       "fpl_id": 53,
@@ -1462,8 +1462,8 @@
       ],
       "pos_group": "MF",
       "rating": 76.0,
-      "attack_score": 78.5,
-      "defense_score": 64.74
+      "attack_score": 78.51,
+      "defense_score": 64.72
     },
     {
       "fpl_id": 157,
@@ -1552,7 +1552,7 @@
       ],
       "pos_group": "FW",
       "rating": 75.56,
-      "attack_score": 74.57,
+      "attack_score": 74.58,
       "defense_score": 51.56
     },
     {
@@ -1596,9 +1596,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 74.87,
+      "rating": 74.86,
       "attack_score": 66.46,
-      "defense_score": 77.14
+      "defense_score": 77.12
     },
     {
       "fpl_id": 367,
@@ -1611,7 +1611,7 @@
       "assists": 3,
       "xG": 1.98,
       "xA": 2.52,
-      "xGConceded": 11.17,
+      "xGConceded": 11.04,
       "goals_conceded": 6,
       "clean_sheets": 5,
       "saves": 0,
@@ -1641,9 +1641,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 74.37,
+      "rating": 74.45,
       "attack_score": 79.06,
-      "defense_score": 63.8
+      "defense_score": 64.11
     },
     {
       "fpl_id": 647,
@@ -1686,7 +1686,7 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 74.32,
+      "rating": 74.31,
       "attack_score": 76.1,
       "defense_score": 63.64
     },
@@ -1731,9 +1731,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 74.31,
+      "rating": 74.3,
       "attack_score": 76.79,
-      "defense_score": 73.08
+      "defense_score": 73.06
     },
     {
       "fpl_id": 502,
@@ -1746,7 +1746,7 @@
       "assists": 4,
       "xG": 0.27,
       "xA": 2.46,
-      "xGConceded": 14.42,
+      "xGConceded": 14.38,
       "goals_conceded": 13,
       "clean_sheets": 4,
       "saves": 0,
@@ -1776,9 +1776,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 74.16,
+      "rating": 74.2,
       "attack_score": 91.74,
-      "defense_score": 62.74
+      "defense_score": 62.81
     },
     {
       "fpl_id": 579,
@@ -1791,7 +1791,7 @@
       "assists": 0,
       "xG": 1.32,
       "xA": 0.44,
-      "xGConceded": 14.44,
+      "xGConceded": 14.31,
       "goals_conceded": 8,
       "clean_sheets": 7,
       "saves": 0,
@@ -1821,9 +1821,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 74.02,
+      "rating": 74.16,
       "attack_score": 59.76,
-      "defense_score": 77.76
+      "defense_score": 77.94
     },
     {
       "fpl_id": 350,
@@ -1836,7 +1836,7 @@
       "assists": 0,
       "xG": 0.0,
       "xA": 0.01,
-      "xGConceded": 20.65,
+      "xGConceded": 20.52,
       "goals_conceded": 16,
       "clean_sheets": 6,
       "saves": 47,
@@ -1866,9 +1866,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 73.88,
+      "rating": 73.78,
       "attack_score": 50.0,
-      "defense_score": 73.88
+      "defense_score": 73.78
     },
     {
       "fpl_id": 114,
@@ -1911,9 +1911,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 73.75,
+      "rating": 73.74,
       "attack_score": 82.27,
-      "defense_score": 68.5
+      "defense_score": 68.49
     },
     {
       "fpl_id": 183,
@@ -1957,8 +1957,8 @@
       ],
       "pos_group": "MF",
       "rating": 73.74,
-      "attack_score": 79.35,
-      "defense_score": 59.2
+      "attack_score": 79.36,
+      "defense_score": 59.19
     },
     {
       "fpl_id": 123,
@@ -2001,9 +2001,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 73.68,
-      "attack_score": 76.84,
-      "defense_score": 63.73
+      "rating": 73.69,
+      "attack_score": 76.86,
+      "defense_score": 63.71
     },
     {
       "fpl_id": 598,
@@ -2046,9 +2046,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 73.56,
+      "rating": 73.55,
       "attack_score": 61.24,
-      "defense_score": 76.76
+      "defense_score": 76.75
     },
     {
       "fpl_id": 96,
@@ -2091,9 +2091,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 73.53,
+      "rating": 73.52,
       "attack_score": 76.75,
-      "defense_score": 71.46
+      "defense_score": 71.44
     },
     {
       "fpl_id": 504,
@@ -2136,9 +2136,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 73.52,
+      "rating": 73.51,
       "attack_score": 58.1,
-      "defense_score": 74.92
+      "defense_score": 74.91
     },
     {
       "fpl_id": 506,
@@ -2181,9 +2181,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 73.38,
+      "rating": 73.37,
       "attack_score": 79.25,
-      "defense_score": 71.37
+      "defense_score": 71.36
     },
     {
       "fpl_id": 499,
@@ -2196,7 +2196,7 @@
       "assists": 1,
       "xG": 1.29,
       "xA": 1.19,
-      "xGConceded": 8.12,
+      "xGConceded": 8.07,
       "goals_conceded": 8,
       "clean_sheets": 3,
       "saves": 0,
@@ -2226,9 +2226,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 73.13,
+      "rating": 73.19,
       "attack_score": 87.78,
-      "defense_score": 67.38
+      "defense_score": 67.49
     },
     {
       "fpl_id": 77,
@@ -2272,53 +2272,8 @@
       ],
       "pos_group": "MF",
       "rating": 73.06,
-      "attack_score": 75.87,
+      "attack_score": 75.88,
       "defense_score": 60.89
-    },
-    {
-      "fpl_id": 515,
-      "player_name": "James Maddison",
-      "web_name": "Maddison",
-      "team_title": "Spurs",
-      "position": "M",
-      "minutes": 565,
-      "goals": 4,
-      "assists": 0,
-      "xG": 2.08,
-      "xA": 1.1,
-      "xGConceded": 6.73,
-      "goals_conceded": 7,
-      "clean_sheets": 3,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 197,
-      "yellow_cards": 2,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 49,
-      "defensive_contribution_per_90": 7.81,
-      "clearances_blocks_interceptions": 17,
-      "tackles": 13,
-      "recoveries": 19,
-      "creativity": 130.5,
-      "threat": 163.0,
-      "ict_index": 46.6,
-      "status": "a",
-      "chance_of_playing_next_round": 100,
-      "fused_xg90": 0.3313,
-      "fused_xa90": 0.1752,
-      "xg_fpl": 2.08,
-      "xa_fpl": 1.1,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 72.9,
-      "attack_score": 71.91,
-      "defense_score": 68.59
     },
     {
       "fpl_id": 31,
@@ -2361,54 +2316,54 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 72.86,
+      "rating": 72.85,
       "attack_score": 48.2,
-      "defense_score": 77.43
+      "defense_score": 77.42
     },
     {
-      "fpl_id": 566,
-      "player_name": "António João Pereira de Albuquerque Tavares da Silva",
-      "web_name": "Silva",
-      "team_title": "Bournemouth",
-      "position": "D",
-      "minutes": 1440,
-      "goals": 1,
+      "fpl_id": 515,
+      "player_name": "James Maddison",
+      "web_name": "Maddison",
+      "team_title": "Spurs",
+      "position": "M",
+      "minutes": 565,
+      "goals": 4,
       "assists": 0,
-      "xG": 2.81,
-      "xA": 0.76,
-      "xGConceded": 21.82,
-      "goals_conceded": 22,
-      "clean_sheets": 5,
+      "xG": 1.95,
+      "xA": 1.1,
+      "xGConceded": 6.68,
+      "goals_conceded": 7,
+      "clean_sheets": 3,
       "saves": 0,
       "penalties_saved": 0,
       "penalties_missed": 0,
-      "bps": 221,
-      "yellow_cards": 4,
+      "bps": 197,
+      "yellow_cards": 2,
       "red_cards": 0,
       "own_goals": 0,
-      "defensive_contribution": 173,
-      "defensive_contribution_per_90": 10.81,
-      "clearances_blocks_interceptions": 144,
-      "tackles": 29,
-      "recoveries": 60,
-      "creativity": 91.8,
-      "threat": 175.0,
-      "ict_index": 65.6,
+      "defensive_contribution": 49,
+      "defensive_contribution_per_90": 7.81,
+      "clearances_blocks_interceptions": 17,
+      "tackles": 13,
+      "recoveries": 19,
+      "creativity": 130.5,
+      "threat": 163.0,
+      "ict_index": 46.6,
       "status": "a",
-      "chance_of_playing_next_round": null,
-      "fused_xg90": 0.1756,
-      "fused_xa90": 0.0475,
-      "xg_fpl": 2.81,
-      "xa_fpl": 0.76,
+      "chance_of_playing_next_round": 100,
+      "fused_xg90": 0.3106,
+      "fused_xa90": 0.1752,
+      "xg_fpl": 1.95,
+      "xa_fpl": 1.1,
       "xg_xgstat": null,
       "xa_xgstat": null,
       "fused_sources": [
         "fpl"
       ],
-      "pos_group": "DF",
-      "rating": 72.48,
-      "attack_score": 68.99,
-      "defense_score": 74.58
+      "pos_group": "MF",
+      "rating": 72.59,
+      "attack_score": 71.35,
+      "defense_score": 68.71
     },
     {
       "fpl_id": 16,
@@ -2453,7 +2408,52 @@
       "pos_group": "MF",
       "rating": 72.47,
       "attack_score": 79.01,
-      "defense_score": 59.82
+      "defense_score": 59.79
+    },
+    {
+      "fpl_id": 566,
+      "player_name": "António João Pereira de Albuquerque Tavares da Silva",
+      "web_name": "Silva",
+      "team_title": "Bournemouth",
+      "position": "D",
+      "minutes": 1440,
+      "goals": 1,
+      "assists": 0,
+      "xG": 2.81,
+      "xA": 0.76,
+      "xGConceded": 21.82,
+      "goals_conceded": 22,
+      "clean_sheets": 5,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 221,
+      "yellow_cards": 4,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 173,
+      "defensive_contribution_per_90": 10.81,
+      "clearances_blocks_interceptions": 144,
+      "tackles": 29,
+      "recoveries": 60,
+      "creativity": 91.8,
+      "threat": 175.0,
+      "ict_index": 65.6,
+      "status": "a",
+      "chance_of_playing_next_round": null,
+      "fused_xg90": 0.1756,
+      "fused_xa90": 0.0475,
+      "xg_fpl": 2.81,
+      "xa_fpl": 0.76,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "DF",
+      "rating": 72.47,
+      "attack_score": 68.99,
+      "defense_score": 74.57
     },
     {
       "fpl_id": 429,
@@ -2498,7 +2498,7 @@
       "pos_group": "MF",
       "rating": 71.83,
       "attack_score": 78.92,
-      "defense_score": 59.09
+      "defense_score": 59.06
     },
     {
       "fpl_id": 649,
@@ -2541,9 +2541,54 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 71.67,
+      "rating": 71.66,
       "attack_score": 78.21,
-      "defense_score": 67.61
+      "defense_score": 67.6
+    },
+    {
+      "fpl_id": 362,
+      "player_name": "Jeremy Jacquet",
+      "web_name": "Jacquet",
+      "team_title": "Liverpool",
+      "position": "D",
+      "minutes": 1402,
+      "goals": 0,
+      "assists": 0,
+      "xG": 1.1,
+      "xA": 0.37,
+      "xGConceded": 19.72,
+      "goals_conceded": 16,
+      "clean_sheets": 6,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 257,
+      "yellow_cards": 3,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 147,
+      "defensive_contribution_per_90": 9.44,
+      "clearances_blocks_interceptions": 111,
+      "tackles": 36,
+      "recoveries": 58,
+      "creativity": 113.3,
+      "threat": 74.0,
+      "ict_index": 52.9,
+      "status": "a",
+      "chance_of_playing_next_round": 100,
+      "fused_xg90": 0.0706,
+      "fused_xa90": 0.0238,
+      "xg_fpl": 1.1,
+      "xa_fpl": 0.37,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "DF",
+      "rating": 71.63,
+      "attack_score": 54.46,
+      "defense_score": 75.62
     },
     {
       "fpl_id": 13,
@@ -2586,54 +2631,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 71.62,
+      "rating": 71.61,
       "attack_score": 69.52,
-      "defense_score": 77.75
-    },
-    {
-      "fpl_id": 362,
-      "player_name": "Jeremy Jacquet",
-      "web_name": "Jacquet",
-      "team_title": "Liverpool",
-      "position": "D",
-      "minutes": 1402,
-      "goals": 0,
-      "assists": 0,
-      "xG": 1.1,
-      "xA": 0.37,
-      "xGConceded": 19.85,
-      "goals_conceded": 16,
-      "clean_sheets": 6,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 257,
-      "yellow_cards": 3,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 147,
-      "defensive_contribution_per_90": 9.44,
-      "clearances_blocks_interceptions": 111,
-      "tackles": 36,
-      "recoveries": 58,
-      "creativity": 113.3,
-      "threat": 74.0,
-      "ict_index": 52.9,
-      "status": "a",
-      "chance_of_playing_next_round": 100,
-      "fused_xg90": 0.0706,
-      "fused_xa90": 0.0238,
-      "xg_fpl": 1.1,
-      "xa_fpl": 0.37,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "DF",
-      "rating": 71.51,
-      "attack_score": 54.46,
-      "defense_score": 75.46
+      "defense_score": 77.72
     },
     {
       "fpl_id": 11,
@@ -2676,9 +2676,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 71.37,
+      "rating": 71.36,
       "attack_score": 53.35,
-      "defense_score": 74.6
+      "defense_score": 74.58
     },
     {
       "fpl_id": 403,
@@ -2721,9 +2721,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 71.37,
+      "rating": 71.36,
       "attack_score": 75.42,
-      "defense_score": 63.79
+      "defense_score": 63.76
     },
     {
       "fpl_id": 70,
@@ -2767,8 +2767,8 @@
       ],
       "pos_group": "MF",
       "rating": 71.32,
-      "attack_score": 79.45,
-      "defense_score": 53.34
+      "attack_score": 79.46,
+      "defense_score": 53.32
     },
     {
       "fpl_id": 119,
@@ -2811,9 +2811,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 71.25,
+      "rating": 71.24,
       "attack_score": 71.48,
-      "defense_score": 70.02
+      "defense_score": 70.01
     },
     {
       "fpl_id": 249,
@@ -2856,8 +2856,8 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 71.14,
-      "attack_score": 72.92,
+      "rating": 71.15,
+      "attack_score": 72.93,
       "defense_score": 57.19
     },
     {
@@ -2901,9 +2901,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 70.88,
-      "attack_score": 71.01,
-      "defense_score": 74.63
+      "rating": 70.87,
+      "attack_score": 71.02,
+      "defense_score": 74.6
     },
     {
       "fpl_id": 155,
@@ -2946,9 +2946,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 70.85,
-      "attack_score": 73.98,
-      "defense_score": 62.77
+      "rating": 70.84,
+      "attack_score": 73.99,
+      "defense_score": 62.74
     },
     {
       "fpl_id": 601,
@@ -2992,8 +2992,8 @@
       ],
       "pos_group": "MF",
       "rating": 70.68,
-      "attack_score": 71.77,
-      "defense_score": 65.1
+      "attack_score": 71.78,
+      "defense_score": 65.08
     },
     {
       "fpl_id": 165,
@@ -3037,7 +3037,7 @@
       ],
       "pos_group": "FW",
       "rating": 70.64,
-      "attack_score": 70.08,
+      "attack_score": 70.09,
       "defense_score": 42.55
     },
     {
@@ -3081,9 +3081,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 70.62,
+      "rating": 70.61,
       "attack_score": 57.61,
-      "defense_score": 72.99
+      "defense_score": 72.98
     },
     {
       "fpl_id": 264,
@@ -3128,7 +3128,7 @@
       "pos_group": "MF",
       "rating": 70.6,
       "attack_score": 76.34,
-      "defense_score": 61.95
+      "defense_score": 61.92
     },
     {
       "fpl_id": 427,
@@ -3171,8 +3171,8 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 70.51,
-      "attack_score": 83.81,
+      "rating": 70.52,
+      "attack_score": 83.82,
       "defense_score": 40.89
     },
     {
@@ -3216,9 +3216,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 70.45,
+      "rating": 70.44,
       "attack_score": 74.93,
-      "defense_score": 56.19
+      "defense_score": 56.17
     },
     {
       "fpl_id": 503,
@@ -3231,7 +3231,7 @@
       "assists": 0,
       "xG": 0.76,
       "xA": 0.34,
-      "xGConceded": 13.25,
+      "xGConceded": 13.2,
       "goals_conceded": 13,
       "clean_sheets": 5,
       "saves": 0,
@@ -3261,9 +3261,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 70.33,
+      "rating": 70.37,
       "attack_score": 54.54,
-      "defense_score": 73.9
+      "defense_score": 73.96
     },
     {
       "fpl_id": 45,
@@ -3307,8 +3307,53 @@
       ],
       "pos_group": "MF",
       "rating": 70.28,
-      "attack_score": 77.9,
-      "defense_score": 56.47
+      "attack_score": 77.91,
+      "defense_score": 56.45
+    },
+    {
+      "fpl_id": 605,
+      "player_name": "Malick Yalcouyé",
+      "web_name": "Yalcouyé",
+      "team_title": "Brighton",
+      "position": "M",
+      "minutes": 322,
+      "goals": 2,
+      "assists": 0,
+      "xG": 1.46,
+      "xA": 0.62,
+      "xGConceded": 7.67,
+      "goals_conceded": 4,
+      "clean_sheets": 1,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 123,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 33,
+      "defensive_contribution_per_90": 9.22,
+      "clearances_blocks_interceptions": 12,
+      "tackles": 10,
+      "recoveries": 11,
+      "creativity": 85.7,
+      "threat": 117.0,
+      "ict_index": 34.1,
+      "status": "i",
+      "chance_of_playing_next_round": 0,
+      "fused_xg90": 0.4081,
+      "fused_xa90": 0.1733,
+      "xg_fpl": 1.46,
+      "xa_fpl": 0.62,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "MF",
+      "rating": 70.2,
+      "attack_score": 72.89,
+      "defense_score": 55.38
     },
     {
       "fpl_id": 237,
@@ -3352,53 +3397,8 @@
       ],
       "pos_group": "MF",
       "rating": 70.2,
-      "attack_score": 72.72,
-      "defense_score": 60.43
-    },
-    {
-      "fpl_id": 605,
-      "player_name": "Malick Yalcouyé",
-      "web_name": "Yalcouyé",
-      "team_title": "Brighton",
-      "position": "M",
-      "minutes": 322,
-      "goals": 2,
-      "assists": 0,
-      "xG": 1.46,
-      "xA": 0.62,
-      "xGConceded": 7.67,
-      "goals_conceded": 4,
-      "clean_sheets": 1,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 123,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 33,
-      "defensive_contribution_per_90": 9.22,
-      "clearances_blocks_interceptions": 12,
-      "tackles": 10,
-      "recoveries": 11,
-      "creativity": 85.7,
-      "threat": 117.0,
-      "ict_index": 34.1,
-      "status": "i",
-      "chance_of_playing_next_round": 0,
-      "fused_xg90": 0.4081,
-      "fused_xa90": 0.1733,
-      "xg_fpl": 1.46,
-      "xa_fpl": 0.62,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 70.19,
-      "attack_score": 72.89,
-      "defense_score": 55.38
+      "attack_score": 72.73,
+      "defense_score": 60.41
     },
     {
       "fpl_id": 343,
@@ -3443,7 +3443,7 @@
       "pos_group": "MF",
       "rating": 70.11,
       "attack_score": 69.86,
-      "defense_score": 67.86
+      "defense_score": 67.85
     },
     {
       "fpl_id": 25,
@@ -3532,53 +3532,8 @@
       ],
       "pos_group": "MF",
       "rating": 70.08,
-      "attack_score": 72.49,
-      "defense_score": 68.42
-    },
-    {
-      "fpl_id": 356,
-      "player_name": "Virgil van Dijk",
-      "web_name": "Virgil",
-      "team_title": "Liverpool",
-      "position": "D",
-      "minutes": 1260,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.75,
-      "xA": 0.52,
-      "xGConceded": 18.02,
-      "goals_conceded": 15,
-      "clean_sheets": 5,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 204,
-      "yellow_cards": 3,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 129,
-      "defensive_contribution_per_90": 9.21,
-      "clearances_blocks_interceptions": 117,
-      "tackles": 12,
-      "recoveries": 49,
-      "creativity": 101.2,
-      "threat": 122.0,
-      "ict_index": 57.0,
-      "status": "d",
-      "chance_of_playing_next_round": 25,
-      "fused_xg90": 0.0536,
-      "fused_xa90": 0.0371,
-      "xg_fpl": 0.75,
-      "xa_fpl": 0.52,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "DF",
-      "rating": 69.87,
-      "attack_score": 55.72,
-      "defense_score": 73.95
+      "attack_score": 72.5,
+      "defense_score": 68.4
     },
     {
       "fpl_id": 108,
@@ -3621,9 +3576,54 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 69.86,
-      "attack_score": 68.82,
+      "rating": 69.87,
+      "attack_score": 68.83,
       "defense_score": 57.0
+    },
+    {
+      "fpl_id": 356,
+      "player_name": "Virgil van Dijk",
+      "web_name": "Virgil",
+      "team_title": "Liverpool",
+      "position": "D",
+      "minutes": 1260,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.75,
+      "xA": 0.52,
+      "xGConceded": 18.02,
+      "goals_conceded": 15,
+      "clean_sheets": 5,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 204,
+      "yellow_cards": 3,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 129,
+      "defensive_contribution_per_90": 9.21,
+      "clearances_blocks_interceptions": 117,
+      "tackles": 12,
+      "recoveries": 49,
+      "creativity": 101.2,
+      "threat": 122.0,
+      "ict_index": 57.0,
+      "status": "d",
+      "chance_of_playing_next_round": 25,
+      "fused_xg90": 0.0536,
+      "fused_xa90": 0.0371,
+      "xg_fpl": 0.75,
+      "xa_fpl": 0.52,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "DF",
+      "rating": 69.86,
+      "attack_score": 55.72,
+      "defense_score": 73.94
     },
     {
       "fpl_id": 391,
@@ -3668,7 +3668,7 @@
       "pos_group": "DF",
       "rating": 69.79,
       "attack_score": 84.19,
-      "defense_score": 62.84
+      "defense_score": 62.83
     },
     {
       "fpl_id": 448,
@@ -3711,9 +3711,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 69.79,
+      "rating": 69.78,
       "attack_score": 54.43,
-      "defense_score": 75.15
+      "defense_score": 75.14
     },
     {
       "fpl_id": 557,
@@ -3756,9 +3756,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 69.75,
+      "rating": 69.74,
       "attack_score": 72.59,
-      "defense_score": 66.44
+      "defense_score": 66.4
     },
     {
       "fpl_id": 387,
@@ -3801,9 +3801,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 69.75,
+      "rating": 69.74,
       "attack_score": 85.5,
-      "defense_score": 64.28
+      "defense_score": 64.26
     },
     {
       "fpl_id": 261,
@@ -3846,9 +3846,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 69.49,
+      "rating": 69.48,
       "attack_score": 75.81,
-      "defense_score": 58.22
+      "defense_score": 58.21
     },
     {
       "fpl_id": 533,
@@ -3936,9 +3936,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 69.44,
+      "rating": 69.43,
       "attack_score": 51.89,
-      "defense_score": 74.89
+      "defense_score": 74.87
     },
     {
       "fpl_id": 631,
@@ -3982,7 +3982,7 @@
       ],
       "pos_group": "MF",
       "rating": 69.35,
-      "attack_score": 72.53,
+      "attack_score": 72.54,
       "defense_score": 56.41
     },
     {
@@ -4026,9 +4026,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 69.31,
+      "rating": 69.3,
       "attack_score": 59.82,
-      "defense_score": 68.9
+      "defense_score": 68.88
     },
     {
       "fpl_id": 586,
@@ -4071,9 +4071,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 69.27,
+      "rating": 69.26,
       "attack_score": 46.4,
-      "defense_score": 75.98
+      "defense_score": 75.97
     },
     {
       "fpl_id": 449,
@@ -4118,7 +4118,7 @@
       "pos_group": "DF",
       "rating": 69.22,
       "attack_score": 73.08,
-      "defense_score": 65.59
+      "defense_score": 65.58
     },
     {
       "fpl_id": 84,
@@ -4163,52 +4163,7 @@
       "pos_group": "DF",
       "rating": 68.95,
       "attack_score": 63.63,
-      "defense_score": 70.89
-    },
-    {
-      "fpl_id": 379,
-      "player_name": "Alexander Isak",
-      "web_name": "Isak",
-      "team_title": "Liverpool",
-      "position": "F",
-      "minutes": 1229,
-      "goals": 7,
-      "assists": 1,
-      "xG": 8.21,
-      "xA": 0.65,
-      "xGConceded": 15.42,
-      "goals_conceded": 10,
-      "clean_sheets": 7,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 298,
-      "yellow_cards": 1,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 33,
-      "defensive_contribution_per_90": 2.42,
-      "clearances_blocks_interceptions": 9,
-      "tackles": 4,
-      "recoveries": 20,
-      "creativity": 164.8,
-      "threat": 503.0,
-      "ict_index": 95.4,
-      "status": "a",
-      "chance_of_playing_next_round": 100,
-      "fused_xg90": 0.6012,
-      "fused_xa90": 0.0476,
-      "xg_fpl": 8.21,
-      "xa_fpl": 0.65,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "FW",
-      "rating": 68.94,
-      "attack_score": 69.54,
-      "defense_score": 49.13
+      "defense_score": 70.88
     },
     {
       "fpl_id": 328,
@@ -4251,9 +4206,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 68.9,
+      "rating": 68.89,
       "attack_score": 59.82,
-      "defense_score": 71.48
+      "defense_score": 71.47
     },
     {
       "fpl_id": 641,
@@ -4296,9 +4251,54 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 68.83,
+      "rating": 68.82,
       "attack_score": 68.06,
-      "defense_score": 70.4
+      "defense_score": 70.39
+    },
+    {
+      "fpl_id": 379,
+      "player_name": "Alexander Isak",
+      "web_name": "Isak",
+      "team_title": "Liverpool",
+      "position": "F",
+      "minutes": 1229,
+      "goals": 7,
+      "assists": 1,
+      "xG": 8.16,
+      "xA": 0.65,
+      "xGConceded": 15.29,
+      "goals_conceded": 10,
+      "clean_sheets": 7,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 295,
+      "yellow_cards": 1,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 33,
+      "defensive_contribution_per_90": 2.42,
+      "clearances_blocks_interceptions": 9,
+      "tackles": 4,
+      "recoveries": 20,
+      "creativity": 164.8,
+      "threat": 503.0,
+      "ict_index": 95.4,
+      "status": "a",
+      "chance_of_playing_next_round": 100,
+      "fused_xg90": 0.5976,
+      "fused_xa90": 0.0476,
+      "xg_fpl": 8.16,
+      "xa_fpl": 0.65,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "FW",
+      "rating": 68.81,
+      "attack_score": 69.45,
+      "defense_score": 49.13
     },
     {
       "fpl_id": 236,
@@ -4341,9 +4341,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 68.67,
-      "attack_score": 69.73,
-      "defense_score": 60.68
+      "rating": 68.66,
+      "attack_score": 69.74,
+      "defense_score": 60.67
     },
     {
       "fpl_id": 72,
@@ -4477,8 +4477,8 @@
       ],
       "pos_group": "MF",
       "rating": 68.52,
-      "attack_score": 68.33,
-      "defense_score": 63.0
+      "attack_score": 68.34,
+      "defense_score": 62.99
     },
     {
       "fpl_id": 340,
@@ -4522,7 +4522,7 @@
       ],
       "pos_group": "MF",
       "rating": 68.45,
-      "attack_score": 69.44,
+      "attack_score": 69.45,
       "defense_score": 62.9
     },
     {
@@ -4567,7 +4567,7 @@
       ],
       "pos_group": "MF",
       "rating": 68.44,
-      "attack_score": 75.66,
+      "attack_score": 75.67,
       "defense_score": 53.55
     },
     {
@@ -4611,9 +4611,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 68.33,
+      "rating": 68.32,
       "attack_score": 57.62,
-      "defense_score": 70.71
+      "defense_score": 70.7
     },
     {
       "fpl_id": 539,
@@ -4656,7 +4656,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 68.3,
+      "rating": 68.29,
       "attack_score": 62.43,
       "defense_score": 69.65
     },
@@ -4701,9 +4701,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 68.22,
+      "rating": 68.21,
       "attack_score": 54.34,
-      "defense_score": 72.39
+      "defense_score": 72.38
     },
     {
       "fpl_id": 93,
@@ -4792,7 +4792,7 @@
       ],
       "pos_group": "FW",
       "rating": 68.19,
-      "attack_score": 66.24,
+      "attack_score": 66.25,
       "defense_score": 61.28
     },
     {
@@ -4837,8 +4837,8 @@
       ],
       "pos_group": "MF",
       "rating": 68.1,
-      "attack_score": 73.2,
-      "defense_score": 54.53
+      "attack_score": 73.21,
+      "defense_score": 54.52
     },
     {
       "fpl_id": 69,
@@ -4883,7 +4883,7 @@
       "pos_group": "MF",
       "rating": 68.01,
       "attack_score": 66.54,
-      "defense_score": 70.42
+      "defense_score": 70.41
     },
     {
       "fpl_id": 512,
@@ -4896,7 +4896,7 @@
       "assists": 4,
       "xG": 1.72,
       "xA": 1.47,
-      "xGConceded": 10.16,
+      "xGConceded": 10.11,
       "goals_conceded": 10,
       "clean_sheets": 5,
       "saves": 0,
@@ -4926,9 +4926,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 67.94,
+      "rating": 67.96,
       "attack_score": 63.95,
-      "defense_score": 75.45
+      "defense_score": 75.51
     },
     {
       "fpl_id": 614,
@@ -4973,7 +4973,7 @@
       "pos_group": "DF",
       "rating": 67.9,
       "attack_score": 63.86,
-      "defense_score": 66.87
+      "defense_score": 66.86
     },
     {
       "fpl_id": 415,
@@ -5018,7 +5018,7 @@
       "pos_group": "MF",
       "rating": 67.87,
       "attack_score": 69.67,
-      "defense_score": 63.38
+      "defense_score": 63.37
     },
     {
       "fpl_id": 472,
@@ -5063,7 +5063,7 @@
       "pos_group": "DF",
       "rating": 67.87,
       "attack_score": 63.39,
-      "defense_score": 71.32
+      "defense_score": 71.3
     },
     {
       "fpl_id": 406,
@@ -5106,9 +5106,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 67.86,
+      "rating": 67.85,
       "attack_score": 64.32,
-      "defense_score": 69.88
+      "defense_score": 69.87
     },
     {
       "fpl_id": 567,
@@ -5151,9 +5151,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 67.81,
+      "rating": 67.82,
       "attack_score": 50.0,
-      "defense_score": 67.81
+      "defense_score": 67.82
     },
     {
       "fpl_id": 496,
@@ -5166,13 +5166,13 @@
       "assists": 0,
       "xG": 0.0,
       "xA": 0.0,
-      "xGConceded": 17.94,
+      "xGConceded": 17.89,
       "goals_conceded": 17,
       "clean_sheets": 6,
       "saves": 42,
       "penalties_saved": 0,
       "penalties_missed": 0,
-      "bps": 277,
+      "bps": 278,
       "yellow_cards": 0,
       "red_cards": 0,
       "own_goals": 1,
@@ -5196,9 +5196,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 67.8,
+      "rating": 67.79,
       "attack_score": 50.0,
-      "defense_score": 67.8
+      "defense_score": 67.79
     },
     {
       "fpl_id": 461,
@@ -5242,7 +5242,7 @@
       ],
       "pos_group": "MF",
       "rating": 67.67,
-      "attack_score": 66.73,
+      "attack_score": 66.74,
       "defense_score": 65.29
     },
     {
@@ -5286,9 +5286,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 67.62,
+      "rating": 67.61,
       "attack_score": 71.55,
-      "defense_score": 64.25
+      "defense_score": 64.24
     },
     {
       "fpl_id": 627,
@@ -5301,7 +5301,7 @@
       "assists": 5,
       "xG": 2.91,
       "xA": 1.88,
-      "xGConceded": 9.43,
+      "xGConceded": 9.3,
       "goals_conceded": 10,
       "clean_sheets": 5,
       "saves": 0,
@@ -5331,9 +5331,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 67.39,
-      "attack_score": 71.76,
-      "defense_score": 69.51
+      "rating": 67.47,
+      "attack_score": 71.77,
+      "defense_score": 69.76
     },
     {
       "fpl_id": 243,
@@ -5421,8 +5421,8 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 67.29,
-      "attack_score": 68.76,
+      "rating": 67.3,
+      "attack_score": 68.77,
       "defense_score": 49.39
     },
     {
@@ -5467,8 +5467,8 @@
       ],
       "pos_group": "MF",
       "rating": 67.23,
-      "attack_score": 69.59,
-      "defense_score": 58.66
+      "attack_score": 69.6,
+      "defense_score": 58.64
     },
     {
       "fpl_id": 17,
@@ -5513,7 +5513,7 @@
       "pos_group": "MF",
       "rating": 67.15,
       "attack_score": 67.82,
-      "defense_score": 67.56
+      "defense_score": 67.54
     },
     {
       "fpl_id": 650,
@@ -5556,9 +5556,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 66.94,
+      "rating": 66.93,
       "attack_score": 50.24,
-      "defense_score": 72.3
+      "defense_score": 72.29
     },
     {
       "fpl_id": 286,
@@ -5602,8 +5602,8 @@
       ],
       "pos_group": "MF",
       "rating": 66.86,
-      "attack_score": 66.65,
-      "defense_score": 63.13
+      "attack_score": 66.66,
+      "defense_score": 63.12
     },
     {
       "fpl_id": 435,
@@ -5692,8 +5692,8 @@
       ],
       "pos_group": "MF",
       "rating": 66.71,
-      "attack_score": 70.21,
-      "defense_score": 53.66
+      "attack_score": 70.22,
+      "defense_score": 53.64
     },
     {
       "fpl_id": 486,
@@ -5736,9 +5736,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 66.67,
-      "attack_score": 64.4,
-      "defense_score": 77.26
+      "rating": 66.66,
+      "attack_score": 64.41,
+      "defense_score": 77.24
     },
     {
       "fpl_id": 481,
@@ -5781,9 +5781,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 66.47,
+      "rating": 66.46,
       "attack_score": 60.24,
-      "defense_score": 76.77
+      "defense_score": 76.74
     },
     {
       "fpl_id": 329,
@@ -5828,7 +5828,7 @@
       "pos_group": "DF",
       "rating": 66.34,
       "attack_score": 57.03,
-      "defense_score": 69.03
+      "defense_score": 69.02
     },
     {
       "fpl_id": 75,
@@ -5871,9 +5871,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 66.31,
+      "rating": 66.3,
       "attack_score": 61.95,
-      "defense_score": 79.5
+      "defense_score": 79.48
     },
     {
       "fpl_id": 428,
@@ -5917,7 +5917,7 @@
       ],
       "pos_group": "MF",
       "rating": 66.3,
-      "attack_score": 71.4,
+      "attack_score": 71.41,
       "defense_score": 47.42
     },
     {
@@ -5966,6 +5966,51 @@
       "defense_score": 65.22
     },
     {
+      "fpl_id": 105,
+      "player_name": "Jaidon Anthony",
+      "web_name": "Anthony",
+      "team_title": "Brentford",
+      "position": "M",
+      "minutes": 963,
+      "goals": 2,
+      "assists": 4,
+      "xG": 3.33,
+      "xA": 1.29,
+      "xGConceded": 18.99,
+      "goals_conceded": 13,
+      "clean_sheets": 5,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 222,
+      "yellow_cards": 1,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 89,
+      "defensive_contribution_per_90": 8.32,
+      "clearances_blocks_interceptions": 24,
+      "tackles": 12,
+      "recoveries": 53,
+      "creativity": 241.2,
+      "threat": 300.0,
+      "ict_index": 76.9,
+      "status": "a",
+      "chance_of_playing_next_round": null,
+      "fused_xg90": 0.3112,
+      "fused_xa90": 0.1206,
+      "xg_fpl": 3.33,
+      "xa_fpl": 1.29,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "MF",
+      "rating": 66.24,
+      "attack_score": 70.37,
+      "defense_score": 56.81
+    },
+    {
       "fpl_id": 224,
       "player_name": "Eddie Nketiah",
       "web_name": "Nketiah",
@@ -6011,51 +6056,6 @@
       "defense_score": 68.5
     },
     {
-      "fpl_id": 105,
-      "player_name": "Jaidon Anthony",
-      "web_name": "Anthony",
-      "team_title": "Brentford",
-      "position": "M",
-      "minutes": 963,
-      "goals": 2,
-      "assists": 4,
-      "xG": 3.33,
-      "xA": 1.29,
-      "xGConceded": 18.99,
-      "goals_conceded": 13,
-      "clean_sheets": 5,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 222,
-      "yellow_cards": 1,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 89,
-      "defensive_contribution_per_90": 8.32,
-      "clearances_blocks_interceptions": 24,
-      "tackles": 12,
-      "recoveries": 53,
-      "creativity": 241.2,
-      "threat": 300.0,
-      "ict_index": 76.9,
-      "status": "a",
-      "chance_of_playing_next_round": null,
-      "fused_xg90": 0.3112,
-      "fused_xa90": 0.1206,
-      "xg_fpl": 3.33,
-      "xa_fpl": 1.29,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 66.23,
-      "attack_score": 70.37,
-      "defense_score": 56.82
-    },
-    {
       "fpl_id": 388,
       "player_name": "Marc Guéhi",
       "web_name": "Guéhi",
@@ -6096,9 +6096,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 66.22,
+      "rating": 66.21,
       "attack_score": 65.23,
-      "defense_score": 64.9
+      "defense_score": 64.88
     },
     {
       "fpl_id": 271,
@@ -6186,8 +6186,8 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 66.09,
-      "attack_score": 67.0,
+      "rating": 66.1,
+      "attack_score": 67.01,
       "defense_score": 63.69
     },
     {
@@ -6231,9 +6231,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 66.08,
+      "rating": 66.07,
       "attack_score": 49.43,
-      "defense_score": 69.97
+      "defense_score": 69.96
     },
     {
       "fpl_id": 61,
@@ -6278,7 +6278,7 @@
       "pos_group": "DF",
       "rating": 66.07,
       "attack_score": 67.07,
-      "defense_score": 65.53
+      "defense_score": 65.52
     },
     {
       "fpl_id": 9,
@@ -6366,9 +6366,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 65.93,
+      "rating": 65.92,
       "attack_score": 76.06,
-      "defense_score": 63.51
+      "defense_score": 63.49
     },
     {
       "fpl_id": 439,
@@ -6411,7 +6411,7 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 65.71,
+      "rating": 65.72,
       "attack_score": 64.11,
       "defense_score": 65.86
     },
@@ -6457,8 +6457,8 @@
       ],
       "pos_group": "MF",
       "rating": 65.71,
-      "attack_score": 73.65,
-      "defense_score": 52.16
+      "attack_score": 73.66,
+      "defense_score": 52.15
     },
     {
       "fpl_id": 482,
@@ -6503,7 +6503,7 @@
       "pos_group": "MF",
       "rating": 65.6,
       "attack_score": 64.12,
-      "defense_score": 66.12
+      "defense_score": 66.11
     },
     {
       "fpl_id": 14,
@@ -6547,8 +6547,8 @@
       ],
       "pos_group": "MF",
       "rating": 65.54,
-      "attack_score": 63.96,
-      "defense_score": 65.07
+      "attack_score": 63.97,
+      "defense_score": 65.04
     },
     {
       "fpl_id": 397,
@@ -6593,7 +6593,7 @@
       "pos_group": "MF",
       "rating": 65.42,
       "attack_score": 69.49,
-      "defense_score": 52.97
+      "defense_score": 52.95
     },
     {
       "fpl_id": 389,
@@ -6636,9 +6636,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 65.4,
+      "rating": 65.39,
       "attack_score": 63.32,
-      "defense_score": 64.13
+      "defense_score": 64.12
     },
     {
       "fpl_id": 81,
@@ -6728,7 +6728,7 @@
       "pos_group": "MF",
       "rating": 65.27,
       "attack_score": 66.39,
-      "defense_score": 60.33
+      "defense_score": 60.32
     },
     {
       "fpl_id": 640,
@@ -6772,7 +6772,7 @@
       ],
       "pos_group": "FW",
       "rating": 65.25,
-      "attack_score": 65.11,
+      "attack_score": 65.12,
       "defense_score": 71.55
     },
     {
@@ -6816,54 +6816,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 65.21,
+      "rating": 65.2,
       "attack_score": 62.31,
-      "defense_score": 67.23
-    },
-    {
-      "fpl_id": 279,
-      "player_name": "Semi Ajayi",
-      "web_name": "Ajayi",
-      "team_title": "Hull City",
-      "position": "D",
-      "minutes": 1391,
-      "goals": 1,
-      "assists": 0,
-      "xG": 1.11,
-      "xA": 0.12,
-      "xGConceded": 22.55,
-      "goals_conceded": 15,
-      "clean_sheets": 7,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 227,
-      "yellow_cards": 2,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 127,
-      "defensive_contribution_per_90": 8.22,
-      "clearances_blocks_interceptions": 94,
-      "tackles": 33,
-      "recoveries": 59,
-      "creativity": 38.2,
-      "threat": 108.0,
-      "ict_index": 41.8,
-      "status": "a",
-      "chance_of_playing_next_round": 100,
-      "fused_xg90": 0.0718,
-      "fused_xa90": 0.0078,
-      "xg_fpl": 1.11,
-      "xa_fpl": 0.12,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "DF",
-      "rating": 65.17,
-      "attack_score": 48.19,
-      "defense_score": 69.08
+      "defense_score": 67.22
     },
     {
       "fpl_id": 250,
@@ -6906,9 +6861,54 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 65.15,
+      "rating": 65.16,
       "attack_score": 50.0,
-      "defense_score": 65.15
+      "defense_score": 65.16
+    },
+    {
+      "fpl_id": 279,
+      "player_name": "Semi Ajayi",
+      "web_name": "Ajayi",
+      "team_title": "Hull City",
+      "position": "D",
+      "minutes": 1391,
+      "goals": 1,
+      "assists": 0,
+      "xG": 1.11,
+      "xA": 0.12,
+      "xGConceded": 22.55,
+      "goals_conceded": 15,
+      "clean_sheets": 7,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 227,
+      "yellow_cards": 2,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 127,
+      "defensive_contribution_per_90": 8.22,
+      "clearances_blocks_interceptions": 94,
+      "tackles": 33,
+      "recoveries": 59,
+      "creativity": 38.2,
+      "threat": 108.0,
+      "ict_index": 41.8,
+      "status": "a",
+      "chance_of_playing_next_round": 100,
+      "fused_xg90": 0.0718,
+      "fused_xa90": 0.0078,
+      "xg_fpl": 1.11,
+      "xa_fpl": 0.12,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "DF",
+      "rating": 65.16,
+      "attack_score": 48.19,
+      "defense_score": 69.07
     },
     {
       "fpl_id": 130,
@@ -6953,7 +6953,7 @@
       "pos_group": "DF",
       "rating": 65.12,
       "attack_score": 64.48,
-      "defense_score": 66.08
+      "defense_score": 66.07
     },
     {
       "fpl_id": 450,
@@ -6998,7 +6998,7 @@
       "pos_group": "DF",
       "rating": 65.12,
       "attack_score": 53.65,
-      "defense_score": 67.31
+      "defense_score": 67.3
     },
     {
       "fpl_id": 266,
@@ -7044,6 +7044,51 @@
       "rating": 65.07,
       "attack_score": 67.93,
       "defense_score": 57.56
+    },
+    {
+      "fpl_id": 358,
+      "player_name": "Milos Kerkez",
+      "web_name": "Kerkez",
+      "team_title": "Liverpool",
+      "position": "D",
+      "minutes": 1299,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.27,
+      "xA": 0.6,
+      "xGConceded": 19.39,
+      "goals_conceded": 15,
+      "clean_sheets": 5,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 227,
+      "yellow_cards": 4,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 93,
+      "defensive_contribution_per_90": 6.44,
+      "clearances_blocks_interceptions": 64,
+      "tackles": 29,
+      "recoveries": 54,
+      "creativity": 175.8,
+      "threat": 51.0,
+      "ict_index": 43.2,
+      "status": "a",
+      "chance_of_playing_next_round": null,
+      "fused_xg90": 0.0187,
+      "fused_xa90": 0.0416,
+      "xg_fpl": 0.27,
+      "xa_fpl": 0.6,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "DF",
+      "rating": 65.01,
+      "attack_score": 56.78,
+      "defense_score": 66.07
     },
     {
       "fpl_id": 621,
@@ -7132,7 +7177,7 @@
       ],
       "pos_group": "MF",
       "rating": 64.93,
-      "attack_score": 65.61,
+      "attack_score": 65.62,
       "defense_score": 59.86
     },
     {
@@ -7178,52 +7223,7 @@
       "pos_group": "MF",
       "rating": 64.9,
       "attack_score": 71.14,
-      "defense_score": 55.07
-    },
-    {
-      "fpl_id": 358,
-      "player_name": "Milos Kerkez",
-      "web_name": "Kerkez",
-      "team_title": "Liverpool",
-      "position": "D",
-      "minutes": 1299,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.27,
-      "xA": 0.6,
-      "xGConceded": 19.52,
-      "goals_conceded": 15,
-      "clean_sheets": 5,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 227,
-      "yellow_cards": 4,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 93,
-      "defensive_contribution_per_90": 6.44,
-      "clearances_blocks_interceptions": 64,
-      "tackles": 29,
-      "recoveries": 54,
-      "creativity": 175.8,
-      "threat": 51.0,
-      "ict_index": 43.2,
-      "status": "a",
-      "chance_of_playing_next_round": null,
-      "fused_xg90": 0.0187,
-      "fused_xa90": 0.0416,
-      "xg_fpl": 0.27,
-      "xa_fpl": 0.6,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "DF",
-      "rating": 64.87,
-      "attack_score": 56.78,
-      "defense_score": 65.86
+      "defense_score": 55.06
     },
     {
       "fpl_id": 87,
@@ -7268,7 +7268,7 @@
       "pos_group": "DF",
       "rating": 64.84,
       "attack_score": 57.37,
-      "defense_score": 65.87
+      "defense_score": 65.86
     },
     {
       "fpl_id": 113,
@@ -7311,7 +7311,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 64.72,
+      "rating": 64.71,
       "attack_score": 64.67,
       "defense_score": 60.76
     },
@@ -7357,8 +7357,8 @@
       ],
       "pos_group": "MF",
       "rating": 64.66,
-      "attack_score": 69.15,
-      "defense_score": 56.2
+      "attack_score": 69.16,
+      "defense_score": 56.21
     },
     {
       "fpl_id": 628,
@@ -7448,7 +7448,7 @@
       "pos_group": "MF",
       "rating": 64.54,
       "attack_score": 60.64,
-      "defense_score": 74.67
+      "defense_score": 74.65
     },
     {
       "fpl_id": 229,
@@ -7493,7 +7493,7 @@
       "pos_group": "DF",
       "rating": 64.52,
       "attack_score": 46.9,
-      "defense_score": 68.94
+      "defense_score": 68.93
     },
     {
       "fpl_id": 600,
@@ -7586,6 +7586,51 @@
       "defense_score": 60.29
     },
     {
+      "fpl_id": 547,
+      "player_name": "Romaine Mundle",
+      "web_name": "Mundle",
+      "team_title": "Sunderland",
+      "position": "M",
+      "minutes": 1,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.17,
+      "xA": 0.0,
+      "xGConceded": 0.09,
+      "goals_conceded": 0,
+      "clean_sheets": 0,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 2,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 1,
+      "defensive_contribution_per_90": 90.0,
+      "clearances_blocks_interceptions": 1,
+      "tackles": 0,
+      "recoveries": 0,
+      "creativity": 0.1,
+      "threat": 17.0,
+      "ict_index": 2.5,
+      "status": "i",
+      "chance_of_playing_next_round": 0,
+      "fused_xg90": 15.3,
+      "fused_xa90": 0.0,
+      "xg_fpl": 0.17,
+      "xa_fpl": 0.0,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "MF",
+      "rating": 64.3,
+      "attack_score": 65.07,
+      "defense_score": 62.14
+    },
+    {
       "fpl_id": 116,
       "player_name": "Lewis Dunk",
       "web_name": "Dunk",
@@ -7628,7 +7673,7 @@
       "pos_group": "DF",
       "rating": 64.29,
       "attack_score": 49.34,
-      "defense_score": 65.26
+      "defense_score": 65.25
     },
     {
       "fpl_id": 483,
@@ -7672,53 +7717,8 @@
       ],
       "pos_group": "MF",
       "rating": 64.29,
-      "attack_score": 71.57,
-      "defense_score": 54.36
-    },
-    {
-      "fpl_id": 547,
-      "player_name": "Romaine Mundle",
-      "web_name": "Mundle",
-      "team_title": "Sunderland",
-      "position": "M",
-      "minutes": 1,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.17,
-      "xA": 0.0,
-      "xGConceded": 0.09,
-      "goals_conceded": 0,
-      "clean_sheets": 0,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 2,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 1,
-      "defensive_contribution_per_90": 90.0,
-      "clearances_blocks_interceptions": 1,
-      "tackles": 0,
-      "recoveries": 0,
-      "creativity": 0.1,
-      "threat": 17.0,
-      "ict_index": 2.5,
-      "status": "i",
-      "chance_of_playing_next_round": 0,
-      "fused_xg90": 15.3,
-      "fused_xa90": 0.0,
-      "xg_fpl": 0.17,
-      "xa_fpl": 0.0,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 64.29,
-      "attack_score": 65.07,
-      "defense_score": 62.14
+      "attack_score": 71.58,
+      "defense_score": 54.35
     },
     {
       "fpl_id": 211,
@@ -7806,9 +7806,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 64.14,
+      "rating": 64.13,
       "attack_score": 68.44,
-      "defense_score": 61.01
+      "defense_score": 61.0
     },
     {
       "fpl_id": 525,
@@ -7821,7 +7821,7 @@
       "assists": 1,
       "xG": 0.38,
       "xA": 1.09,
-      "xGConceded": 9.75,
+      "xGConceded": 9.7,
       "goals_conceded": 7,
       "clean_sheets": 5,
       "saves": 0,
@@ -7851,9 +7851,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 64.11,
+      "rating": 64.13,
       "attack_score": 58.09,
-      "defense_score": 78.56
+      "defense_score": 78.64
     },
     {
       "fpl_id": 469,
@@ -7896,9 +7896,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 64.1,
+      "rating": 64.09,
       "attack_score": 76.76,
-      "defense_score": 61.0
+      "defense_score": 60.98
     },
     {
       "fpl_id": 52,
@@ -7942,8 +7942,8 @@
       ],
       "pos_group": "MF",
       "rating": 64.05,
-      "attack_score": 61.45,
-      "defense_score": 55.2
+      "attack_score": 61.46,
+      "defense_score": 55.19
     },
     {
       "fpl_id": 277,
@@ -7986,9 +7986,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 64.04,
+      "rating": 64.03,
       "attack_score": 46.0,
-      "defense_score": 71.18
+      "defense_score": 71.17
     },
     {
       "fpl_id": 390,
@@ -8031,9 +8031,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 64.01,
+      "rating": 64.0,
       "attack_score": 64.78,
-      "defense_score": 64.63
+      "defense_score": 64.61
     },
     {
       "fpl_id": 154,
@@ -8076,9 +8076,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 63.99,
+      "rating": 63.98,
       "attack_score": 70.48,
-      "defense_score": 46.93
+      "defense_score": 46.92
     },
     {
       "fpl_id": 226,
@@ -8121,9 +8121,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 63.88,
+      "rating": 63.89,
       "attack_score": 50.0,
-      "defense_score": 63.88
+      "defense_score": 63.89
     },
     {
       "fpl_id": 97,
@@ -8168,7 +8168,7 @@
       "pos_group": "MF",
       "rating": 63.87,
       "attack_score": 63.32,
-      "defense_score": 64.54
+      "defense_score": 64.53
     },
     {
       "fpl_id": 544,
@@ -8211,7 +8211,7 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 63.87,
+      "rating": 63.86,
       "attack_score": 64.45,
       "defense_score": 64.62
     },
@@ -8258,7 +8258,7 @@
       "pos_group": "MF",
       "rating": 63.84,
       "attack_score": 67.35,
-      "defense_score": 56.57
+      "defense_score": 56.56
     },
     {
       "fpl_id": 508,
@@ -8306,6 +8306,51 @@
       "defense_score": 62.7
     },
     {
+      "fpl_id": 626,
+      "player_name": "Macaulay Zepa",
+      "web_name": "Zepa",
+      "team_title": "Fulham",
+      "position": "M",
+      "minutes": 21,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.08,
+      "xA": 0.19,
+      "xGConceded": 1.55,
+      "goals_conceded": 2,
+      "clean_sheets": 0,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 11,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 0,
+      "defensive_contribution_per_90": 0.0,
+      "clearances_blocks_interceptions": 0,
+      "tackles": 0,
+      "recoveries": 0,
+      "creativity": 16.4,
+      "threat": 10.0,
+      "ict_index": 3.0,
+      "status": "a",
+      "chance_of_playing_next_round": null,
+      "fused_xg90": 0.3429,
+      "fused_xa90": 0.8143,
+      "xg_fpl": 0.08,
+      "xa_fpl": 0.19,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "MF",
+      "rating": 63.62,
+      "attack_score": 68.04,
+      "defense_score": 52.37
+    },
+    {
       "fpl_id": 303,
       "player_name": "Cédric Kipré",
       "web_name": "Kipré",
@@ -8349,51 +8394,6 @@
       "rating": 63.62,
       "attack_score": 61.13,
       "defense_score": 65.18
-    },
-    {
-      "fpl_id": 626,
-      "player_name": "Macaulay Zepa",
-      "web_name": "Zepa",
-      "team_title": "Fulham",
-      "position": "M",
-      "minutes": 21,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.08,
-      "xA": 0.19,
-      "xGConceded": 1.55,
-      "goals_conceded": 2,
-      "clean_sheets": 0,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 11,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 0,
-      "defensive_contribution_per_90": 0.0,
-      "clearances_blocks_interceptions": 0,
-      "tackles": 0,
-      "recoveries": 0,
-      "creativity": 16.4,
-      "threat": 10.0,
-      "ict_index": 3.0,
-      "status": "a",
-      "chance_of_playing_next_round": null,
-      "fused_xg90": 0.3429,
-      "fused_xa90": 0.8143,
-      "xg_fpl": 0.08,
-      "xa_fpl": 0.19,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 63.61,
-      "attack_score": 68.04,
-      "defense_score": 52.36
     },
     {
       "fpl_id": 79,
@@ -8482,7 +8482,7 @@
       ],
       "pos_group": "MF",
       "rating": 63.56,
-      "attack_score": 63.68,
+      "attack_score": 63.69,
       "defense_score": 58.31
     },
     {
@@ -8528,7 +8528,7 @@
       "pos_group": "MF",
       "rating": 63.55,
       "attack_score": 67.48,
-      "defense_score": 59.54
+      "defense_score": 59.52
     },
     {
       "fpl_id": 473,
@@ -8571,9 +8571,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 63.51,
+      "rating": 63.5,
       "attack_score": 68.35,
-      "defense_score": 63.12
+      "defense_score": 63.11
     },
     {
       "fpl_id": 245,
@@ -8618,7 +8618,7 @@
       "pos_group": "MF",
       "rating": 63.47,
       "attack_score": 64.46,
-      "defense_score": 59.08
+      "defense_score": 59.07
     },
     {
       "fpl_id": 160,
@@ -8708,7 +8708,7 @@
       "pos_group": "DF",
       "rating": 63.44,
       "attack_score": 58.02,
-      "defense_score": 66.1
+      "defense_score": 66.09
     },
     {
       "fpl_id": 534,
@@ -8753,7 +8753,7 @@
       "pos_group": "DF",
       "rating": 63.42,
       "attack_score": 77.1,
-      "defense_score": 58.12
+      "defense_score": 58.11
     },
     {
       "fpl_id": 478,
@@ -8798,7 +8798,7 @@
       "pos_group": "DF",
       "rating": 63.37,
       "attack_score": 60.14,
-      "defense_score": 64.5
+      "defense_score": 64.49
     },
     {
       "fpl_id": 321,
@@ -8891,6 +8891,51 @@
       "defense_score": 74.17
     },
     {
+      "fpl_id": 74,
+      "player_name": "David Brooks",
+      "web_name": "Brooks",
+      "team_title": "Bournemouth",
+      "position": "M",
+      "minutes": 171,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.6,
+      "xA": 0.27,
+      "xGConceded": 3.27,
+      "goals_conceded": 6,
+      "clean_sheets": 0,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 32,
+      "yellow_cards": 1,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 18,
+      "defensive_contribution_per_90": 9.47,
+      "clearances_blocks_interceptions": 6,
+      "tackles": 4,
+      "recoveries": 8,
+      "creativity": 44.8,
+      "threat": 35.0,
+      "ict_index": 11.0,
+      "status": "a",
+      "chance_of_playing_next_round": 100,
+      "fused_xg90": 0.3158,
+      "fused_xa90": 0.1421,
+      "xg_fpl": 0.6,
+      "xa_fpl": 0.27,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "MF",
+      "rating": 63.2,
+      "attack_score": 65.36,
+      "defense_score": 60.96
+    },
+    {
       "fpl_id": 594,
       "player_name": "Promise David",
       "web_name": "David",
@@ -8932,53 +8977,8 @@
       ],
       "pos_group": "FW",
       "rating": 63.2,
-      "attack_score": 64.26,
+      "attack_score": 64.27,
       "defense_score": 57.54
-    },
-    {
-      "fpl_id": 74,
-      "player_name": "David Brooks",
-      "web_name": "Brooks",
-      "team_title": "Bournemouth",
-      "position": "M",
-      "minutes": 171,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.6,
-      "xA": 0.27,
-      "xGConceded": 3.27,
-      "goals_conceded": 6,
-      "clean_sheets": 0,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 32,
-      "yellow_cards": 1,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 18,
-      "defensive_contribution_per_90": 9.47,
-      "clearances_blocks_interceptions": 6,
-      "tackles": 4,
-      "recoveries": 8,
-      "creativity": 44.8,
-      "threat": 35.0,
-      "ict_index": 11.0,
-      "status": "a",
-      "chance_of_playing_next_round": 100,
-      "fused_xg90": 0.3158,
-      "fused_xa90": 0.1421,
-      "xg_fpl": 0.6,
-      "xa_fpl": 0.27,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 63.19,
-      "attack_score": 65.36,
-      "defense_score": 60.96
     },
     {
       "fpl_id": 378,
@@ -9111,9 +9111,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 63.0,
+      "rating": 62.99,
       "attack_score": 59.06,
-      "defense_score": 62.85
+      "defense_score": 62.84
     },
     {
       "fpl_id": 595,
@@ -9201,9 +9201,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 62.99,
+      "rating": 62.98,
       "attack_score": 58.5,
-      "defense_score": 66.29
+      "defense_score": 66.26
     },
     {
       "fpl_id": 254,
@@ -9246,9 +9246,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 62.94,
+      "rating": 62.93,
       "attack_score": 68.96,
-      "defense_score": 61.68
+      "defense_score": 61.67
     },
     {
       "fpl_id": 630,
@@ -9291,9 +9291,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 62.92,
+      "rating": 62.91,
       "attack_score": 62.74,
-      "defense_score": 61.77
+      "defense_score": 61.76
     },
     {
       "fpl_id": 88,
@@ -9338,7 +9338,7 @@
       "pos_group": "DF",
       "rating": 62.89,
       "attack_score": 74.38,
-      "defense_score": 56.89
+      "defense_score": 56.88
     },
     {
       "fpl_id": 188,
@@ -9382,8 +9382,8 @@
       ],
       "pos_group": "MF",
       "rating": 62.87,
-      "attack_score": 60.96,
-      "defense_score": 63.93
+      "attack_score": 60.97,
+      "defense_score": 63.92
     },
     {
       "fpl_id": 452,
@@ -9426,9 +9426,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 62.83,
+      "rating": 62.82,
       "attack_score": 56.58,
-      "defense_score": 71.86
+      "defense_score": 71.84
     },
     {
       "fpl_id": 648,
@@ -9473,7 +9473,7 @@
       "pos_group": "MF",
       "rating": 62.82,
       "attack_score": 63.42,
-      "defense_score": 57.55
+      "defense_score": 57.56
     },
     {
       "fpl_id": 120,
@@ -9516,7 +9516,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 62.76,
+      "rating": 62.75,
       "attack_score": 57.74,
       "defense_score": 63.86
     },
@@ -9561,9 +9561,54 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 62.76,
+      "rating": 62.75,
       "attack_score": 62.52,
-      "defense_score": 64.2
+      "defense_score": 64.19
+    },
+    {
+      "fpl_id": 372,
+      "player_name": "Alexis Mac Allister",
+      "web_name": "Mac Allister",
+      "team_title": "Liverpool",
+      "position": "M",
+      "minutes": 1097,
+      "goals": 1,
+      "assists": 1,
+      "xG": 1.63,
+      "xA": 1.75,
+      "xGConceded": 15.37,
+      "goals_conceded": 11,
+      "clean_sheets": 4,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 215,
+      "yellow_cards": 5,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 141,
+      "defensive_contribution_per_90": 11.57,
+      "clearances_blocks_interceptions": 47,
+      "tackles": 29,
+      "recoveries": 65,
+      "creativity": 192.6,
+      "threat": 130.0,
+      "ict_index": 53.2,
+      "status": "a",
+      "chance_of_playing_next_round": 100,
+      "fused_xg90": 0.1337,
+      "fused_xa90": 0.1436,
+      "xg_fpl": 1.63,
+      "xa_fpl": 1.75,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "MF",
+      "rating": 62.73,
+      "attack_score": 58.04,
+      "defense_score": 77.25
     },
     {
       "fpl_id": 608,
@@ -9611,51 +9656,6 @@
       "defense_score": 61.44
     },
     {
-      "fpl_id": 372,
-      "player_name": "Alexis Mac Allister",
-      "web_name": "Mac Allister",
-      "team_title": "Liverpool",
-      "position": "M",
-      "minutes": 1097,
-      "goals": 1,
-      "assists": 1,
-      "xG": 1.63,
-      "xA": 1.75,
-      "xGConceded": 15.5,
-      "goals_conceded": 11,
-      "clean_sheets": 4,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 215,
-      "yellow_cards": 5,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 141,
-      "defensive_contribution_per_90": 11.57,
-      "clearances_blocks_interceptions": 47,
-      "tackles": 29,
-      "recoveries": 65,
-      "creativity": 192.6,
-      "threat": 130.0,
-      "ict_index": 53.2,
-      "status": "a",
-      "chance_of_playing_next_round": 100,
-      "fused_xg90": 0.1337,
-      "fused_xa90": 0.1436,
-      "xg_fpl": 1.63,
-      "xa_fpl": 1.75,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 62.66,
-      "attack_score": 58.04,
-      "defense_score": 77.06
-    },
-    {
       "fpl_id": 573,
       "player_name": "Juanlu Sánchez",
       "web_name": "Sanchez",
@@ -9698,7 +9698,7 @@
       "pos_group": "DF",
       "rating": 62.58,
       "attack_score": 60.31,
-      "defense_score": 63.38
+      "defense_score": 63.37
     },
     {
       "fpl_id": 43,
@@ -11091,9 +11091,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 62.43,
+      "rating": 62.42,
       "attack_score": 78.16,
-      "defense_score": 59.06
+      "defense_score": 59.05
     },
     {
       "fpl_id": 200,
@@ -11138,7 +11138,7 @@
       "pos_group": "DF",
       "rating": 62.4,
       "attack_score": 53.33,
-      "defense_score": 66.2
+      "defense_score": 66.19
     },
     {
       "fpl_id": 173,
@@ -11271,9 +11271,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 62.3,
+      "rating": 62.29,
       "attack_score": 68.09,
-      "defense_score": 62.09
+      "defense_score": 62.08
     },
     {
       "fpl_id": 335,
@@ -11317,8 +11317,8 @@
       ],
       "pos_group": "MF",
       "rating": 62.25,
-      "attack_score": 58.01,
-      "defense_score": 74.2
+      "attack_score": 58.02,
+      "defense_score": 74.18
     },
     {
       "fpl_id": 560,
@@ -15053,7 +15053,7 @@
       "pos_group": "MF",
       "rating": 62.15,
       "attack_score": 62.32,
-      "defense_score": 60.9
+      "defense_score": 60.88
     },
     {
       "fpl_id": 622,
@@ -15098,7 +15098,7 @@
       "pos_group": "DF",
       "rating": 62.15,
       "attack_score": 61.47,
-      "defense_score": 62.15
+      "defense_score": 62.14
     },
     {
       "fpl_id": 208,
@@ -15143,7 +15143,7 @@
       "pos_group": "MF",
       "rating": 62.05,
       "attack_score": 61.0,
-      "defense_score": 62.86
+      "defense_score": 62.85
     },
     {
       "fpl_id": 135,
@@ -15186,9 +15186,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 61.99,
+      "rating": 61.98,
       "attack_score": 61.7,
-      "defense_score": 62.08
+      "defense_score": 62.07
     },
     {
       "fpl_id": 323,
@@ -15233,7 +15233,7 @@
       "pos_group": "MF",
       "rating": 61.94,
       "attack_score": 59.35,
-      "defense_score": 65.98
+      "defense_score": 65.97
     },
     {
       "fpl_id": 42,
@@ -15277,7 +15277,7 @@
       ],
       "pos_group": "MF",
       "rating": 61.92,
-      "attack_score": 61.15,
+      "attack_score": 61.16,
       "defense_score": 65.06
     },
     {
@@ -15456,9 +15456,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 61.85,
+      "rating": 61.84,
       "attack_score": 51.6,
-      "defense_score": 64.96
+      "defense_score": 64.95
     },
     {
       "fpl_id": 591,
@@ -15502,7 +15502,7 @@
       ],
       "pos_group": "MF",
       "rating": 61.8,
-      "attack_score": 71.38,
+      "attack_score": 71.39,
       "defense_score": 44.15
     },
     {
@@ -15546,8 +15546,8 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 61.77,
-      "attack_score": 70.65,
+      "rating": 61.78,
+      "attack_score": 70.66,
       "defense_score": 48.08
     },
     {
@@ -15683,7 +15683,7 @@
       "pos_group": "MF",
       "rating": 61.72,
       "attack_score": 57.34,
-      "defense_score": 70.05
+      "defense_score": 70.03
     },
     {
       "fpl_id": 396,
@@ -15773,7 +15773,7 @@
       "pos_group": "DF",
       "rating": 61.69,
       "attack_score": 61.24,
-      "defense_score": 61.55
+      "defense_score": 61.54
     },
     {
       "fpl_id": 652,
@@ -15863,52 +15863,7 @@
       "pos_group": "MF",
       "rating": 61.47,
       "attack_score": 61.14,
-      "defense_score": 58.66
-    },
-    {
-      "fpl_id": 144,
-      "player_name": "Malo Gusto",
-      "web_name": "Gusto",
-      "team_title": "Chelsea",
-      "position": "D",
-      "minutes": 414,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.2,
-      "xA": 0.46,
-      "xGConceded": 6.17,
-      "goals_conceded": 10,
-      "clean_sheets": 0,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 49,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 28,
-      "defensive_contribution_per_90": 6.09,
-      "clearances_blocks_interceptions": 17,
-      "tackles": 11,
-      "recoveries": 21,
-      "creativity": 88.0,
-      "threat": 39.0,
-      "ict_index": 19.8,
-      "status": "a",
-      "chance_of_playing_next_round": 100,
-      "fused_xg90": 0.0435,
-      "fused_xa90": 0.1,
-      "xg_fpl": 0.2,
-      "xa_fpl": 0.46,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "DF",
-      "rating": 61.45,
-      "attack_score": 71.14,
-      "defense_score": 59.4
+      "defense_score": 58.65
     },
     {
       "fpl_id": 563,
@@ -15956,6 +15911,51 @@
       "defense_score": 71.91
     },
     {
+      "fpl_id": 144,
+      "player_name": "Malo Gusto",
+      "web_name": "Gusto",
+      "team_title": "Chelsea",
+      "position": "D",
+      "minutes": 414,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.2,
+      "xA": 0.46,
+      "xGConceded": 6.17,
+      "goals_conceded": 10,
+      "clean_sheets": 0,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 49,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 28,
+      "defensive_contribution_per_90": 6.09,
+      "clearances_blocks_interceptions": 17,
+      "tackles": 11,
+      "recoveries": 21,
+      "creativity": 88.0,
+      "threat": 39.0,
+      "ict_index": 19.8,
+      "status": "a",
+      "chance_of_playing_next_round": 100,
+      "fused_xg90": 0.0435,
+      "fused_xa90": 0.1,
+      "xg_fpl": 0.2,
+      "xa_fpl": 0.46,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "DF",
+      "rating": 61.44,
+      "attack_score": 71.14,
+      "defense_score": 59.39
+    },
+    {
       "fpl_id": 455,
       "player_name": "Sandro Tonali",
       "web_name": "Tonali",
@@ -15966,7 +15966,7 @@
       "assists": 1,
       "xG": 1.45,
       "xA": 1.97,
-      "xGConceded": 16.04,
+      "xGConceded": 15.99,
       "goals_conceded": 15,
       "clean_sheets": 5,
       "saves": 0,
@@ -15996,9 +15996,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 61.42,
+      "rating": 61.43,
       "attack_score": 57.72,
-      "defense_score": 72.85
+      "defense_score": 72.9
     },
     {
       "fpl_id": 262,
@@ -16043,7 +16043,7 @@
       "pos_group": "MF",
       "rating": 61.4,
       "attack_score": 62.97,
-      "defense_score": 57.58
+      "defense_score": 57.59
     },
     {
       "fpl_id": 147,
@@ -16088,7 +16088,7 @@
       "pos_group": "DF",
       "rating": 61.35,
       "attack_score": 58.74,
-      "defense_score": 62.74
+      "defense_score": 62.73
     },
     {
       "fpl_id": 19,
@@ -16133,7 +16133,7 @@
       "pos_group": "MF",
       "rating": 61.24,
       "attack_score": 59.27,
-      "defense_score": 64.8
+      "defense_score": 64.79
     },
     {
       "fpl_id": 395,
@@ -16176,9 +16176,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 61.23,
+      "rating": 61.22,
       "attack_score": 62.45,
-      "defense_score": 62.98
+      "defense_score": 62.97
     },
     {
       "fpl_id": 76,
@@ -19148,7 +19148,7 @@
       "pos_group": "MF",
       "rating": 61.08,
       "attack_score": 60.5,
-      "defense_score": 61.67
+      "defense_score": 61.66
     },
     {
       "fpl_id": 620,
@@ -19193,7 +19193,7 @@
       "pos_group": "DF",
       "rating": 61.02,
       "attack_score": 67.3,
-      "defense_score": 57.57
+      "defense_score": 57.58
     },
     {
       "fpl_id": 578,
@@ -19238,7 +19238,7 @@
       "pos_group": "MF",
       "rating": 61.0,
       "attack_score": 60.6,
-      "defense_score": 61.12
+      "defense_score": 61.11
     },
     {
       "fpl_id": 550,
@@ -19326,7 +19326,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 60.9,
+      "rating": 60.89,
       "attack_score": 49.29,
       "defense_score": 65.89
     },
@@ -19376,51 +19376,6 @@
       "defense_score": 60.48
     },
     {
-      "fpl_id": 471,
-      "player_name": "Nikola Milenković",
-      "web_name": "Milenković",
-      "team_title": "Nott'm Forest",
-      "position": "D",
-      "minutes": 720,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.21,
-      "xA": 0.14,
-      "xGConceded": 10.04,
-      "goals_conceded": 11,
-      "clean_sheets": 1,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 58,
-      "yellow_cards": 2,
-      "red_cards": 0,
-      "own_goals": 1,
-      "defensive_contribution": 72,
-      "defensive_contribution_per_90": 9.0,
-      "clearances_blocks_interceptions": 63,
-      "tackles": 9,
-      "recoveries": 29,
-      "creativity": 24.8,
-      "threat": 28.0,
-      "ict_index": 18.6,
-      "status": "a",
-      "chance_of_playing_next_round": 100,
-      "fused_xg90": 0.0262,
-      "fused_xa90": 0.0175,
-      "xg_fpl": 0.21,
-      "xa_fpl": 0.14,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "DF",
-      "rating": 60.87,
-      "attack_score": 49.0,
-      "defense_score": 68.12
-    },
-    {
       "fpl_id": 529,
       "player_name": "Robin Roefs",
       "web_name": "Roefs",
@@ -19461,9 +19416,54 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 60.86,
+      "rating": 60.87,
       "attack_score": 50.0,
-      "defense_score": 60.86
+      "defense_score": 60.87
+    },
+    {
+      "fpl_id": 471,
+      "player_name": "Nikola Milenković",
+      "web_name": "Milenković",
+      "team_title": "Nott'm Forest",
+      "position": "D",
+      "minutes": 720,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.21,
+      "xA": 0.14,
+      "xGConceded": 10.04,
+      "goals_conceded": 11,
+      "clean_sheets": 1,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 58,
+      "yellow_cards": 2,
+      "red_cards": 0,
+      "own_goals": 1,
+      "defensive_contribution": 72,
+      "defensive_contribution_per_90": 9.0,
+      "clearances_blocks_interceptions": 63,
+      "tackles": 9,
+      "recoveries": 29,
+      "creativity": 24.8,
+      "threat": 28.0,
+      "ict_index": 18.6,
+      "status": "a",
+      "chance_of_playing_next_round": 100,
+      "fused_xg90": 0.0262,
+      "fused_xa90": 0.0175,
+      "xg_fpl": 0.21,
+      "xa_fpl": 0.14,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "DF",
+      "rating": 60.86,
+      "attack_score": 49.0,
+      "defense_score": 68.1
     },
     {
       "fpl_id": 206,
@@ -19506,7 +19506,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 60.85,
+      "rating": 60.84,
       "attack_score": 57.6,
       "defense_score": 62.25
     },
@@ -19553,7 +19553,52 @@
       "pos_group": "DF",
       "rating": 60.84,
       "attack_score": 60.01,
-      "defense_score": 59.86
+      "defense_score": 59.85
+    },
+    {
+      "fpl_id": 490,
+      "player_name": "Chris Wood",
+      "web_name": "Wood",
+      "team_title": "Nott'm Forest",
+      "position": "F",
+      "minutes": 204,
+      "goals": 0,
+      "assists": 0,
+      "xG": 1.65,
+      "xA": 0.02,
+      "xGConceded": 2.73,
+      "goals_conceded": 3,
+      "clean_sheets": 0,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 33,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 8,
+      "defensive_contribution_per_90": 3.53,
+      "clearances_blocks_interceptions": 3,
+      "tackles": 0,
+      "recoveries": 5,
+      "creativity": 27.3,
+      "threat": 55.0,
+      "ict_index": 8.0,
+      "status": "i",
+      "chance_of_playing_next_round": 0,
+      "fused_xg90": 0.7279,
+      "fused_xa90": 0.0088,
+      "xg_fpl": 1.65,
+      "xa_fpl": 0.02,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "FW",
+      "rating": 60.84,
+      "attack_score": 61.31,
+      "defense_score": 60.51
     },
     {
       "fpl_id": 423,
@@ -19601,51 +19646,6 @@
       "defense_score": 57.4
     },
     {
-      "fpl_id": 490,
-      "player_name": "Chris Wood",
-      "web_name": "Wood",
-      "team_title": "Nott'm Forest",
-      "position": "F",
-      "minutes": 204,
-      "goals": 0,
-      "assists": 0,
-      "xG": 1.65,
-      "xA": 0.02,
-      "xGConceded": 2.73,
-      "goals_conceded": 3,
-      "clean_sheets": 0,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 33,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 8,
-      "defensive_contribution_per_90": 3.53,
-      "clearances_blocks_interceptions": 3,
-      "tackles": 0,
-      "recoveries": 5,
-      "creativity": 27.3,
-      "threat": 55.0,
-      "ict_index": 8.0,
-      "status": "i",
-      "chance_of_playing_next_round": 0,
-      "fused_xg90": 0.7279,
-      "fused_xa90": 0.0088,
-      "xg_fpl": 1.65,
-      "xa_fpl": 0.02,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "FW",
-      "rating": 60.83,
-      "attack_score": 61.31,
-      "defense_score": 60.51
-    },
-    {
       "fpl_id": 514,
       "player_name": "Mathys Tel",
       "web_name": "Tel",
@@ -19656,7 +19656,7 @@
       "assists": 0,
       "xG": 0.78,
       "xA": 0.56,
-      "xGConceded": 8.03,
+      "xGConceded": 7.99,
       "goals_conceded": 5,
       "clean_sheets": 3,
       "saves": 0,
@@ -19686,9 +19686,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 60.74,
+      "rating": 60.77,
       "attack_score": 61.0,
-      "defense_score": 59.69
+      "defense_score": 59.8
     },
     {
       "fpl_id": 552,
@@ -19731,7 +19731,7 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 60.73,
+      "rating": 60.74,
       "attack_score": 60.95,
       "defense_score": 54.35
     },
@@ -19776,54 +19776,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 60.7,
-      "attack_score": 63.29,
+      "rating": 60.71,
+      "attack_score": 63.3,
       "defense_score": 51.56
-    },
-    {
-      "fpl_id": 268,
-      "player_name": "Josh King",
-      "web_name": "King",
-      "team_title": "Fulham",
-      "position": "M",
-      "minutes": 1063,
-      "goals": 2,
-      "assists": 2,
-      "xG": 2.38,
-      "xA": 1.39,
-      "xGConceded": 16.15,
-      "goals_conceded": 12,
-      "clean_sheets": 6,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 224,
-      "yellow_cards": 3,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 62,
-      "defensive_contribution_per_90": 5.25,
-      "clearances_blocks_interceptions": 13,
-      "tackles": 18,
-      "recoveries": 31,
-      "creativity": 201.4,
-      "threat": 320.0,
-      "ict_index": 70.9,
-      "status": "i",
-      "chance_of_playing_next_round": 0,
-      "fused_xg90": 0.2015,
-      "fused_xa90": 0.1177,
-      "xg_fpl": 2.38,
-      "xa_fpl": 1.39,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 60.65,
-      "attack_score": 63.56,
-      "defense_score": 54.97
     },
     {
       "fpl_id": 248,
@@ -19871,6 +19826,51 @@
       "defense_score": 61.44
     },
     {
+      "fpl_id": 268,
+      "player_name": "Josh King",
+      "web_name": "King",
+      "team_title": "Fulham",
+      "position": "M",
+      "minutes": 1063,
+      "goals": 2,
+      "assists": 2,
+      "xG": 2.38,
+      "xA": 1.39,
+      "xGConceded": 16.15,
+      "goals_conceded": 12,
+      "clean_sheets": 6,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 224,
+      "yellow_cards": 3,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 62,
+      "defensive_contribution_per_90": 5.25,
+      "clearances_blocks_interceptions": 13,
+      "tackles": 18,
+      "recoveries": 31,
+      "creativity": 201.4,
+      "threat": 320.0,
+      "ict_index": 70.9,
+      "status": "i",
+      "chance_of_playing_next_round": 0,
+      "fused_xg90": 0.2015,
+      "fused_xa90": 0.1177,
+      "xg_fpl": 2.38,
+      "xa_fpl": 1.39,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "MF",
+      "rating": 60.64,
+      "attack_score": 63.57,
+      "defense_score": 54.95
+    },
+    {
       "fpl_id": 190,
       "player_name": "Loum Tchaouna",
       "web_name": "Tchaouna",
@@ -19913,7 +19913,7 @@
       "pos_group": "MF",
       "rating": 60.46,
       "attack_score": 60.48,
-      "defense_score": 62.6
+      "defense_score": 62.59
     },
     {
       "fpl_id": 344,
@@ -19958,7 +19958,7 @@
       "pos_group": "MF",
       "rating": 60.44,
       "attack_score": 60.92,
-      "defense_score": 56.94
+      "defense_score": 56.95
     },
     {
       "fpl_id": 164,
@@ -20001,7 +20001,7 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 60.34,
+      "rating": 60.33,
       "attack_score": 57.11,
       "defense_score": 62.67
     },
@@ -20046,9 +20046,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 60.29,
+      "rating": 60.28,
       "attack_score": 59.35,
-      "defense_score": 63.73
+      "defense_score": 63.7
     },
     {
       "fpl_id": 645,
@@ -20093,7 +20093,7 @@
       "pos_group": "MF",
       "rating": 60.27,
       "attack_score": 60.69,
-      "defense_score": 57.06
+      "defense_score": 57.07
     },
     {
       "fpl_id": 310,
@@ -20137,8 +20137,8 @@
       ],
       "pos_group": "MF",
       "rating": 60.25,
-      "attack_score": 57.46,
-      "defense_score": 61.47
+      "attack_score": 57.45,
+      "defense_score": 61.48
     },
     {
       "fpl_id": 152,
@@ -20228,7 +20228,7 @@
       "pos_group": "MF",
       "rating": 60.04,
       "attack_score": 54.18,
-      "defense_score": 76.04
+      "defense_score": 76.02
     },
     {
       "fpl_id": 618,
@@ -20361,9 +20361,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 59.99,
+      "rating": 59.98,
       "attack_score": 50.63,
-      "defense_score": 63.79
+      "defense_score": 63.78
     },
     {
       "fpl_id": 2,
@@ -20541,9 +20541,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 59.78,
-      "attack_score": 58.99,
-      "defense_score": 58.07
+      "rating": 59.77,
+      "attack_score": 59.0,
+      "defense_score": 58.05
     },
     {
       "fpl_id": 212,
@@ -20588,7 +20588,7 @@
       "pos_group": "MF",
       "rating": 59.7,
       "attack_score": 62.11,
-      "defense_score": 50.33
+      "defense_score": 50.35
     },
     {
       "fpl_id": 536,
@@ -20631,9 +20631,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 59.6,
+      "rating": 59.59,
       "attack_score": 48.93,
-      "defense_score": 63.35
+      "defense_score": 63.34
     },
     {
       "fpl_id": 26,
@@ -20723,7 +20723,7 @@
       "pos_group": "MF",
       "rating": 59.57,
       "attack_score": 61.03,
-      "defense_score": 55.71
+      "defense_score": 55.72
     },
     {
       "fpl_id": 3,
@@ -23107,8 +23107,8 @@
       ],
       "pos_group": "MF",
       "rating": 59.39,
-      "attack_score": 61.9,
-      "defense_score": 50.44
+      "attack_score": 61.91,
+      "defense_score": 50.43
     },
     {
       "fpl_id": 151,
@@ -23151,54 +23151,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 59.35,
+      "rating": 59.34,
       "attack_score": 48.02,
-      "defense_score": 61.6
-    },
-    {
-      "fpl_id": 642,
-      "player_name": "Sorba Thomas",
-      "web_name": "Thomas",
-      "team_title": "Hull City",
-      "position": "M",
-      "minutes": 665,
-      "goals": 1,
-      "assists": 1,
-      "xG": 0.79,
-      "xA": 0.89,
-      "xGConceded": 8.78,
-      "goals_conceded": 8,
-      "clean_sheets": 3,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 123,
-      "yellow_cards": 2,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 47,
-      "defensive_contribution_per_90": 6.36,
-      "clearances_blocks_interceptions": 5,
-      "tackles": 7,
-      "recoveries": 35,
-      "creativity": 153.6,
-      "threat": 112.0,
-      "ict_index": 36.4,
-      "status": "a",
-      "chance_of_playing_next_round": null,
-      "fused_xg90": 0.1069,
-      "fused_xa90": 0.1205,
-      "xg_fpl": 0.79,
-      "xa_fpl": 0.89,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 59.3,
-      "attack_score": 59.15,
-      "defense_score": 62.75
+      "defense_score": 61.59
     },
     {
       "fpl_id": 559,
@@ -23243,7 +23198,52 @@
       "pos_group": "MF",
       "rating": 59.3,
       "attack_score": 57.04,
-      "defense_score": 59.13
+      "defense_score": 59.14
+    },
+    {
+      "fpl_id": 642,
+      "player_name": "Sorba Thomas",
+      "web_name": "Thomas",
+      "team_title": "Hull City",
+      "position": "M",
+      "minutes": 665,
+      "goals": 1,
+      "assists": 1,
+      "xG": 0.79,
+      "xA": 0.89,
+      "xGConceded": 8.78,
+      "goals_conceded": 8,
+      "clean_sheets": 3,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 123,
+      "yellow_cards": 2,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 47,
+      "defensive_contribution_per_90": 6.36,
+      "clearances_blocks_interceptions": 5,
+      "tackles": 7,
+      "recoveries": 35,
+      "creativity": 153.6,
+      "threat": 112.0,
+      "ict_index": 36.4,
+      "status": "a",
+      "chance_of_playing_next_round": null,
+      "fused_xg90": 0.1069,
+      "fused_xa90": 0.1205,
+      "xg_fpl": 0.79,
+      "xa_fpl": 0.89,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "MF",
+      "rating": 59.29,
+      "attack_score": 59.15,
+      "defense_score": 62.72
     },
     {
       "fpl_id": 7,
@@ -23286,9 +23286,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 59.26,
+      "rating": 59.24,
       "attack_score": 53.89,
-      "defense_score": 73.76
+      "defense_score": 73.73
     },
     {
       "fpl_id": 85,
@@ -23378,7 +23378,7 @@
       "pos_group": "MF",
       "rating": 59.17,
       "attack_score": 61.91,
-      "defense_score": 52.41
+      "defense_score": 52.4
     },
     {
       "fpl_id": 634,
@@ -23421,7 +23421,7 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 59.16,
+      "rating": 59.17,
       "attack_score": 56.66,
       "defense_score": 63.84
     },
@@ -23466,7 +23466,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 59.13,
+      "rating": 59.12,
       "attack_score": 65.92,
       "defense_score": 57.04
     },
@@ -23513,7 +23513,7 @@
       "pos_group": "DF",
       "rating": 59.08,
       "attack_score": 55.46,
-      "defense_score": 60.11
+      "defense_score": 60.1
     },
     {
       "fpl_id": 347,
@@ -23693,7 +23693,7 @@
       "pos_group": "MF",
       "rating": 59.06,
       "attack_score": 52.92,
-      "defense_score": 75.34
+      "defense_score": 75.33
     },
     {
       "fpl_id": 656,
@@ -23828,7 +23828,7 @@
       "pos_group": "MF",
       "rating": 58.88,
       "attack_score": 63.29,
-      "defense_score": 49.16
+      "defense_score": 49.18
     },
     {
       "fpl_id": 32,
@@ -23873,7 +23873,7 @@
       "pos_group": "DF",
       "rating": 58.83,
       "attack_score": 63.05,
-      "defense_score": 58.93
+      "defense_score": 58.92
     },
     {
       "fpl_id": 487,
@@ -23963,7 +23963,7 @@
       "pos_group": "MF",
       "rating": 58.76,
       "attack_score": 61.89,
-      "defense_score": 61.12
+      "defense_score": 61.09
     },
     {
       "fpl_id": 574,
@@ -24053,7 +24053,7 @@
       "pos_group": "MF",
       "rating": 58.46,
       "attack_score": 52.21,
-      "defense_score": 67.88
+      "defense_score": 67.89
     },
     {
       "fpl_id": 431,
@@ -24096,9 +24096,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 58.42,
+      "rating": 58.43,
       "attack_score": 64.27,
-      "defense_score": 49.02
+      "defense_score": 49.03
     },
     {
       "fpl_id": 295,
@@ -24141,8 +24141,8 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 58.41,
-      "attack_score": 57.33,
+      "rating": 58.42,
+      "attack_score": 57.34,
       "defense_score": 57.94
     },
     {
@@ -24188,7 +24188,7 @@
       "pos_group": "DF",
       "rating": 58.39,
       "attack_score": 49.11,
-      "defense_score": 63.18
+      "defense_score": 63.17
     },
     {
       "fpl_id": 446,
@@ -24231,9 +24231,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 58.33,
+      "rating": 58.34,
       "attack_score": 57.86,
-      "defense_score": 58.42
+      "defense_score": 58.43
     },
     {
       "fpl_id": 269,
@@ -24323,7 +24323,7 @@
       "pos_group": "DF",
       "rating": 58.28,
       "attack_score": 52.53,
-      "defense_score": 61.33
+      "defense_score": 61.32
     },
     {
       "fpl_id": 222,
@@ -24366,7 +24366,7 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 58.21,
+      "rating": 58.22,
       "attack_score": 57.04,
       "defense_score": 62.18
     },
@@ -24456,9 +24456,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 58.17,
+      "rating": 58.16,
       "attack_score": 49.92,
-      "defense_score": 61.34
+      "defense_score": 61.33
     },
     {
       "fpl_id": 523,
@@ -24501,9 +24501,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 58.13,
+      "rating": 58.14,
       "attack_score": 62.95,
-      "defense_score": 48.32
+      "defense_score": 48.33
     },
     {
       "fpl_id": 159,
@@ -24546,9 +24546,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 58.1,
+      "rating": 58.09,
       "attack_score": 48.65,
-      "defense_score": 75.86
+      "defense_score": 75.84
     },
     {
       "fpl_id": 145,
@@ -24681,9 +24681,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 57.94,
+      "rating": 57.93,
       "attack_score": 57.6,
-      "defense_score": 58.09
+      "defense_score": 58.07
     },
     {
       "fpl_id": 570,
@@ -24726,8 +24726,8 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 57.86,
-      "attack_score": 57.78,
+      "rating": 57.87,
+      "attack_score": 57.79,
       "defense_score": 55.29
     },
     {
@@ -24819,6 +24819,51 @@
       "rating": 57.62,
       "attack_score": 58.63,
       "defense_score": 51.8
+    },
+    {
+      "fpl_id": 375,
+      "player_name": "Trey Nyoni",
+      "web_name": "Nyoni",
+      "team_title": "Liverpool",
+      "position": "M",
+      "minutes": 540,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.31,
+      "xA": 0.46,
+      "xGConceded": 10.17,
+      "goals_conceded": 9,
+      "clean_sheets": 1,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 102,
+      "yellow_cards": 2,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 89,
+      "defensive_contribution_per_90": 14.83,
+      "clearances_blocks_interceptions": 31,
+      "tackles": 17,
+      "recoveries": 41,
+      "creativity": 81.3,
+      "threat": 33.0,
+      "ict_index": 21.0,
+      "status": "a",
+      "chance_of_playing_next_round": null,
+      "fused_xg90": 0.0517,
+      "fused_xa90": 0.0767,
+      "xg_fpl": 0.31,
+      "xa_fpl": 0.46,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "MF",
+      "rating": 57.56,
+      "attack_score": 50.54,
+      "defense_score": 74.92
     },
     {
       "fpl_id": 493,
@@ -24953,7 +24998,7 @@
       "pos_group": "MF",
       "rating": 57.51,
       "attack_score": 58.27,
-      "defense_score": 54.84
+      "defense_score": 54.83
     },
     {
       "fpl_id": 491,
@@ -25001,51 +25046,6 @@
       "defense_score": 78.8
     },
     {
-      "fpl_id": 375,
-      "player_name": "Trey Nyoni",
-      "web_name": "Nyoni",
-      "team_title": "Liverpool",
-      "position": "M",
-      "minutes": 540,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.31,
-      "xA": 0.46,
-      "xGConceded": 10.3,
-      "goals_conceded": 9,
-      "clean_sheets": 1,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 102,
-      "yellow_cards": 2,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 89,
-      "defensive_contribution_per_90": 14.83,
-      "clearances_blocks_interceptions": 31,
-      "tackles": 17,
-      "recoveries": 41,
-      "creativity": 81.3,
-      "threat": 33.0,
-      "ict_index": 21.0,
-      "status": "a",
-      "chance_of_playing_next_round": null,
-      "fused_xg90": 0.0517,
-      "fused_xa90": 0.0767,
-      "xg_fpl": 0.31,
-      "xa_fpl": 0.46,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 57.45,
-      "attack_score": 50.54,
-      "defense_score": 74.57
-    },
-    {
       "fpl_id": 371,
       "player_name": "Ryan Gravenberch",
       "web_name": "Gravenberch",
@@ -25088,7 +25088,7 @@
       "pos_group": "MF",
       "rating": 57.36,
       "attack_score": 52.47,
-      "defense_score": 71.4
+      "defense_score": 71.38
     },
     {
       "fpl_id": 467,
@@ -25131,9 +25131,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 57.3,
+      "rating": 57.31,
       "attack_score": 50.0,
-      "defense_score": 57.3
+      "defense_score": 57.31
     },
     {
       "fpl_id": 384,
@@ -25311,7 +25311,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 56.85,
+      "rating": 56.84,
       "attack_score": 67.99,
       "defense_score": 54.55
     },
@@ -25356,8 +25356,8 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 56.71,
-      "attack_score": 57.79,
+      "rating": 56.72,
+      "attack_score": 57.8,
       "defense_score": 54.23
     },
     {
@@ -25402,8 +25402,8 @@
       ],
       "pos_group": "MF",
       "rating": 56.68,
-      "attack_score": 60.19,
-      "defense_score": 50.12
+      "attack_score": 60.2,
+      "defense_score": 50.11
     },
     {
       "fpl_id": 140,
@@ -25446,9 +25446,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 56.66,
+      "rating": 56.65,
       "attack_score": 50.0,
-      "defense_score": 56.66
+      "defense_score": 56.65
     },
     {
       "fpl_id": 240,
@@ -25492,8 +25492,8 @@
       ],
       "pos_group": "MF",
       "rating": 56.45,
-      "attack_score": 49.57,
-      "defense_score": 69.83
+      "attack_score": 49.58,
+      "defense_score": 69.81
     },
     {
       "fpl_id": 633,
@@ -25538,7 +25538,7 @@
       "pos_group": "DF",
       "rating": 56.39,
       "attack_score": 55.1,
-      "defense_score": 57.33
+      "defense_score": 57.32
     },
     {
       "fpl_id": 56,
@@ -25582,7 +25582,7 @@
       ],
       "pos_group": "FW",
       "rating": 56.36,
-      "attack_score": 55.19,
+      "attack_score": 55.18,
       "defense_score": 59.76
     },
     {
@@ -25626,9 +25626,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 56.18,
+      "rating": 56.17,
       "attack_score": 55.37,
-      "defense_score": 60.26
+      "defense_score": 60.25
     },
     {
       "fpl_id": 345,
@@ -25671,9 +25671,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 56.17,
+      "rating": 56.16,
       "attack_score": 45.67,
-      "defense_score": 82.16
+      "defense_score": 82.14
     },
     {
       "fpl_id": 580,
@@ -25718,7 +25718,7 @@
       "pos_group": "MF",
       "rating": 56.1,
       "attack_score": 52.33,
-      "defense_score": 67.12
+      "defense_score": 67.11
     },
     {
       "fpl_id": 527,
@@ -25808,7 +25808,7 @@
       "pos_group": "MF",
       "rating": 55.94,
       "attack_score": 58.18,
-      "defense_score": 51.37
+      "defense_score": 51.38
     },
     {
       "fpl_id": 526,
@@ -25819,9 +25819,9 @@
       "minutes": 908,
       "goals": 2,
       "assists": 1,
-      "xG": 4.4,
+      "xG": 4.39,
       "xA": 0.37,
-      "xGConceded": 11.21,
+      "xGConceded": 11.16,
       "goals_conceded": 9,
       "clean_sheets": 4,
       "saves": 0,
@@ -25841,9 +25841,9 @@
       "ict_index": 61.1,
       "status": "a",
       "chance_of_playing_next_round": null,
-      "fused_xg90": 0.4361,
+      "fused_xg90": 0.4351,
       "fused_xa90": 0.0367,
-      "xg_fpl": 4.4,
+      "xg_fpl": 4.39,
       "xa_fpl": 0.37,
       "xg_xgstat": null,
       "xa_xgstat": null,
@@ -25851,8 +25851,8 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 55.94,
-      "attack_score": 56.93,
+      "rating": 55.92,
+      "attack_score": 56.91,
       "defense_score": 74.36
     },
     {
@@ -25898,7 +25898,7 @@
       "pos_group": "MF",
       "rating": 55.84,
       "attack_score": 47.23,
-      "defense_score": 75.79
+      "defense_score": 75.78
     },
     {
       "fpl_id": 257,
@@ -25941,7 +25941,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 55.84,
+      "rating": 55.83,
       "attack_score": 45.31,
       "defense_score": 58.52
     },
@@ -25988,7 +25988,7 @@
       "pos_group": "MF",
       "rating": 55.8,
       "attack_score": 59.26,
-      "defense_score": 53.79
+      "defense_score": 53.78
     },
     {
       "fpl_id": 655,
@@ -26168,7 +26168,7 @@
       "pos_group": "MF",
       "rating": 55.37,
       "attack_score": 47.69,
-      "defense_score": 75.55
+      "defense_score": 75.54
     },
     {
       "fpl_id": 458,
@@ -26213,7 +26213,7 @@
       "pos_group": "MF",
       "rating": 55.32,
       "attack_score": 50.58,
-      "defense_score": 65.71
+      "defense_score": 65.7
     },
     {
       "fpl_id": 571,
@@ -26303,7 +26303,7 @@
       "pos_group": "MF",
       "rating": 55.24,
       "attack_score": 51.68,
-      "defense_score": 64.62
+      "defense_score": 64.61
     },
     {
       "fpl_id": 280,
@@ -26346,9 +26346,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 55.23,
+      "rating": 55.22,
       "attack_score": 48.19,
-      "defense_score": 56.05
+      "defense_score": 56.04
     },
     {
       "fpl_id": 643,
@@ -26391,9 +26391,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 55.2,
+      "rating": 55.21,
       "attack_score": 63.04,
-      "defense_score": 50.47
+      "defense_score": 50.48
     },
     {
       "fpl_id": 558,
@@ -26438,7 +26438,7 @@
       "pos_group": "MF",
       "rating": 55.15,
       "attack_score": 46.19,
-      "defense_score": 77.54
+      "defense_score": 77.52
     },
     {
       "fpl_id": 185,
@@ -26482,8 +26482,8 @@
       ],
       "pos_group": "MF",
       "rating": 55.01,
-      "attack_score": 51.89,
-      "defense_score": 60.31
+      "attack_score": 51.9,
+      "defense_score": 60.3
     },
     {
       "fpl_id": 149,
@@ -26528,7 +26528,7 @@
       "pos_group": "DF",
       "rating": 55.0,
       "attack_score": 58.77,
-      "defense_score": 54.17
+      "defense_score": 54.16
     },
     {
       "fpl_id": 489,
@@ -26576,51 +26576,6 @@
       "defense_score": 57.66
     },
     {
-      "fpl_id": 516,
-      "player_name": "Rodrigo Bentancur",
-      "web_name": "Bentancur",
-      "team_title": "Spurs",
-      "position": "M",
-      "minutes": 676,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.6,
-      "xA": 0.25,
-      "xGConceded": 9.48,
-      "goals_conceded": 11,
-      "clean_sheets": 3,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 114,
-      "yellow_cards": 2,
-      "red_cards": 1,
-      "own_goals": 0,
-      "defensive_contribution": 104,
-      "defensive_contribution_per_90": 13.85,
-      "clearances_blocks_interceptions": 36,
-      "tackles": 22,
-      "recoveries": 46,
-      "creativity": 87.1,
-      "threat": 70.0,
-      "ict_index": 29.3,
-      "status": "a",
-      "chance_of_playing_next_round": 100,
-      "fused_xg90": 0.0799,
-      "fused_xa90": 0.0333,
-      "xg_fpl": 0.6,
-      "xa_fpl": 0.25,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "MF",
-      "rating": 54.86,
-      "attack_score": 47.65,
-      "defense_score": 77.35
-    },
-    {
       "fpl_id": 194,
       "player_name": "Brandon Thomas-Asante",
       "web_name": "Thomas-Asante",
@@ -26661,9 +26616,54 @@
         "fpl"
       ],
       "pos_group": "FW",
-      "rating": 54.84,
+      "rating": 54.85,
       "attack_score": 53.58,
       "defense_score": 77.87
+    },
+    {
+      "fpl_id": 516,
+      "player_name": "Rodrigo Bentancur",
+      "web_name": "Bentancur",
+      "team_title": "Spurs",
+      "position": "M",
+      "minutes": 676,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.6,
+      "xA": 0.25,
+      "xGConceded": 9.48,
+      "goals_conceded": 11,
+      "clean_sheets": 3,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 114,
+      "yellow_cards": 2,
+      "red_cards": 1,
+      "own_goals": 0,
+      "defensive_contribution": 104,
+      "defensive_contribution_per_90": 13.85,
+      "clearances_blocks_interceptions": 36,
+      "tackles": 22,
+      "recoveries": 46,
+      "creativity": 87.1,
+      "threat": 70.0,
+      "ict_index": 29.3,
+      "status": "a",
+      "chance_of_playing_next_round": 100,
+      "fused_xg90": 0.0799,
+      "fused_xa90": 0.0333,
+      "xg_fpl": 0.6,
+      "xa_fpl": 0.25,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "MF",
+      "rating": 54.85,
+      "attack_score": 47.65,
+      "defense_score": 77.33
     },
     {
       "fpl_id": 207,
@@ -26751,9 +26751,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 54.6,
+      "rating": 54.59,
       "attack_score": 47.74,
-      "defense_score": 70.73
+      "defense_score": 70.71
     },
     {
       "fpl_id": 161,
@@ -26841,7 +26841,7 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 54.53,
+      "rating": 54.54,
       "attack_score": 58.25,
       "defense_score": 52.65
     },
@@ -26886,9 +26886,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 54.5,
+      "rating": 54.51,
       "attack_score": 58.13,
-      "defense_score": 47.08
+      "defense_score": 47.1
     },
     {
       "fpl_id": 338,
@@ -26931,9 +26931,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 54.5,
+      "rating": 54.49,
       "attack_score": 45.37,
-      "defense_score": 80.6
+      "defense_score": 80.57
     },
     {
       "fpl_id": 462,
@@ -26978,7 +26978,7 @@
       "pos_group": "MF",
       "rating": 54.37,
       "attack_score": 50.31,
-      "defense_score": 62.66
+      "defense_score": 62.65
     },
     {
       "fpl_id": 91,
@@ -27066,9 +27066,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 54.13,
+      "rating": 54.14,
       "attack_score": 56.73,
-      "defense_score": 46.69
+      "defense_score": 46.7
     },
     {
       "fpl_id": 405,
@@ -27112,8 +27112,8 @@
       ],
       "pos_group": "MF",
       "rating": 54.01,
-      "attack_score": 49.94,
-      "defense_score": 67.72
+      "attack_score": 49.93,
+      "defense_score": 67.7
     },
     {
       "fpl_id": 337,
@@ -27158,7 +27158,7 @@
       "pos_group": "MF",
       "rating": 53.98,
       "attack_score": 49.0,
-      "defense_score": 59.36
+      "defense_score": 59.35
     },
     {
       "fpl_id": 644,
@@ -27246,9 +27246,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 53.78,
+      "rating": 53.77,
       "attack_score": 50.42,
-      "defense_score": 65.16
+      "defense_score": 65.14
     },
     {
       "fpl_id": 34,
@@ -27338,7 +27338,7 @@
       "pos_group": "MF",
       "rating": 53.72,
       "attack_score": 49.54,
-      "defense_score": 61.5
+      "defense_score": 61.51
     },
     {
       "fpl_id": 318,
@@ -27383,7 +27383,7 @@
       "pos_group": "MF",
       "rating": 53.56,
       "attack_score": 51.88,
-      "defense_score": 56.32
+      "defense_score": 56.31
     },
     {
       "fpl_id": 616,
@@ -27426,9 +27426,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 53.41,
+      "rating": 53.4,
       "attack_score": 48.88,
-      "defense_score": 61.46
+      "defense_score": 61.45
     },
     {
       "fpl_id": 54,
@@ -27473,7 +27473,7 @@
       "pos_group": "MF",
       "rating": 53.28,
       "attack_score": 48.98,
-      "defense_score": 61.48
+      "defense_score": 61.47
     },
     {
       "fpl_id": 265,
@@ -27518,7 +27518,7 @@
       "pos_group": "MF",
       "rating": 53.27,
       "attack_score": 49.5,
-      "defense_score": 61.37
+      "defense_score": 61.36
     },
     {
       "fpl_id": 231,
@@ -27561,7 +27561,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 53.19,
+      "rating": 53.2,
       "attack_score": 51.66,
       "defense_score": 54.3
     },
@@ -27652,8 +27652,8 @@
       ],
       "pos_group": "MF",
       "rating": 52.96,
-      "attack_score": 52.06,
-      "defense_score": 61.1
+      "attack_score": 52.07,
+      "defense_score": 61.08
     },
     {
       "fpl_id": 668,
@@ -27696,9 +27696,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 52.88,
+      "rating": 52.89,
       "attack_score": 55.46,
-      "defense_score": 46.61
+      "defense_score": 46.62
     },
     {
       "fpl_id": 416,
@@ -27741,9 +27741,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 52.87,
+      "rating": 52.88,
       "attack_score": 59.0,
-      "defense_score": 51.61
+      "defense_score": 51.62
     },
     {
       "fpl_id": 244,
@@ -27786,9 +27786,54 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 52.74,
+      "rating": 52.73,
       "attack_score": 48.9,
-      "defense_score": 64.36
+      "defense_score": 64.35
+    },
+    {
+      "fpl_id": 300,
+      "player_name": "Christian Walton",
+      "web_name": "Walton",
+      "team_title": "Ipswich Town",
+      "position": "GK",
+      "minutes": 990,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.0,
+      "xA": 0.04,
+      "xGConceded": 21.95,
+      "goals_conceded": 21,
+      "clean_sheets": 0,
+      "saves": 37,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 120,
+      "yellow_cards": 2,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 0,
+      "defensive_contribution_per_90": 0.0,
+      "clearances_blocks_interceptions": 16,
+      "tackles": 0,
+      "recoveries": 108,
+      "creativity": 20.0,
+      "threat": 0.0,
+      "ict_index": 30.5,
+      "status": "a",
+      "chance_of_playing_next_round": null,
+      "fused_xg90": 0.0,
+      "fused_xa90": 0.0036,
+      "xg_fpl": 0.0,
+      "xa_fpl": 0.04,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "GK",
+      "rating": 52.61,
+      "attack_score": 50.0,
+      "defense_score": 52.61
     },
     {
       "fpl_id": 639,
@@ -27833,52 +27878,7 @@
       "pos_group": "MF",
       "rating": 52.6,
       "attack_score": 46.64,
-      "defense_score": 71.5
-    },
-    {
-      "fpl_id": 300,
-      "player_name": "Christian Walton",
-      "web_name": "Walton",
-      "team_title": "Ipswich Town",
-      "position": "GK",
-      "minutes": 990,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.0,
-      "xA": 0.04,
-      "xGConceded": 21.95,
-      "goals_conceded": 21,
-      "clean_sheets": 0,
-      "saves": 37,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 120,
-      "yellow_cards": 2,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 0,
-      "defensive_contribution_per_90": 0.0,
-      "clearances_blocks_interceptions": 16,
-      "tackles": 0,
-      "recoveries": 108,
-      "creativity": 20.0,
-      "threat": 0.0,
-      "ict_index": 30.5,
-      "status": "a",
-      "chance_of_playing_next_round": null,
-      "fused_xg90": 0.0,
-      "fused_xa90": 0.0036,
-      "xg_fpl": 0.0,
-      "xa_fpl": 0.04,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "GK",
-      "rating": 52.6,
-      "attack_score": 50.0,
-      "defense_score": 52.6
+      "defense_score": 71.48
     },
     {
       "fpl_id": 101,
@@ -28011,9 +28011,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 52.33,
+      "rating": 52.32,
       "attack_score": 45.61,
-      "defense_score": 69.7
+      "defense_score": 69.69
     },
     {
       "fpl_id": 71,
@@ -28058,7 +28058,7 @@
       "pos_group": "MF",
       "rating": 52.06,
       "attack_score": 50.55,
-      "defense_score": 57.47
+      "defense_score": 57.46
     },
     {
       "fpl_id": 551,
@@ -28102,8 +28102,8 @@
       ],
       "pos_group": "MF",
       "rating": 52.02,
-      "attack_score": 49.52,
-      "defense_score": 58.29
+      "attack_score": 49.53,
+      "defense_score": 58.27
     },
     {
       "fpl_id": 213,
@@ -28146,9 +28146,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 51.98,
+      "rating": 51.99,
       "attack_score": 51.85,
-      "defense_score": 51.29
+      "defense_score": 51.31
     },
     {
       "fpl_id": 73,
@@ -28193,7 +28193,7 @@
       "pos_group": "MF",
       "rating": 51.73,
       "attack_score": 41.2,
-      "defense_score": 82.34
+      "defense_score": 82.32
     },
     {
       "fpl_id": 569,
@@ -28281,9 +28281,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 51.37,
+      "rating": 51.36,
       "attack_score": 50.0,
-      "defense_score": 51.37
+      "defense_score": 51.36
     },
     {
       "fpl_id": 593,
@@ -28418,7 +28418,7 @@
       "pos_group": "MF",
       "rating": 51.26,
       "attack_score": 45.4,
-      "defense_score": 66.94
+      "defense_score": 66.93
     },
     {
       "fpl_id": 583,
@@ -28466,6 +28466,51 @@
       "defense_score": 47.96
     },
     {
+      "fpl_id": 417,
+      "player_name": "Diogo Dalot Teixeira",
+      "web_name": "Dalot",
+      "team_title": "Man Utd",
+      "position": "D",
+      "minutes": 1083,
+      "goals": 0,
+      "assists": 1,
+      "xG": 0.37,
+      "xA": 1.15,
+      "xGConceded": 24.98,
+      "goals_conceded": 27,
+      "clean_sheets": 0,
+      "saves": 0,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 108,
+      "yellow_cards": 2,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 86,
+      "defensive_contribution_per_90": 7.15,
+      "clearances_blocks_interceptions": 56,
+      "tackles": 30,
+      "recoveries": 74,
+      "creativity": 266.8,
+      "threat": 78.0,
+      "ict_index": 57.1,
+      "status": "a",
+      "chance_of_playing_next_round": null,
+      "fused_xg90": 0.0307,
+      "fused_xa90": 0.0956,
+      "xg_fpl": 0.37,
+      "xa_fpl": 1.15,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "DF",
+      "rating": 50.95,
+      "attack_score": 75.39,
+      "defense_score": 44.69
+    },
+    {
       "fpl_id": 588,
       "player_name": "Anan Khalaili",
       "web_name": "Khalaili",
@@ -28508,52 +28553,7 @@
       "pos_group": "DF",
       "rating": 50.94,
       "attack_score": 79.0,
-      "defense_score": 44.98
-    },
-    {
-      "fpl_id": 417,
-      "player_name": "Diogo Dalot Teixeira",
-      "web_name": "Dalot",
-      "team_title": "Man Utd",
-      "position": "D",
-      "minutes": 1083,
-      "goals": 0,
-      "assists": 1,
-      "xG": 0.37,
-      "xA": 1.15,
-      "xGConceded": 24.98,
-      "goals_conceded": 27,
-      "clean_sheets": 0,
-      "saves": 0,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 108,
-      "yellow_cards": 2,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 86,
-      "defensive_contribution_per_90": 7.15,
-      "clearances_blocks_interceptions": 56,
-      "tackles": 30,
-      "recoveries": 74,
-      "creativity": 266.8,
-      "threat": 78.0,
-      "ict_index": 57.1,
-      "status": "a",
-      "chance_of_playing_next_round": null,
-      "fused_xg90": 0.0307,
-      "fused_xa90": 0.0956,
-      "xg_fpl": 0.37,
-      "xa_fpl": 1.15,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "DF",
-      "rating": 50.94,
-      "attack_score": 75.39,
-      "defense_score": 44.69
+      "defense_score": 44.99
     },
     {
       "fpl_id": 308,
@@ -28598,7 +28598,7 @@
       "pos_group": "DF",
       "rating": 50.9,
       "attack_score": 55.37,
-      "defense_score": 49.57
+      "defense_score": 49.58
     },
     {
       "fpl_id": 316,
@@ -28778,7 +28778,7 @@
       "pos_group": "MF",
       "rating": 50.75,
       "attack_score": 47.47,
-      "defense_score": 60.53
+      "defense_score": 60.51
     },
     {
       "fpl_id": 29,
@@ -29183,7 +29183,7 @@
       "pos_group": "MF",
       "rating": 50.25,
       "attack_score": 45.41,
-      "defense_score": 68.17
+      "defense_score": 68.16
     },
     {
       "fpl_id": 51,
@@ -29228,7 +29228,7 @@
       "pos_group": "MF",
       "rating": 50.2,
       "attack_score": 51.26,
-      "defense_score": 49.24
+      "defense_score": 49.25
     },
     {
       "fpl_id": 199,
@@ -29316,9 +29316,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 49.86,
+      "rating": 49.85,
       "attack_score": 42.29,
-      "defense_score": 69.97
+      "defense_score": 69.95
     },
     {
       "fpl_id": 214,
@@ -29363,7 +29363,7 @@
       "pos_group": "MF",
       "rating": 49.84,
       "attack_score": 48.81,
-      "defense_score": 50.13
+      "defense_score": 50.14
     },
     {
       "fpl_id": 592,
@@ -29453,7 +29453,7 @@
       "pos_group": "DF",
       "rating": 49.76,
       "attack_score": 57.53,
-      "defense_score": 49.95
+      "defense_score": 49.96
     },
     {
       "fpl_id": 98,
@@ -29498,7 +29498,7 @@
       "pos_group": "MF",
       "rating": 49.73,
       "attack_score": 45.4,
-      "defense_score": 62.44
+      "defense_score": 62.43
     },
     {
       "fpl_id": 202,
@@ -29541,7 +29541,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 49.56,
+      "rating": 49.57,
       "attack_score": 45.28,
       "defense_score": 52.38
     },
@@ -29678,7 +29678,7 @@
       "pos_group": "MF",
       "rating": 49.43,
       "attack_score": 45.09,
-      "defense_score": 62.01
+      "defense_score": 62.0
     },
     {
       "fpl_id": 153,
@@ -29721,9 +29721,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 48.95,
+      "rating": 48.96,
       "attack_score": 52.28,
-      "defense_score": 50.1
+      "defense_score": 50.11
     },
     {
       "fpl_id": 210,
@@ -29768,7 +29768,7 @@
       "pos_group": "MF",
       "rating": 48.88,
       "attack_score": 49.75,
-      "defense_score": 48.64
+      "defense_score": 48.65
     },
     {
       "fpl_id": 422,
@@ -29811,9 +29811,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 48.6,
+      "rating": 48.61,
       "attack_score": 66.07,
-      "defense_score": 43.37
+      "defense_score": 43.38
     },
     {
       "fpl_id": 305,
@@ -29901,9 +29901,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 48.57,
+      "rating": 48.58,
       "attack_score": 50.0,
-      "defense_score": 48.57
+      "defense_score": 48.58
     },
     {
       "fpl_id": 464,
@@ -30038,52 +30038,7 @@
       "pos_group": "MF",
       "rating": 48.33,
       "attack_score": 43.78,
-      "defense_score": 66.87
-    },
-    {
-      "fpl_id": 564,
-      "player_name": "Kjell Scherpen",
-      "web_name": "Scherpen",
-      "team_title": "Ipswich Town",
-      "position": "GK",
-      "minutes": 360,
-      "goals": 0,
-      "assists": 0,
-      "xG": 0.0,
-      "xA": 0.01,
-      "xGConceded": 6.74,
-      "goals_conceded": 10,
-      "clean_sheets": 0,
-      "saves": 15,
-      "penalties_saved": 0,
-      "penalties_missed": 0,
-      "bps": 40,
-      "yellow_cards": 0,
-      "red_cards": 0,
-      "own_goals": 0,
-      "defensive_contribution": 0,
-      "defensive_contribution_per_90": 0.0,
-      "clearances_blocks_interceptions": 8,
-      "tackles": 0,
-      "recoveries": 39,
-      "creativity": 0.0,
-      "threat": 0.0,
-      "ict_index": 10.3,
-      "status": "a",
-      "chance_of_playing_next_round": null,
-      "fused_xg90": 0.0,
-      "fused_xa90": 0.0025,
-      "xg_fpl": 0.0,
-      "xa_fpl": 0.01,
-      "xg_xgstat": null,
-      "xa_xgstat": null,
-      "fused_sources": [
-        "fpl"
-      ],
-      "pos_group": "GK",
-      "rating": 48.13,
-      "attack_score": 50.0,
-      "defense_score": 48.13
+      "defense_score": 66.85
     },
     {
       "fpl_id": 253,
@@ -30126,9 +30081,54 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 48.11,
+      "rating": 48.12,
       "attack_score": 59.46,
-      "defense_score": 45.19
+      "defense_score": 45.2
+    },
+    {
+      "fpl_id": 564,
+      "player_name": "Kjell Scherpen",
+      "web_name": "Scherpen",
+      "team_title": "Ipswich Town",
+      "position": "GK",
+      "minutes": 360,
+      "goals": 0,
+      "assists": 0,
+      "xG": 0.0,
+      "xA": 0.01,
+      "xGConceded": 6.74,
+      "goals_conceded": 10,
+      "clean_sheets": 0,
+      "saves": 15,
+      "penalties_saved": 0,
+      "penalties_missed": 0,
+      "bps": 40,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "own_goals": 0,
+      "defensive_contribution": 0,
+      "defensive_contribution_per_90": 0.0,
+      "clearances_blocks_interceptions": 8,
+      "tackles": 0,
+      "recoveries": 39,
+      "creativity": 0.0,
+      "threat": 0.0,
+      "ict_index": 10.3,
+      "status": "a",
+      "chance_of_playing_next_round": null,
+      "fused_xg90": 0.0,
+      "fused_xa90": 0.0025,
+      "xg_fpl": 0.0,
+      "xa_fpl": 0.01,
+      "xg_xgstat": null,
+      "xa_xgstat": null,
+      "fused_sources": [
+        "fpl"
+      ],
+      "pos_group": "GK",
+      "rating": 48.12,
+      "attack_score": 50.0,
+      "defense_score": 48.12
     },
     {
       "fpl_id": 306,
@@ -30218,7 +30218,7 @@
       "pos_group": "DF",
       "rating": 47.64,
       "attack_score": 43.94,
-      "defense_score": 49.95
+      "defense_score": 49.96
     },
     {
       "fpl_id": 419,
@@ -30263,7 +30263,7 @@
       "pos_group": "DF",
       "rating": 47.61,
       "attack_score": 65.43,
-      "defense_score": 46.3
+      "defense_score": 46.29
     },
     {
       "fpl_id": 562,
@@ -30306,9 +30306,9 @@
         "fpl"
       ],
       "pos_group": "MF",
-      "rating": 47.46,
+      "rating": 47.47,
       "attack_score": 49.51,
-      "defense_score": 42.11
+      "defense_score": 42.12
     },
     {
       "fpl_id": 246,
@@ -30353,7 +30353,7 @@
       "pos_group": "MF",
       "rating": 47.41,
       "attack_score": 43.34,
-      "defense_score": 58.55
+      "defense_score": 58.54
     },
     {
       "fpl_id": 421,
@@ -30441,7 +30441,7 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 47.14,
+      "rating": 47.15,
       "attack_score": 56.71,
       "defense_score": 44.65
     },
@@ -30488,7 +30488,7 @@
       "pos_group": "MF",
       "rating": 46.88,
       "attack_score": 42.46,
-      "defense_score": 58.92
+      "defense_score": 58.91
     },
     {
       "fpl_id": 401,
@@ -30578,7 +30578,7 @@
       "pos_group": "MF",
       "rating": 46.67,
       "attack_score": 43.23,
-      "defense_score": 60.8
+      "defense_score": 60.79
     },
     {
       "fpl_id": 412,
@@ -30621,9 +30621,9 @@
         "fpl"
       ],
       "pos_group": "GK",
-      "rating": 46.49,
+      "rating": 46.5,
       "attack_score": 50.0,
-      "defense_score": 46.49
+      "defense_score": 46.5
     },
     {
       "fpl_id": 420,
@@ -30666,9 +30666,9 @@
         "fpl"
       ],
       "pos_group": "DF",
-      "rating": 45.85,
+      "rating": 45.86,
       "attack_score": 62.15,
-      "defense_score": 43.55
+      "defense_score": 43.56
     },
     {
       "fpl_id": 289,
@@ -30713,7 +30713,7 @@
       "pos_group": "MF",
       "rating": 45.61,
       "attack_score": 43.12,
-      "defense_score": 59.18
+      "defense_score": 59.16
     },
     {
       "fpl_id": 465,
@@ -30803,7 +30803,7 @@
       "pos_group": "DF",
       "rating": 45.27,
       "attack_score": 46.56,
-      "defense_score": 45.51
+      "defense_score": 45.52
     },
     {
       "fpl_id": 110,
