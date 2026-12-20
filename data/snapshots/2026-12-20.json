@@ -30218,5 +30218,279 @@
         }
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-20T20:50:00.360649+00:00",
+    "matches": [
+      {
+        "match_id": "50082322",
+        "league": "A-League Men",
+        "home_team": "Macarthur FC",
+        "away_team": "Central Coast Mariners",
+        "kickoff_utc": "2026-12-21T16:00:00.000+08:00",
+        "had": {
+          "H": 1.6,
+          "D": 3.75,
+          "A": 4.15
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.6,
+          "U": 2.19
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.6,
+          "U": 2.19
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.88,
+          "A": 1.88
+        }
+      },
+      {
+        "match_id": "50082628",
+        "league": "Saudi Pro League",
+        "home_team": "Al Riyadh",
+        "away_team": "Al Hilal",
+        "kickoff_utc": "2026-12-21T22:45:00.000+08:00",
+        "had": {
+          "H": 21.0,
+          "D": 8.5,
+          "A": 1.05
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.64,
+          "U": 2.12
+        },
+        "ou25": null,
+        "ah": {
+          "line": 2.75,
+          "H": 1.86,
+          "A": 1.9
+        }
+      },
+      {
+        "match_id": "50082717",
+        "league": "Saudi Pro League",
+        "home_team": "Al Ittihad",
+        "away_team": "Al Shabab",
+        "kickoff_utc": "2026-12-22T01:00:00.000+08:00",
+        "had": {
+          "H": 1.92,
+          "D": 3.6,
+          "A": 2.98
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.25,
+          "U": 1.57
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.25,
+          "H": 1.79,
+          "A": 1.98
+        }
+      },
+      {
+        "match_id": "50082718",
+        "league": "Norwegian Division 1",
+        "home_team": "Ham-Kam",
+        "away_team": "Kongsvinger",
+        "kickoff_utc": "2026-12-22T01:00:00.000+08:00",
+        "had": {
+          "H": 1.53,
+          "D": 4.0,
+          "A": 4.3
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.2,
+          "U": 1.59
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.75,
+          "H": 1.79,
+          "A": 1.98
+        }
+      },
+      {
+        "match_id": "50082629",
+        "league": "Women German Division 1",
+        "home_team": "Wolfsburg Women",
+        "away_team": "Union Berlin Women",
+        "kickoff_utc": "2026-12-22T01:00:00.000+08:00",
+        "had": {
+          "H": 1.09,
+          "D": 7.0,
+          "A": 11.5
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ou25": null,
+        "ah": {
+          "line": -2.0,
+          "H": 1.85,
+          "A": 1.85
+        }
+      },
+      {
+        "match_id": "50082350",
+        "league": "Portuguese Premier",
+        "home_team": "Rio Ave",
+        "away_team": "Benfica",
+        "kickoff_utc": "2026-12-22T02:45:00.000+08:00",
+        "had": {
+          "H": 19.0,
+          "D": 7.75,
+          "A": 1.06
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.62,
+          "U": 2.15
+        },
+        "ou25": null,
+        "ah": {
+          "line": 2.75,
+          "H": 1.75,
+          "A": 2.03
+        }
+      },
+      {
+        "match_id": "50082351",
+        "league": "Spanish Division 2",
+        "home_team": "Celta Fortuna",
+        "away_team": "CD Eldense",
+        "kickoff_utc": "2026-12-22T03:30:00.000+08:00",
+        "had": {
+          "H": 2.5,
+          "D": 3.05,
+          "A": 2.47
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.92,
+          "U": 1.78
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.92,
+          "U": 1.78
+        },
+        "ah": {
+          "line": 0.0,
+          "H": 1.89,
+          "A": 1.87
+        }
+      },
+      {
+        "match_id": "50082208",
+        "league": "EPL",
+        "home_team": "Chelsea",
+        "away_team": "Aston Villa",
+        "kickoff_utc": "2026-12-22T04:00:00.000+08:00",
+        "had": {
+          "H": 1.88,
+          "D": 3.6,
+          "A": 3.15
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.29,
+          "U": 1.55
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.25,
+          "H": 1.74,
+          "A": 2.05
+        }
+      },
+      {
+        "match_id": "50082283",
+        "league": "Spanish Division 1",
+        "home_team": "Bilbao",
+        "away_team": "Betis",
+        "kickoff_utc": "2026-12-22T04:00:00.000+08:00",
+        "had": {
+          "H": 1.86,
+          "D": 3.4,
+          "A": 3.3
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.71,
+          "U": 2.01
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.71,
+          "U": 2.01
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.72,
+          "A": 2.07
+        }
+      },
+      {
+        "match_id": "50082353",
+        "league": "Portuguese Premier",
+        "home_team": "Famalicao",
+        "away_team": "Porto",
+        "kickoff_utc": "2026-12-22T04:45:00.000+08:00",
+        "had": {
+          "H": 7.0,
+          "D": 4.15,
+          "A": 1.33
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.82,
+          "U": 1.88
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.82,
+          "U": 1.88
+        },
+        "ah": {
+          "line": 1.0,
+          "H": 2.09,
+          "A": 1.7
+        }
+      },
+      {
+        "match_id": "50082720",
+        "league": "Italian Super Cup",
+        "home_team": "Inter Milan",
+        "away_team": "Lazio",
+        "kickoff_utc": "2026-12-23T04:00:00.000+08:00",
+        "had": {
+          "H": 1.6,
+          "D": 3.8,
+          "A": 4.1
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.29,
+          "U": 1.55
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.75,
+          "H": 1.88,
+          "A": 1.88
+        }
+      }
+    ]
   }
 ]
