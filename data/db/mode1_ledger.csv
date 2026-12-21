@@ -1,2 +1,2 @@
 ﻿ledger_key,match_key,recorded_at,league,match_date,home_team,away_team,market,selection,line,odds,model_prob,ev_pct,kelly_pct,stake,status,outcome,pnl_unit,settled_at
-2026-12-22|bilbao|real betis|HILO|U|2.5,2026-12-22|bilbao|real betis,2026-12-21T16:45:20.214733+00:00,Spanish Division 1,2026-12-22,Bilbao,Betis,HILO,U,2.5,2.43,0.4357,5.87,1.03,1.0,PENDING,,,
+2026-12-22|bilbao|real betis|HILO|U|2.5,2026-12-22|bilbao|real betis,2026-12-21T16:45:20.214733+00:00,Spanish Division 1,2026-12-22,Bilbao,Betis,HILO,U,2.5,2.55,0.4357,11.09,1.79,1.0,PENDING,,,
