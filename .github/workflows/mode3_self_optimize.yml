@@ -36,16 +36,9 @@ jobs:
 
       - name: Commit and push evolution log and dashboard JSON
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/history/ public/data/dashboard_live.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: weekly mode3 optuna optimization & gatekeeper"
-            git pull --rebase origin main
-            git push
-          else
-            echo "No changes to commit."
-          fi
+          python -m src.common.ci_git_sync --configure-bot \
+            --message "chore: weekly mode3 optuna optimization & gatekeeper" \
+            --paths data/history report public/data/dashboard_live.json
 
       - name: Deploy to Firebase Hosting (Spark)
         uses: FirebaseExtended/action-hosting-deploy@v0

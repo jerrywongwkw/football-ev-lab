@@ -48,19 +48,9 @@ jobs:
 
       - name: Commit and push snapshots, cache, and dashboard JSON
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/snapshots/ public/data/dashboard_live.json
-          if [ -f data/history/sharp_odds_cache.json ]; then
-            git add data/history/sharp_odds_cache.json
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update odds snapshots and dashboard_live.json"
-            git pull --rebase origin main
-            git push
-          else
-            echo "No changes to commit."
-          fi
+          python -m src.common.ci_git_sync --configure-bot \
+            --message "chore: update odds snapshots and dashboard_live.json" \
+            --paths data/snapshots data/history/sharp_odds_cache.json data/history/signals_log.json data/db/mode1_ledger.csv report/mode1_live_fair_odds_latest.csv public/data/dashboard_live.json
 
       - name: Deploy to Firebase Hosting (Spark)
         uses: FirebaseExtended/action-hosting-deploy@v0

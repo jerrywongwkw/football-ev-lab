@@ -39,16 +39,9 @@ jobs:
 
       - name: Commit and push player ratings and dashboard JSON
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/history/player_ratings_epl.json public/data/dashboard_live.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update mode2 player ratings and dashboard_live.json"
-            git pull --rebase origin main
-            git push
-          else
-            echo "No changes to commit."
-          fi
+          python -m src.common.ci_git_sync --configure-bot \
+            --message "chore: update mode2 player ratings and dashboard_live.json" \
+            --paths data/history/player_ratings_epl.json data/db/mode2_ledger.csv public/data/dashboard_live.json
 
       - name: Deploy to Firebase Hosting (Spark)
         uses: FirebaseExtended/action-hosting-deploy@v0
