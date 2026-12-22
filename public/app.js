@@ -182,6 +182,9 @@
           b.classList.toggle("active", b.dataset.tab === target);
         });
         updateToggleAllLabel();
+        if (state.weeklyData && (target === "mode1" || target === "mode2" || target === "mode3")) {
+          renderWeeklyMode(target);
+        }
       });
     });
     updateToggleAllLabel();
@@ -1024,6 +1027,7 @@
         if (latest && prevUpdatedAt && latest.updated_at !== prevUpdatedAt) {
           clearInterval(state.pollTimerId);
           state.pollTimerId = null;
+          loadWeeklyHistory();
           showRefreshToast(`雲端更新完成！${formatRefreshSummary(latest)}`);
           return;
         }
@@ -1275,7 +1279,13 @@
     const ui = (els.weekly || {})[modeKey];
     if (!ui || !ui.tbody || !ui.mobile) return;
 
-    const mData = ((state.weeklyData || {}).modes || {})[modeKey];
+    const weeklyRoot = state.weeklyData || {};
+    const modesObj = weeklyRoot.modes || {};
+    const mData =
+      modesObj[modeKey] ||
+      modesObj[modeKey.toUpperCase()] ||
+      weeklyRoot[modeKey] ||
+      weeklyRoot[modeKey.toUpperCase()];
     const rawWeeks = (mData && Array.isArray(mData.weeks)) ? mData.weeks : [];
     const weeks = rawWeeks
       .slice()
@@ -1355,7 +1365,10 @@
 
     const items = Array.isArray(week.items) ? week.items : [];
     if (!items.length) {
-      const emptyMsg = "此週期尚無符合條件之紀錄";
+      const emptyMsg =
+        week.status === "CURRENT"
+          ? "本週暫無紀錄，每逢週一 06:00 HKT 自動結算更新"
+          : "此週期暫無紀錄，每逢週一 06:00 HKT 自動結算更新";
       ui.tbody.innerHTML = `<tr><td colspan="8" class="empty-cell">${escapeHtml(emptyMsg)}</td></tr>`;
       ui.mobile.innerHTML = `<div class="coupon-empty">${escapeHtml(emptyMsg)}</div>`;
       return;

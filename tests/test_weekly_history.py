@@ -306,3 +306,88 @@ def test_weekly_history_caps_at_12_weeks_without_truncating_db(tmp_path: Path):
     # Verify < 12 weeks modes (mode2 has 0 bets -> 1 CURRENT week) work without error
     assert len(payload["modes"]["mode2"]["weeks"]) == 1
 
+
+def test_weekly_history_zero_bet_modes_and_three_panel_dom_integrity(tmp_path: Path):
+    from html.parser import HTMLParser
+
+    # 1. Verify backend outputs mode1, mode2, mode3 even when all 3 have 0 ledger rows
+    db_dir = tmp_path / "empty_db"
+    hist_json = tmp_path / "hist.json"
+    pub_json = tmp_path / "pub.json"
+    rep_dir = tmp_path / "rep"
+    now_utc = datetime(2026, 12, 22, 12, 0, 0, tzinfo=HKT).astimezone(timezone.utc)
+    payload = run_weekly_history(
+        run_mode="refresh",
+        db_dir=db_dir,
+        history_path=hist_json,
+        public_path=pub_json,
+        report_dir=rep_dir,
+        now_utc=now_utc,
+    )
+    assert set(payload["modes"].keys()) == {"mode1", "mode2", "mode3"}
+    for mk in ("mode1", "mode2", "mode3"):
+        ws = payload["modes"][mk]["weeks"]
+        assert len(ws) == 1
+        assert ws[0]["status"] == "CURRENT"
+        assert ws[0]["kpi"]["total"] == 0
+        assert ws[0]["kpi"]["total_pnl_unit"] == 0.0
+        assert ws[0]["kpi"]["roi_pct"] == 0.0
+
+    # 2. Verify public/index.html places unique weekly IDs inside each of the 3 mode panels
+    class _SectionTracker(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self.stack: list[tuple[str, str]] = []
+            self.id_counts: dict[str, int] = {}
+            self.weekly_parents: dict[str, list[str]] = {}
+            self.weekly_details_open: list[bool] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            ad = dict(attrs)
+            if tag not in {"meta", "link", "input", "br", "hr", "img"}:
+                self.stack.append((tag, ad.get("id") or ""))
+            el_id = ad.get("id")
+            if el_id:
+                self.id_counts[el_id] = self.id_counts.get(el_id, 0) + 1
+                if "weekly" in el_id:
+                    self.weekly_parents[el_id] = [sid for t, sid in self.stack if t == "section"]
+                    # Check enclosing <details> is NOT default open
+                    enclosing_details = [
+                        (t, sid) for t, sid in self.stack if t == "details"
+                    ]
+                    assert len(enclosing_details) == 1
+            if tag == "details":
+                # Track open attr on stack marker
+                self.stack[-1] = (tag, "open" if "open" in ad else "closed")
+            if el_id and el_id.endswith("-weekly-badge"):
+                self.weekly_details_open.append(
+                    any(t == "details" and sid == "open" for t, sid in self.stack)
+                )
+
+        def handle_endtag(self, tag: str) -> None:
+            for i in range(len(self.stack) - 1, -1, -1):
+                if self.stack[i][0] == tag:
+                    self.stack = self.stack[:i]
+                    break
+
+    html_txt = Path("public/index.html").read_text(encoding="utf-8")
+    tr = _SectionTracker()
+    tr.feed(html_txt)
+    assert all(cnt == 1 for cnt in tr.id_counts.values()), "Duplicate DOM IDs found"
+    assert tr.weekly_details_open == [False, False, False], "Weekly cards must default collapsed"
+    for prefix, panel in (("m1", "panel-mode1"), ("m2", "panel-mode2"), ("m3", "panel-mode3")):
+        for suffix in ("badge", "select", "status", "kpi", "tbody", "mobile"):
+            el_id = f"{prefix}-weekly-{suffix}"
+            assert tr.weekly_parents.get(el_id) == [panel], f"{el_id} misplaced: {tr.weekly_parents.get(el_id)}"
+
+    # 3. Verify app.js explicitly renders all 3 modes and firebase.json disables root / caching
+    app_js = Path("public/app.js").read_text(encoding="utf-8")
+    assert '["mode1", "mode2", "mode3"].forEach' in app_js
+    assert "renderWeeklyMode(" in app_js
+    assert "本週暫無紀錄，每逢週一 06:00 HKT 自動結算更新" in app_js
+
+    fb = json.loads(Path("firebase.json").read_text(encoding="utf-8"))
+    sources = {h["source"] for h in fb["hosting"]["headers"]}
+    assert "/" in sources and "**/*.html" in sources
+
+
