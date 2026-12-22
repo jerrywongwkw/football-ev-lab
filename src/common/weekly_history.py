@@ -35,7 +35,7 @@ PUBLIC_WEEKLY_PATH = Path("public/data/weekly_history.json")
 SIGNALS_LOG_PATH = Path("data/history/signals_log.json")
 ABOVE_FAIR_JSON_PATH = Path("data/history/mode1_above_fair_study.json")
 SNAPSHOTS_DIR = Path("data/snapshots")
-MAX_DETAIL_WEEKS = 12
+MAX_HISTORY_WEEKS = 12
 WEEK_RESET_HOUR_HKT = 6
 
 WEEKLY_CSV_HEADERS = [
@@ -248,7 +248,7 @@ def build_weekly_history(
     *,
     now_utc: datetime | None = None,
     run_mode: str = "refresh",
-    max_detail_weeks: int = MAX_DETAIL_WEEKS,
+    max_weeks: int = MAX_HISTORY_WEEKS,
     signals_path: Path = SIGNALS_LOG_PATH,
     study_path: Path = ABOVE_FAIR_JSON_PATH,
     snapshots_dir: Path = SNAPSHOTS_DIR,
@@ -337,16 +337,15 @@ def build_weekly_history(
                 "items": [],
             }
 
-        ordered_ids = sorted(buckets.keys(), reverse=True)
+        ordered_ids = sorted(buckets.keys(), reverse=True)[:max_weeks]
         weeks_list: list[dict[str, Any]] = []
-        for idx, wid in enumerate(ordered_ids):
+        for wid in ordered_ids:
             b = buckets[wid]
             items_sorted = sorted(
                 b["items"], key=lambda x: (x["kickoff_hkt"], x["home_team"], x["market"])
             )
             kpi = summarize_week_items(items_sorted)
             status = _classify_week_status(b["_end_dt"], now_hkt, kpi["pending"])
-            keep_details = idx < max_detail_weeks
             weeks_list.append(
                 {
                     "week_id": wid,
@@ -355,8 +354,7 @@ def build_weekly_history(
                     "week_end_hkt": b["week_end_hkt"],
                     "status": status,
                     "kpi": kpi,
-                    "details_archived": not keep_details,
-                    "items": items_sorted if keep_details else [],
+                    "items": items_sorted,
                 }
             )
 
@@ -376,7 +374,7 @@ def build_weekly_history(
         "run_mode": run_mode,
         "last_weekly_close_at": now_dt_utc.isoformat() if run_mode == "weekly-close" else None,
         "closed_week_id": closed_week_id,
-        "max_detail_weeks": max_detail_weeks,
+        "max_weeks": max_weeks,
         "modes": modes_payload,
     }
 
@@ -395,6 +393,7 @@ def export_weekly_summary_report(
         "",
         f"- **更新時間**：`{payload['updated_at_hkt']}`（`{payload['updated_at']}`）",
         f"- **週期規則**：`{payload['week_rule']}`（每逢星期一 `06:00 HKT` 自動結算封存）",
+        f"- **顯示視窗**：上限最近 `{payload.get('max_weeks', MAX_HISTORY_WEEKS)}` 週（原始全量明細永久保存於 `data/db/`）",
         f"- **目前週期**：`{payload['current_week_label']}`（模式：`{payload['run_mode']}`）",
         "",
         "| 模式 | 週期 (HKT) | 狀態 | 總筆數 | 已結算/待結算 | W/HW/P/HL/L | 勝率% | 總損益 (unit) | ROI% | 平均 CLV% |",
@@ -405,7 +404,7 @@ def export_weekly_summary_report(
     mode_labels = {"mode1": "Mode 1 (賠率異動)", "mode2": "Mode 2 (球員評分)", "mode3": "Mode 3 (AI優化)"}
 
     for mk in ("mode1", "mode2", "mode3"):
-        weeks = (payload.get("modes") or {}).get(mk, {}).get("weeks") or []
+        weeks = ((payload.get("modes") or {}).get(mk, {}).get("weeks") or [])[:MAX_HISTORY_WEEKS]
         for w in weeks:
             k = w["kpi"]
             clv_s = f"{k['avg_clv_pct']:+.2f}%" if k.get("avg_clv_pct") is not None else "--"

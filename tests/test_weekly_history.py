@@ -3,14 +3,15 @@
 from __future__ import annotations
 
 import csv
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 
 from src.common.ci_git_sync import is_allowed_generated_path
-from src.common.match_db import upsert_ledger_entries, upsert_match_results
+from src.common.match_db import LEDGER_FILES, upsert_ledger_entries, upsert_match_results
 from src.common.weekly_history import (
     HKT,
+    MAX_HISTORY_WEEKS,
     WEEKLY_CSV_HEADERS,
     get_week_bounds_hkt,
     run_weekly_history,
@@ -228,4 +229,80 @@ def test_weekly_workflow_ci_guard_dashboard_size_and_js_balance():
     idx_html = Path("public/index.html").read_text(encoding="utf-8")
     # All 3 weekly history cards must be default collapsed (no open attribute on them)
     assert idx_html.count("每週過往紀錄（週一 06:00 HKT 結算）") == 3
+    assert idx_html.count("僅顯示最近 12 週（週一 06:00 HKT 結算）") == 3
     assert "weekly_history.json" in app_js
+    assert "const MAX_WEEKLY_HISTORY = 12;" in app_js
+    assert ".slice(0, MAX_WEEKLY_HISTORY)" in app_js
+
+
+def test_weekly_history_caps_at_12_weeks_without_truncating_db(tmp_path: Path):
+    db_dir = tmp_path / "db"
+    hist_json = tmp_path / "history" / "weekly_history.json"
+    pub_json = tmp_path / "public" / "weekly_history.json"
+    rep_dir = tmp_path / "report"
+
+    # Build 15 consecutive weekly bets ending on the week of 2026-12-21
+    base_mon = datetime(2026, 12, 21, 12, 0, 0, tzinfo=HKT)
+    entries = []
+    expected_all_wids = []
+    for w_idx in range(15):
+        dt_hkt = base_mon - timedelta(days=7 * w_idx)
+        _, _, wid, _ = get_week_bounds_hkt(dt_hkt)
+        expected_all_wids.append(wid)
+        entries.append(
+            {
+                "recorded_at": dt_hkt.astimezone(timezone.utc).isoformat(),
+                "league": "EPL",
+                "match_date": dt_hkt.strftime("%Y-%m-%d"),
+                "home_team": f"Home{w_idx}",
+                "away_team": f"Away{w_idx}",
+                "market": "HAD",
+                "selection": "H",
+                "line": "",
+                "odds": 2.0,
+                "model_prob": 0.52,
+                "ev_pct": 4.0,
+            }
+        )
+    upsert_ledger_entries(1, entries, db_dir=db_dir)
+
+    now_utc = datetime(2026, 12, 22, 12, 0, 0, tzinfo=HKT).astimezone(timezone.utc)
+    payload = run_weekly_history(
+        run_mode="refresh",
+        db_dir=db_dir,
+        history_path=hist_json,
+        public_path=pub_json,
+        report_dir=rep_dir,
+        now_utc=now_utc,
+    )
+
+    assert MAX_HISTORY_WEEKS == 12
+    assert payload["max_weeks"] == 12
+    assert "older_weeks" not in payload
+    m1_weeks = payload["modes"]["mode1"]["weeks"]
+    assert payload["modes"]["mode1"]["weeks_count"] == 12
+    assert len(m1_weeks) == 12
+    assert [w["week_id"] for w in m1_weeks] == expected_all_wids[:12]
+    for w in m1_weeks:
+        assert "details_archived" not in w
+        assert len(w["items"]) == 1
+    for excluded_wid in expected_all_wids[12:]:
+        assert excluded_wid not in {w["week_id"] for w in m1_weeks}
+
+    # Verify CSV report has exactly 12 MODE1 rows and BOM intact
+    csv_path = rep_dir / "weekly_summary_latest.csv"
+    assert csv_path.read_bytes().startswith(b"\xef\xbb\xbf")
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    m1_csv_rows = [r for r in rows if r["模式"] == "MODE1"]
+    assert len(m1_csv_rows) == 12
+    assert [r["週期ID"] for r in m1_csv_rows] == expected_all_wids[:12]
+
+    # Verify underlying DB CSV still keeps ALL 15 raw rows untouched
+    with (db_dir / LEDGER_FILES[1]).open("r", encoding="utf-8-sig", newline="") as f:
+        raw_ledger_rows = list(csv.DictReader(f))
+    assert len(raw_ledger_rows) == 15
+
+    # Verify < 12 weeks modes (mode2 has 0 bets -> 1 CURRENT week) work without error
+    assert len(payload["modes"]["mode2"]["weeks"]) == 1
+

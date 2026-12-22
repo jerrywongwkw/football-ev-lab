@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T14:20:06.136874+00:00",
-  "updated_at_hkt": "2026-12-22 22:20 HKT",
+  "updated_at": "2026-12-22T14:21:35.861764+00:00",
+  "updated_at_hkt": "2026-12-22 22:21 HKT",
   "timezone": "Asia/Hong_Kong",
   "week_rule": "[Mon 06:00 HKT, next Mon 06:00 HKT)",
   "current_week_id": "2026-12-21",
@@ -8,7 +8,7 @@
   "run_mode": "refresh",
   "last_weekly_close_at": null,
   "closed_week_id": null,
-  "max_detail_weeks": 12,
+  "max_weeks": 12,
   "modes": {
     "mode1": {
       "weeks_count": 2,
@@ -33,7 +33,6 @@
             "roi_pct": -100.0,
             "avg_clv_pct": -6.36
           },
-          "details_archived": false,
           "items": [
             {
               "kickoff_hkt": "2026-12-22 04:00",
@@ -75,7 +74,6 @@
             "roi_pct": 21.38,
             "avg_clv_pct": -2.88
           },
-          "details_archived": false,
           "items": [
             {
               "kickoff_hkt": "2026-12-19 12:00",
@@ -338,7 +336,6 @@
             "roi_pct": 0.0,
             "avg_clv_pct": null
           },
-          "details_archived": false,
           "items": []
         },
         {
@@ -361,7 +358,6 @@
             "roi_pct": -45.94,
             "avg_clv_pct": null
           },
-          "details_archived": false,
           "items": [
             {
               "kickoff_hkt": "2026-12-19 20:30",
@@ -678,7 +674,6 @@
             "roi_pct": 0.0,
             "avg_clv_pct": null
           },
-          "details_archived": false,
           "items": []
         },
         {
@@ -701,7 +696,6 @@
             "roi_pct": -100.0,
             "avg_clv_pct": null
           },
-          "details_archived": false,
           "items": [
             {
               "kickoff_hkt": "2026-12-18 00:15",

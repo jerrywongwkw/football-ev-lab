@@ -4,6 +4,7 @@
   const LS_PAT_KEY = "fel_gh_pat";
   const LS_FORCE_KEY = "fel_force_sharp";
   const LS_COOLDOWN_KEY = "fel_dispatch_cooldown_until";
+  const MAX_WEEKLY_HISTORY = 12;
   const DISPATCH_URL =
     "https://api.github.com/repos/jerrywongwkw/football-ev-lab/actions/workflows/mode1_odds_tracker.yml/dispatches";
 
@@ -1275,7 +1276,15 @@
     if (!ui || !ui.tbody || !ui.mobile) return;
 
     const mData = ((state.weeklyData || {}).modes || {})[modeKey];
-    const weeks = (mData && Array.isArray(mData.weeks)) ? mData.weeks : [];
+    const rawWeeks = (mData && Array.isArray(mData.weeks)) ? mData.weeks : [];
+    const weeks = rawWeeks
+      .slice()
+      .sort((a, b) =>
+        String(b.week_start_hkt || b.week_id || "").localeCompare(
+          String(a.week_start_hkt || a.week_id || "")
+        )
+      )
+      .slice(0, MAX_WEEKLY_HISTORY);
     if (!weeks.length) {
       if (ui.badge) ui.badge.textContent = "尚無紀錄";
       if (ui.select) ui.select.innerHTML = '<option value="">尚無週期資料</option>';
@@ -1346,9 +1355,7 @@
 
     const items = Array.isArray(week.items) ? week.items : [];
     if (!items.length) {
-      const emptyMsg = week.details_archived
-        ? "此歷史週期僅保留彙總 KPI（明細已精簡封存）"
-        : "此週期尚無符合條件之紀錄";
+      const emptyMsg = "此週期尚無符合條件之紀錄";
       ui.tbody.innerHTML = `<tr><td colspan="8" class="empty-cell">${escapeHtml(emptyMsg)}</td></tr>`;
       ui.mobile.innerHTML = `<div class="coupon-empty">${escapeHtml(emptyMsg)}</div>`;
       return;
