@@ -17355,5 +17355,588 @@
         }
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-22T22:12:19.802402+00:00",
+    "matches": [
+      {
+        "match_id": "50082765",
+        "league": "Women Mexican Premier",
+        "home_team": "CF America Women",
+        "away_team": "Monterrey Women",
+        "kickoff_utc": "2026-12-23T10:00:00.000+08:00",
+        "had": {
+          "H": 1.33,
+          "D": 4.95,
+          "A": 5.2
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.25,
+          "H": 1.85,
+          "A": 1.85
+        }
+      },
+      {
+        "match_id": "50082440",
+        "league": "Emperor's Cup",
+        "home_team": "Machida Zelvia",
+        "away_team": "Kashiwa Reysol",
+        "kickoff_utc": "2026-12-23T17:30:00.000+08:00",
+        "had": {
+          "H": 2.35,
+          "D": 3.1,
+          "A": 2.6
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.91,
+          "U": 1.79
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.91,
+          "U": 1.79
+        },
+        "ah": {
+          "line": 0.0,
+          "H": 1.79,
+          "A": 1.98
+        }
+      },
+      {
+        "match_id": "50082438",
+        "league": "Emperor's Cup",
+        "home_team": "Sanfrecce Hiroshima",
+        "away_team": "Gamba Osaka",
+        "kickoff_utc": "2026-12-23T17:30:00.000+08:00",
+        "had": {
+          "H": 1.58,
+          "D": 3.9,
+          "A": 4.1
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.53,
+          "U": 2.33
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.53,
+          "U": 2.33
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.86,
+          "A": 1.9
+        }
+      },
+      {
+        "match_id": "50082885",
+        "league": "Emperor's Cup",
+        "home_team": "Kashima Antlers",
+        "away_team": "Shimizu S-Pulse",
+        "kickoff_utc": "2026-12-23T18:00:00.000+08:00",
+        "had": {
+          "H": 1.51,
+          "D": 3.6,
+          "A": 5.2
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.97,
+          "U": 1.74
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.97,
+          "U": 1.74
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.78,
+          "A": 1.99
+        }
+      },
+      {
+        "match_id": "50082441",
+        "league": "Emperor's Cup",
+        "home_team": "FC Yokohama",
+        "away_team": "Yokohama F.Marinos",
+        "kickoff_utc": "2026-12-23T18:00:00.000+08:00",
+        "had": {
+          "H": 3.2,
+          "D": 3.4,
+          "A": 1.9
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.7,
+          "U": 2.02
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.7,
+          "U": 2.02
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 2.0,
+          "A": 1.77
+        }
+      },
+      {
+        "match_id": "50082391",
+        "league": "Thai League 1",
+        "home_team": "Rasisalai Utd",
+        "away_team": "Prachuap",
+        "kickoff_utc": "2026-12-23T19:00:00.000+08:00",
+        "had": {
+          "H": 6.4,
+          "D": 4.4,
+          "A": 1.33
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ah": {
+          "line": 1.25,
+          "H": 1.82,
+          "A": 1.95
+        }
+      },
+      {
+        "match_id": "50082392",
+        "league": "Thai League 1",
+        "home_team": "Sukhothai",
+        "away_team": "BG Pathum Utd",
+        "kickoff_utc": "2026-12-23T19:30:00.000+08:00",
+        "had": {
+          "H": 3.55,
+          "D": 3.35,
+          "A": 1.8
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.79,
+          "U": 1.91
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.79,
+          "U": 1.91
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 2.12,
+          "A": 1.68
+        }
+      },
+      {
+        "match_id": "50082393",
+        "league": "Thai League 1",
+        "home_team": "Uthai Thani",
+        "away_team": "Buriram Utd",
+        "kickoff_utc": "2026-12-23T20:00:00.000+08:00",
+        "had": {
+          "H": 6.2,
+          "D": 4.75,
+          "A": 1.31
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.13,
+          "U": 1.63
+        },
+        "ou25": null,
+        "ah": {
+          "line": 1.25,
+          "H": 1.9,
+          "A": 1.86
+        }
+      },
+      {
+        "match_id": "50082750",
+        "league": "UAE Pro League",
+        "home_team": "Kalba FC",
+        "away_team": "Baniyas",
+        "kickoff_utc": "2026-12-23T20:50:00.000+08:00",
+        "had": {
+          "H": 1.9,
+          "D": 3.4,
+          "A": 3.2
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.71,
+          "U": 2.01
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.71,
+          "U": 2.01
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.76,
+          "A": 2.02
+        }
+      },
+      {
+        "match_id": "50082749",
+        "league": "UAE Pro League",
+        "home_team": "Hatta Club",
+        "away_team": "Dubai United FC",
+        "kickoff_utc": "2026-12-23T20:50:00.000+08:00",
+        "had": {
+          "H": 2.98,
+          "D": 3.4,
+          "A": 1.99
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.67,
+          "U": 2.07
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.67,
+          "U": 2.07
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.92,
+          "A": 1.84
+        }
+      },
+      {
+        "match_id": "50082770",
+        "league": "Egyptian Premier League",
+        "home_team": "Al Masry",
+        "away_team": "El Gouna",
+        "kickoff_utc": "2026-12-23T23:00:00.000+08:00",
+        "had": {
+          "H": 1.43,
+          "D": 3.7,
+          "A": 6.1
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.08,
+          "U": 1.66
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.08,
+          "U": 1.66
+        },
+        "ah": {
+          "line": -1.0,
+          "H": 1.95,
+          "A": 1.82
+        }
+      },
+      {
+        "match_id": "50082761",
+        "league": "UAE Pro League",
+        "home_team": "Ajman Club",
+        "away_team": "Al Wasl",
+        "kickoff_utc": "2026-12-23T23:35:00.000+08:00",
+        "had": {
+          "H": 5.2,
+          "D": 4.4,
+          "A": 1.4
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.13,
+          "U": 1.63
+        },
+        "ou25": null,
+        "ah": {
+          "line": 1.0,
+          "H": 1.99,
+          "A": 1.78
+        }
+      },
+      {
+        "match_id": "50082764",
+        "league": "Egyptian Premier League",
+        "home_team": "Smouha",
+        "away_team": "Pyramids FC",
+        "kickoff_utc": "2026-12-24T02:00:00.000+08:00",
+        "had": {
+          "H": 7.25,
+          "D": 3.55,
+          "A": 1.4
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.4,
+          "U": 1.5
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.4,
+          "U": 1.5
+        },
+        "ah": {
+          "line": 1.0,
+          "H": 1.84,
+          "A": 1.92
+        }
+      },
+      {
+        "match_id": "50082771",
+        "league": "Egyptian Premier League",
+        "home_team": "Zamalek",
+        "away_team": "Tala'ea El Gaish",
+        "kickoff_utc": "2026-12-24T02:00:00.000+08:00",
+        "had": {
+          "H": 1.87,
+          "D": 2.8,
+          "A": 4.15
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.68,
+          "U": 1.4
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.68,
+          "U": 1.4
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.68,
+          "A": 2.12
+        }
+      },
+      {
+        "match_id": "50082442",
+        "league": "Thai League 1",
+        "home_team": "Pattani",
+        "away_team": "Chonburi",
+        "kickoff_utc": "2026-12-24T19:00:00.000+08:00",
+        "had": {
+          "H": 3.55,
+          "D": 3.55,
+          "A": 1.75
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.63,
+          "U": 2.13
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.63,
+          "U": 2.13
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.7,
+          "A": 2.09
+        }
+      },
+      {
+        "match_id": "50082443",
+        "league": "Thai League 1",
+        "home_team": "Lamphun Warriors",
+        "away_team": "Ratchaburi",
+        "kickoff_utc": "2026-12-24T20:00:00.000+08:00",
+        "had": {
+          "H": 4.0,
+          "D": 3.75,
+          "A": 1.62
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.55,
+          "U": 2.29
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.55,
+          "U": 2.29
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.85,
+          "A": 1.91
+        }
+      },
+      {
+        "match_id": "50082773",
+        "league": "UAE Pro League",
+        "home_team": "Al Nasr SC",
+        "away_team": "Khor Fakkan",
+        "kickoff_utc": "2026-12-24T20:50:00.000+08:00",
+        "had": {
+          "H": 1.51,
+          "D": 4.0,
+          "A": 4.55
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.33,
+          "U": 1.53
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.51,
+          "U": 2.38
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.76,
+          "A": 2.02
+        }
+      },
+      {
+        "match_id": "50082772",
+        "league": "Egyptian Premier League",
+        "home_team": "Al Ittihad Alexandria",
+        "away_team": "ZED FC",
+        "kickoff_utc": "2026-12-24T23:00:00.000+08:00",
+        "had": {
+          "H": 3.3,
+          "D": 2.73,
+          "A": 2.16
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.7,
+          "U": 1.39
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.7,
+          "U": 1.39
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.84,
+          "A": 1.92
+        }
+      },
+      {
+        "match_id": "50082800",
+        "league": "Egyptian Premier League",
+        "home_team": "Ceramica Cleopatra",
+        "away_team": "Al Ahly",
+        "kickoff_utc": "2026-12-25T02:00:00.000+08:00",
+        "had": {
+          "H": 4.85,
+          "D": 3.35,
+          "A": 1.59
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.15,
+          "U": 1.62
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.15,
+          "U": 1.62
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.86,
+          "A": 1.9
+        }
+      },
+      {
+        "match_id": "50082801",
+        "league": "Egyptian Premier League",
+        "home_team": "Petrojet FC",
+        "away_team": "Modern Sport FC",
+        "kickoff_utc": "2026-12-25T02:00:00.000+08:00",
+        "had": {
+          "H": 2.65,
+          "D": 2.95,
+          "A": 2.4
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.2,
+          "U": 1.59
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.2,
+          "U": 1.59
+        },
+        "ah": {
+          "line": 0.0,
+          "H": 1.97,
+          "A": 1.8
+        }
+      },
+      {
+        "match_id": "50082929",
+        "league": "Cup Competition",
+        "home_team": "Al Ahli Jeddah",
+        "away_team": "Al Nassr",
+        "kickoff_utc": "2026-12-24T00:00:00.000+08:00",
+        "had": {
+          "H": 2.94,
+          "D": 3.7,
+          "A": 1.91
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.12,
+          "U": 1.64
+        },
+        "ou25": null,
+        "ah": {
+          "line": 0.25,
+          "H": 1.98,
+          "A": 1.79
+        }
+      },
+      {
+        "match_id": "50082799",
+        "league": "UAE Pro League",
+        "home_team": "Sharjah FC",
+        "away_team": "Al Ain",
+        "kickoff_utc": "2026-12-24T23:35:00.000+08:00",
+        "had": {
+          "H": 4.25,
+          "D": 3.6,
+          "A": 1.61
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.72,
+          "U": 2.0
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.72,
+          "U": 2.0
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.84,
+          "A": 1.92
+        }
+      }
+    ]
   }
 ]
