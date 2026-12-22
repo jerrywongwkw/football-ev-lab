@@ -34,11 +34,14 @@ jobs:
       - name: Run Mode 3 Daily Settlement
         run: python -m src.mode3_ai.run_mode3 --mode settle
 
+      - name: Refresh Rolling Weekly History
+        run: python -m src.common.weekly_history --mode refresh
+
       - name: Commit and push settlement data and dashboard JSON
         run: |
           python -m src.common.ci_git_sync --configure-bot \
             --message "chore: daily settlement and mode3 preview update" \
-            --paths data/history data/db report public/data/dashboard_live.json
+            --paths data/history data/db report public/data/dashboard_live.json public/data/weekly_history.json
 
       - name: Deploy to Firebase Hosting (Spark)
         uses: FirebaseExtended/action-hosting-deploy@v0

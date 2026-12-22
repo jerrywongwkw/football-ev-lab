@@ -1,0 +1,53 @@
+name: Weekly Settlement & Archive (Mon 06:00 HKT)
+
+on:
+  schedule:
+    # Sunday 22:00 UTC == Monday 06:00 HKT (Asia/Hong_Kong)
+    - cron: '0 22 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard-deploy
+  cancel-in-progress: false
+
+jobs:
+  weekly-settle-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run 3-Mode Result Sync & Settlement
+        run: python -m src.mode3_ai.run_mode3 --mode settle
+
+      - name: Close & Archive Weekly History (Mon 06:00 HKT)
+        run: python -m src.common.weekly_history --mode weekly-close
+
+      - name: Commit and push weekly history, ledgers, reports, and dashboard JSON
+        run: |
+          python -m src.common.ci_git_sync --configure-bot \
+            --message "chore: weekly settlement archive (Mon 06:00 HKT)" \
+            --paths public/data/weekly_history.json data/history/weekly_history.json data/history data/db report public/data/dashboard_live.json
+
+      - name: Deploy to Firebase Hosting (Spark)
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: football-ev-lab

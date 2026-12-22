@@ -11,6 +11,7 @@ from pathlib import Path
 
 ALLOWED_AUTO_RESOLVE_PREFIXES = (
     "public/data/dashboard_live.json",
+    "public/data/weekly_history.json",
     "data/snapshots/",
     "data/history/",
     "data/db/",

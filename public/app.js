@@ -9,6 +9,8 @@
 
   const state = {
     data: null,
+    weeklyData: null,
+    weeklySelected: { mode1: null, mode2: null, mode3: null },
     expandedIds: new Set(),
     mode1Market: "1X2",
     mode2Pos: "ALL",
@@ -72,6 +74,32 @@
     m3StratBody: document.getElementById("m3-strat-body"),
     m3PredsBody: document.getElementById("m3-preds-body"),
     m3EvoBody: document.getElementById("m3-evo-body"),
+    weekly: {
+      mode1: {
+        badge: document.getElementById("m1-weekly-badge"),
+        select: document.getElementById("m1-weekly-select"),
+        status: document.getElementById("m1-weekly-status"),
+        kpi: document.getElementById("m1-weekly-kpi"),
+        tbody: document.getElementById("m1-weekly-tbody"),
+        mobile: document.getElementById("m1-weekly-mobile"),
+      },
+      mode2: {
+        badge: document.getElementById("m2-weekly-badge"),
+        select: document.getElementById("m2-weekly-select"),
+        status: document.getElementById("m2-weekly-status"),
+        kpi: document.getElementById("m2-weekly-kpi"),
+        tbody: document.getElementById("m2-weekly-tbody"),
+        mobile: document.getElementById("m2-weekly-mobile"),
+      },
+      mode3: {
+        badge: document.getElementById("m3-weekly-badge"),
+        select: document.getElementById("m3-weekly-select"),
+        status: document.getElementById("m3-weekly-status"),
+        kpi: document.getElementById("m3-weekly-kpi"),
+        tbody: document.getElementById("m3-weekly-tbody"),
+        mobile: document.getElementById("m3-weekly-mobile"),
+      },
+    },
   };
 
   function escapeHtml(str) {
@@ -1219,6 +1247,220 @@
     }
   }
 
+  function formatWeeklyOutcomeBadge(outcome, status) {
+    const out = String(outcome || "").toUpperCase();
+    const st = String(status || "").toUpperCase();
+    if (st !== "SETTLED" || !out) {
+      return '<span class="outcome-pill pending">待結算</span>';
+    }
+    const labels = {
+      WIN: ["全贏", "win"],
+      HALF_WIN: ["贏半", "win"],
+      PUSH: ["走盤", "push"],
+      HALF_LOSS: ["輸半", "loss"],
+      LOSS: ["全輸", "loss"],
+    };
+    const [txt, cls] = labels[out] || [out, "pending"];
+    return `<span class="outcome-pill ${cls}">${escapeHtml(txt)}</span>`;
+  }
+
+  function formatWeekStatusLabel(status) {
+    if (status === "CURRENT") return { text: "本週進行中", cls: "badge-chip pos" };
+    if (status === "PARTIAL_PENDING") return { text: "部分待結算", cls: "badge-chip warn" };
+    return { text: "已封存結算", cls: "badge-chip" };
+  }
+
+  function renderWeeklyMode(modeKey) {
+    const ui = (els.weekly || {})[modeKey];
+    if (!ui || !ui.tbody || !ui.mobile) return;
+
+    const mData = ((state.weeklyData || {}).modes || {})[modeKey];
+    const weeks = (mData && Array.isArray(mData.weeks)) ? mData.weeks : [];
+    if (!weeks.length) {
+      if (ui.badge) ui.badge.textContent = "尚無紀錄";
+      if (ui.select) ui.select.innerHTML = '<option value="">尚無週期資料</option>';
+      if (ui.status) {
+        ui.status.textContent = "無紀錄";
+        ui.status.className = "badge-chip";
+      }
+      if (ui.kpi) ui.kpi.innerHTML = "";
+      ui.tbody.innerHTML = '<tr><td colspan="8" class="empty-cell">尚無每週過往紀錄（將於每日結算及週一 06:00 HKT 自動更新）</td></tr>';
+      ui.mobile.innerHTML = '<div class="coupon-empty">尚無每週過往紀錄</div>';
+      return;
+    }
+
+    // Default to current week if it has bets, otherwise latest week with bets, else first week
+    let selectedId = state.weeklySelected[modeKey];
+    if (!selectedId || !weeks.some((w) => w.week_id === selectedId)) {
+      const withBets = weeks.find((w) => (w.kpi || {}).total > 0);
+      selectedId = (withBets || weeks[0]).week_id;
+      state.weeklySelected[modeKey] = selectedId;
+    }
+
+    if (ui.select) {
+      ui.select.innerHTML = weeks
+        .map((w) => {
+          const stTxt = w.status === "CURRENT" ? "本週" : (w.status === "PARTIAL_PENDING" ? "補算中" : "已結算");
+          const cnt = (w.kpi || {}).total ?? 0;
+          const roi = Number((w.kpi || {}).roi_pct ?? 0);
+          const roiTxt = cnt > 0 ? ` · ${roi >= 0 ? "+" : ""}${roi.toFixed(1)}%` : "";
+          const selAttr = w.week_id === selectedId ? " selected" : "";
+          return `<option value="${escapeHtml(w.week_id)}"${selAttr}>[${stTxt}] ${escapeHtml(w.label)} (${cnt}筆${roiTxt})</option>`;
+        })
+        .join("");
+    }
+
+    const week = weeks.find((w) => w.week_id === selectedId) || weeks[0];
+    const kpi = week.kpi || {};
+    const stInfo = formatWeekStatusLabel(week.status);
+    if (ui.status) {
+      ui.status.textContent = stInfo.text;
+      ui.status.className = stInfo.cls;
+    }
+    if (ui.badge) {
+      const prefix = week.status === "CURRENT" ? "本週" : "已選週";
+      const roiVal = Number(kpi.roi_pct ?? 0);
+      ui.badge.textContent = kpi.total > 0
+        ? `${prefix} ${kpi.total}筆 · ROI ${roiVal >= 0 ? "+" : ""}${roiVal.toFixed(1)}%`
+        : `${prefix} 0 筆`;
+      ui.badge.className = roiVal > 0 && kpi.settled > 0 ? "summary-badge accent" : "summary-badge";
+    }
+
+    if (ui.kpi) {
+      const pnl = Number(kpi.total_pnl_unit ?? 0);
+      const roi = Number(kpi.roi_pct ?? 0);
+      const clvText = kpi.avg_clv_pct !== null && kpi.avg_clv_pct !== undefined
+        ? `${Number(kpi.avg_clv_pct) >= 0 ? "+" : ""}${Number(kpi.avg_clv_pct).toFixed(2)}%`
+        : "--";
+      const pnlCls = pnl > 0 ? "pos" : (pnl < 0 ? "ev-neg" : "");
+      ui.kpi.innerHTML = `
+        <div class="kpi-box"><div class="kpi-label">總筆數</div><div class="kpi-val">${kpi.total ?? 0}</div></div>
+        <div class="kpi-box"><div class="kpi-label">已結算 / 待結算</div><div class="kpi-val">${kpi.settled ?? 0} / ${kpi.pending ?? 0}</div></div>
+        <div class="kpi-box"><div class="kpi-label">勝率（含贏半）</div><div class="kpi-val sky">${Number(kpi.win_or_half_rate_pct ?? 0).toFixed(1)}%</div></div>
+        <div class="kpi-box"><div class="kpi-label">走盤數</div><div class="kpi-val">${kpi.pushes ?? 0}</div></div>
+        <div class="kpi-box"><div class="kpi-label">總損益 (unit)</div><div class="kpi-val ${pnlCls}">${pnl >= 0 ? "+" : ""}${pnl.toFixed(2)}</div></div>
+        <div class="kpi-box"><div class="kpi-label">ROI%</div><div class="kpi-val ${pnlCls}">${roi >= 0 ? "+" : ""}${roi.toFixed(2)}%</div></div>
+        <div class="kpi-box span-full-mobile"><div class="kpi-label">平均 CLV%</div><div class="kpi-val yellow">${clvText}</div></div>
+      `;
+    }
+
+    const items = Array.isArray(week.items) ? week.items : [];
+    if (!items.length) {
+      const emptyMsg = week.details_archived
+        ? "此歷史週期僅保留彙總 KPI（明細已精簡封存）"
+        : "此週期尚無符合條件之紀錄";
+      ui.tbody.innerHTML = `<tr><td colspan="8" class="empty-cell">${escapeHtml(emptyMsg)}</td></tr>`;
+      ui.mobile.innerHTML = `<div class="coupon-empty">${escapeHtml(emptyMsg)}</div>`;
+      return;
+    }
+
+    ui.tbody.innerHTML = items
+      .map((it) => {
+        const lineTxt = it.line ? ` (${escapeHtml(it.line)})` : "";
+        const mktTxt = `${escapeHtml(it.market)} ${escapeHtml(it.selection)}${lineTxt}`;
+        const oddsTxt = it.odds != null ? Number(it.odds).toFixed(2) : "--";
+        const probTxt = it.prob_pct != null ? `${Number(it.prob_pct).toFixed(1)}%` : "--";
+        const evVal = it.ev_pct != null ? Number(it.ev_pct) : null;
+        const evTxt = evVal != null ? `${evVal >= 0 ? "+" : ""}${evVal.toFixed(2)}%` : "--";
+        const evCls = evVal != null ? (evVal > 0 ? "ev-pos" : "ev-neg") : "";
+        const pnlVal = it.pnl_unit != null ? Number(it.pnl_unit) : null;
+        const pnlTxt = pnlVal != null ? `${pnlVal >= 0 ? "+" : ""}${pnlVal.toFixed(2)}` : "--";
+        const pnlCls = pnlVal != null ? (pnlVal > 0 ? "ev-pos" : (pnlVal < 0 ? "ev-neg" : "")) : "";
+        return `
+          <tr>
+            <td>
+              <div style="font-weight:700;">${escapeHtml(it.home_team)} <span style="color:var(--text-muted);font-weight:400;">vs</span> ${escapeHtml(it.away_team)}</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escapeHtml(it.kickoff_hkt || "--")} · ${escapeHtml(it.league || "")}</div>
+            </td>
+            <td><span class="badge-chip">${mktTxt}</span></td>
+            <td class="num-r" style="color:var(--b365-yellow);font-weight:700;">${oddsTxt}</td>
+            <td class="num-r">${probTxt}</td>
+            <td class="num-r ${evCls}">${evTxt}</td>
+            <td class="num-c">${escapeHtml(it.score || "--")}</td>
+            <td class="num-c">${formatWeeklyOutcomeBadge(it.outcome, it.status)}</td>
+            <td class="num-r ${pnlCls}" style="font-weight:700;">${pnlTxt}</td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    ui.mobile.innerHTML = items
+      .map((it) => {
+        const lineTxt = it.line ? ` (${escapeHtml(it.line)})` : "";
+        const mktTxt = `${escapeHtml(it.market)} ${escapeHtml(it.selection)}${lineTxt}`;
+        const oddsTxt = it.odds != null ? Number(it.odds).toFixed(2) : "--";
+        const probTxt = it.prob_pct != null ? `${Number(it.prob_pct).toFixed(1)}%` : "--";
+        const evVal = it.ev_pct != null ? Number(it.ev_pct) : null;
+        const evTxt = evVal != null ? `${evVal >= 0 ? "+" : ""}${evVal.toFixed(2)}%` : "--";
+        const evCls = evVal != null ? (evVal > 0 ? "ev-pos" : "ev-neg") : "";
+        const pnlVal = it.pnl_unit != null ? Number(it.pnl_unit) : null;
+        const pnlTxt = pnlVal != null ? `${pnlVal >= 0 ? "+" : ""}${pnlVal.toFixed(2)}u` : "--";
+        const pnlCls = pnlVal != null ? (pnlVal > 0 ? "ev-pos" : (pnlVal < 0 ? "ev-neg" : "")) : "";
+        return `
+          <div class="weekly-mobile-card">
+            <div class="weekly-mobile-top">
+              <div style="min-width:0;">
+                <div class="b365-match-teams">${escapeHtml(it.home_team)} vs ${escapeHtml(it.away_team)}</div>
+                <div class="weekly-mobile-meta">
+                  <span>${escapeHtml(it.kickoff_hkt || "--")}</span>
+                  <span>· ${escapeHtml(it.league || "")}</span>
+                  <span>· 比分 ${escapeHtml(it.score || "--")}</span>
+                </div>
+              </div>
+              ${formatWeeklyOutcomeBadge(it.outcome, it.status)}
+            </div>
+            <div class="weekly-mobile-metrics">
+              <div class="weekly-metric-cell"><span class="weekly-metric-lbl">盤口</span><span style="font-weight:700;">${mktTxt}</span></div>
+              <div class="weekly-metric-cell"><span class="weekly-metric-lbl">賠率 / 機率</span><span style="color:var(--b365-yellow);font-weight:700;">${oddsTxt} <span style="color:var(--text-muted);font-weight:400;">(${probTxt})</span></span></div>
+              <div class="weekly-metric-cell"><span class="weekly-metric-lbl">EV%</span><span class="${evCls}" style="font-weight:700;">${evTxt}</span></div>
+              <div class="weekly-metric-cell"><span class="weekly-metric-lbl">損益</span><span class="${pnlCls}" style="font-weight:700;">${pnlTxt}</span></div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderAllWeeklyHistory() {
+    ["mode1", "mode2", "mode3"].forEach((mk) => {
+      try {
+        renderWeeklyMode(mk);
+      } catch (err) {
+        const ui = (els.weekly || {})[mk];
+        if (ui && ui.tbody) {
+          ui.tbody.innerHTML = `<tr><td colspan="8" class="empty-cell">週報渲染失敗（${escapeHtml(err.message)}）</td></tr>`;
+        }
+      }
+    });
+  }
+
+  function setupWeeklySelectors() {
+    ["mode1", "mode2", "mode3"].forEach((mk) => {
+      const sel = ((els.weekly || {})[mk] || {}).select;
+      if (!sel) return;
+      sel.addEventListener("change", () => {
+        state.weeklySelected[mk] = sel.value;
+        renderWeeklyMode(mk);
+      });
+    });
+  }
+
+  async function loadWeeklyHistory() {
+    try {
+      const resp = await fetch(`./data/weekly_history.json?t=${Date.now()}`, {
+        cache: "no-store",
+      });
+      if (!resp.ok) {
+        state.weeklyData = null;
+      } else {
+        state.weeklyData = await resp.json();
+      }
+    } catch (_err) {
+      state.weeklyData = null;
+    }
+    renderAllWeeklyHistory();
+  }
+
   async function loadDashboard(showToastOnDone = false) {
     if (els.reloadBtn) {
       els.reloadBtn.disabled = true;
@@ -1293,10 +1535,21 @@
   setupToggleAll();
   setupMode1MarketTabs();
   setupMode2Filters();
+  setupWeeklySelectors();
   setupCloudSettingsModal();
   updateCloudControls();
-  if (els.reloadBtn) els.reloadBtn.addEventListener("click", () => loadDashboard(true));
-  if (els.topRefreshBtn) els.topRefreshBtn.addEventListener("click", () => loadDashboard(true));
+  if (els.reloadBtn) {
+    els.reloadBtn.addEventListener("click", () => {
+      loadDashboard(true);
+      loadWeeklyHistory();
+    });
+  }
+  if (els.topRefreshBtn) {
+    els.topRefreshBtn.addEventListener("click", () => {
+      loadDashboard(true);
+      loadWeeklyHistory();
+    });
+  }
   if (els.cloudDispatchBtn) els.cloudDispatchBtn.addEventListener("click", triggerCloudDispatch);
   if (els.filterView) els.filterView.addEventListener("change", renderMatches);
   if (els.filterLeague) els.filterLeague.addEventListener("change", renderMatches);
@@ -1304,4 +1557,5 @@
   if (els.filterSteam) els.filterSteam.addEventListener("change", renderMatches);
 
   loadDashboard(false);
+  loadWeeklyHistory();
 })();

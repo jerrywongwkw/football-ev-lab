@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Football EV Lab — 量化賠率研究儀表板</title>
-  <link rel="stylesheet" href="./style.css?v=20261218c" />
+  <link rel="stylesheet" href="./style.css?v=20261222a" />
 </head>
 <body>
   <!-- Sticky Bet365 Emerald Header + Sub-nav -->
@@ -193,6 +193,49 @@
           <div id="matches-mobile-body" class="mobile-match-list"></div>
         </div>
       </details>
+
+      <!-- Mode 1 Weekly Settled History (Default Collapsed) -->
+      <details class="collapsible-card">
+        <summary>
+          <div class="summary-left">
+            <span class="chevron">▶</span>
+            <div class="summary-titles">
+              <h2 class="summary-title">每週過往紀錄（週一 06:00 HKT 結算）</h2>
+              <p class="summary-sub">固定週期 [週一 06:00 ~ 下週一 06:00 HKT]，每日滾動更新並於每週一自動封存</p>
+            </div>
+          </div>
+          <span id="m1-weekly-badge" class="summary-badge">--</span>
+        </summary>
+        <div class="card-body">
+          <div class="toolbar-row weekly-toolbar">
+            <select id="m1-weekly-select" class="b365-select weekly-select" aria-label="選擇 Mode 1 週期">
+              <option value="">載入週報中...</option>
+            </select>
+            <span id="m1-weekly-status" class="badge-chip">--</span>
+          </div>
+          <div id="m1-weekly-kpi" class="kpi-grid weekly-kpi-grid"></div>
+          <div class="desktop-only-matches table-scroll">
+            <table class="data-table sticky-col-table">
+              <thead>
+                <tr>
+                  <th>開賽 (HKT) / 賽事</th>
+                  <th>盤口 / 方向</th>
+                  <th class="num-r">賠率</th>
+                  <th class="num-r">公價機率</th>
+                  <th class="num-r">EV%</th>
+                  <th class="num-c">比分</th>
+                  <th class="num-c">判定</th>
+                  <th class="num-r">損益 (u)</th>
+                </tr>
+              </thead>
+              <tbody id="m1-weekly-tbody">
+                <tr><td colspan="8" class="empty-cell">載入週報資料中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="m1-weekly-mobile" class="mobile-match-list"></div>
+        </div>
+      </details>
     </section>
 
     <!-- Mode 2 View -->
@@ -353,6 +396,49 @@
               <tr><td colspan="4" class="empty-cell">載入資料中...</td></tr>
             </tbody>
           </table>
+        </div>
+      </details>
+
+      <!-- Mode 2 Weekly Settled History (Default Collapsed) -->
+      <details class="collapsible-card">
+        <summary>
+          <div class="summary-left">
+            <span class="chevron">▶</span>
+            <div class="summary-titles">
+              <h2 class="summary-title">每週過往紀錄（週一 06:00 HKT 結算）</h2>
+              <p class="summary-sub">固定週期 [週一 06:00 ~ 下週一 06:00 HKT]，每日滾動更新並於每週一自動封存</p>
+            </div>
+          </div>
+          <span id="m2-weekly-badge" class="summary-badge">--</span>
+        </summary>
+        <div class="card-body">
+          <div class="toolbar-row weekly-toolbar">
+            <select id="m2-weekly-select" class="b365-select weekly-select" aria-label="選擇 Mode 2 週期">
+              <option value="">載入週報中...</option>
+            </select>
+            <span id="m2-weekly-status" class="badge-chip">--</span>
+          </div>
+          <div id="m2-weekly-kpi" class="kpi-grid weekly-kpi-grid"></div>
+          <div class="desktop-only-matches table-scroll">
+            <table class="data-table sticky-col-table">
+              <thead>
+                <tr>
+                  <th>開賽 (HKT) / 賽事</th>
+                  <th>盤口 / 方向</th>
+                  <th class="num-r">賠率</th>
+                  <th class="num-r">模型機率</th>
+                  <th class="num-r">EV%</th>
+                  <th class="num-c">比分</th>
+                  <th class="num-c">判定</th>
+                  <th class="num-r">損益 (u)</th>
+                </tr>
+              </thead>
+              <tbody id="m2-weekly-tbody">
+                <tr><td colspan="8" class="empty-cell">載入週報資料中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="m2-weekly-mobile" class="mobile-match-list"></div>
         </div>
       </details>
     </section>
@@ -519,6 +605,49 @@
           </table>
         </div>
       </details>
+
+      <!-- Mode 3 Weekly Settled History (Default Collapsed) -->
+      <details class="collapsible-card">
+        <summary>
+          <div class="summary-left">
+            <span class="chevron">▶</span>
+            <div class="summary-titles">
+              <h2 class="summary-title">每週過往紀錄（週一 06:00 HKT 結算）</h2>
+              <p class="summary-sub">固定週期 [週一 06:00 ~ 下週一 06:00 HKT]，每日滾動更新並於每週一自動封存</p>
+            </div>
+          </div>
+          <span id="m3-weekly-badge" class="summary-badge">--</span>
+        </summary>
+        <div class="card-body">
+          <div class="toolbar-row weekly-toolbar">
+            <select id="m3-weekly-select" class="b365-select weekly-select" aria-label="選擇 Mode 3 週期">
+              <option value="">載入週報中...</option>
+            </select>
+            <span id="m3-weekly-status" class="badge-chip">--</span>
+          </div>
+          <div id="m3-weekly-kpi" class="kpi-grid weekly-kpi-grid"></div>
+          <div class="desktop-only-matches table-scroll">
+            <table class="data-table sticky-col-table">
+              <thead>
+                <tr>
+                  <th>開賽 (HKT) / 賽事</th>
+                  <th>盤口 / 方向</th>
+                  <th class="num-r">賠率</th>
+                  <th class="num-r">模型機率</th>
+                  <th class="num-r">EV%</th>
+                  <th class="num-c">比分</th>
+                  <th class="num-c">判定</th>
+                  <th class="num-r">損益 (u)</th>
+                </tr>
+              </thead>
+              <tbody id="m3-weekly-tbody">
+                <tr><td colspan="8" class="empty-cell">載入週報資料中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="m3-weekly-mobile" class="mobile-match-list"></div>
+        </div>
+      </details>
     </section>
   </main>
 
@@ -550,6 +679,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261218c"></script>
+  <script src="./app.js?v=20261222a"></script>
 </body>
 </html>

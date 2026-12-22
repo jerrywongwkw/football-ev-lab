@@ -26,6 +26,8 @@
 | `mode2_recent_review_latest.csv` | `src/common/recent_review.py` | 執行近期三模式回顧後自動覆寫 | Mode 2 近期英超預測與正 EV 對策逐筆結算明細 |
 | `mode3_recent_review_latest.md` | `src/common/recent_review.py` | 執行近期三模式回顧後自動覆寫 | Mode 3 近期英超預測機率、對比市場參考 LogLoss/Brier、方向命中與損益結算摘要 |
 | `mode3_recent_review_latest.csv` | `src/common/recent_review.py` | 執行近期三模式回顧後自動覆寫 | Mode 3 近期英超預測與結算逐筆明細 |
+| `weekly_summary_latest.md` | `src/common/weekly_history.py` | 每日滾動更新與每週一 06:00 HKT 封存時自動覆寫 | Mode 1 / 2 / 3 按 `[Mon 06:00 HKT, next Mon 06:00 HKT)` 切分之每週 KPI、ROI 與 CLV 彙總 |
+| `weekly_summary_latest.csv` | `src/common/weekly_history.py` | 每日滾動更新與每週一 06:00 HKT 封存時自動覆寫 | 三模式每週彙總結構化表（`模式`、`週期ID`、`週期區間(HKT)`、`週狀態`、`總筆數`、`已結算`、`待結算`、`勝/贏半/走/輸半/輸`、`勝率%`、`總損益`、`ROI%`、`平均CLV%`） |
 
 ## 手動從現有本地快照重建報表
 
