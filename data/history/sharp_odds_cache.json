@@ -1,27 +1,13 @@
 {
-  "fetched_at": "2026-12-21T14:50:26.484627+00:00",
-  "last_slot": "2026-12-21_22",
-  "remaining_credits": 470,
-  "used_credits": 30,
+  "fetched_at": "2026-12-22T10:46:12.657483+00:00",
+  "last_slot": "2026-12-22_18",
+  "remaining_credits": 469,
+  "used_credits": 31,
   "by_league": {
     "soccer_epl": {
-      "fetched_at": "2026-12-21T14:50:26.484627+00:00",
-      "last_slot": "2026-12-21_22",
-      "odds_by_match": {
-        "50082208": {
-          "source": "pinnacle",
-          "ah": {
-            "line": -0.5,
-            "home_point": -0.5,
-            "away_point": 0.5,
-            "H": 2.09,
-            "A": 1.85
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        }
-      }
+      "fetched_at": "2026-12-22T10:46:12.657483+00:00",
+      "last_slot": "2026-12-22_18",
+      "odds_by_match": {}
     },
     "soccer_germany_bundesliga": {
       "fetched_at": "2026-12-21T14:50:26.484627+00:00",
@@ -48,32 +34,5 @@
       }
     }
   },
-  "odds_by_match": {
-    "50082208": {
-      "source": "pinnacle",
-      "ah": {
-        "line": -0.5,
-        "home_point": -0.5,
-        "away_point": 0.5,
-        "H": 2.09,
-        "A": 1.85
-      },
-      "had": null,
-      "hilo": null,
-      "ou25": null
-    },
-    "50082283": {
-      "source": "pinnacle",
-      "ah": {
-        "line": -0.5,
-        "home_point": -0.5,
-        "away_point": 0.5,
-        "H": 1.95,
-        "A": 1.97
-      },
-      "had": null,
-      "hilo": null,
-      "ou25": null
-    }
-  }
+  "odds_by_match": {}
 }
