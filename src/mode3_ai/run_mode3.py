@@ -42,14 +42,22 @@ def run_backtest(
     step_size = 60 if use_mock else 190
     bt = run_walk_forward_backtest(df, min_train_matches=min_train, step_size=step_size)
 
+    prev_baseline: dict[str, Any] = {}
+    if baseline_path.exists():
+        try:
+            prev_baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            prev_baseline = {}
+
     seasons = sorted(df["season"].astype(str).unique().tolist())
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "league": cfg["code"],
-        "champion_version": "v1-market-anchored",
+        "champion_version": prev_baseline.get("champion_version") or "v1-market-anchored",
         "history_matches": int(len(df)),
         "seasons": seasons,
         "fetch_warning": err,
+        **({k: prev_baseline[k] for k in ("best_params", "nested_cv", "outer_holdout_metrics") if k in prev_baseline}),
         **bt,
     }
     baseline_path.parent.mkdir(parents=True, exist_ok=True)

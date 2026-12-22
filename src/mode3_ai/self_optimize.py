@@ -106,6 +106,8 @@ def _bt_with_params(
         },
         exp_decay_halflife=p.get("exp_decay_halflife"),
         eval_start_date=eval_start_date,
+        l2_reg=float(p.get("l2_reg", 0.05)),
+        max_logit_shift=float(p.get("max_logit_shift", 0.25)),
     )
 
 
@@ -137,8 +139,15 @@ def run_self_optimize(
         except (OSError, ValueError):
             baseline = {}
 
+    evo_log = load_evolution_log(evolution_log_path)
     champ_params = baseline.get("best_params") or {}
     champ_version = str(baseline.get("champion_version") or "v1-market-anchored")
+    if not champ_params:
+        promoted_entries = [e for e in evo_log if e.get("decision") == "PROMOTED" and e.get("best_params")]
+        if promoted_entries:
+            latest_champ = promoted_entries[-1]
+            champ_params = dict(latest_champ["best_params"])
+            champ_version = str(latest_champ.get("champion_version") or champ_version)
 
     # Evaluate Champion strictly on the unseen outer holdout set
     champ_outer_bt = _bt_with_params(
@@ -156,6 +165,8 @@ def run_self_optimize(
             "exp_decay_halflife": trial.suggest_categorical(
                 "exp_decay_halflife", [None, 380.0, 760.0]
             ),
+            "l2_reg": trial.suggest_float("l2_reg", 0.005, 0.10, log=True),
+            "max_logit_shift": trial.suggest_float("max_logit_shift", 0.15, 0.40),
         }
         res = _bt_with_params(inner_df, trial_params, min_train, step_size)
         return float(res["subsets"]["overall"]["metrics"]["model_c_market_anchored"]["log_loss"])
@@ -175,7 +186,6 @@ def run_self_optimize(
     promoted, decision = evaluate_champion_vs_challenger(champ_outer_mc, chal_outer_mc)
     now_iso = datetime.now(timezone.utc).isoformat()
 
-    evo_log = load_evolution_log(evolution_log_path)
     next_ver_num = sum(1 for e in evo_log if e.get("decision") == "PROMOTED") + 2
     new_version = f"v{next_ver_num}-nested" if promoted else champ_version
 

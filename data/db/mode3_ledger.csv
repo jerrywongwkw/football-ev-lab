@@ -1,1 +1,6 @@
 ﻿ledger_key,match_key,recorded_at,league,match_date,home_team,away_team,market,selection,line,odds,model_prob,ev_pct,kelly_pct,stake,status,outcome,pnl_unit,settled_at
+2026-12-19|bournemouth|coventry city|HAD|A|,2026-12-19|bournemouth|coventry city,2026-12-17T16:15:35.441572+00:00,EPL,2026-12-19,AFC Bournemouth,Coventry City,HAD,A,,7.33,0.2327,70.57,0.0,1.0,SETTLED,LOSS,-1.0,2026-12-22T14:14:41.342569+00:00
+2026-12-19|brentford|newcastle united|HAD|D|,2026-12-19|brentford|newcastle united,2026-12-17T16:15:35.441572+00:00,EPL,2026-12-19,Brentford,Newcastle United,HAD,D,,3.76,0.2856,7.39,0.0,1.0,SETTLED,LOSS,-1.0,2026-12-22T14:14:41.342569+00:00
+2026-12-19|leeds united|fulham|HAD|A|,2026-12-19|leeds united|fulham,2026-12-17T16:15:35.441572+00:00,EPL,2026-12-19,Leeds United,Fulham,HAD,A,,4.38,0.2826,23.78,0.0,1.0,SETTLED,LOSS,-1.0,2026-12-22T14:14:41.342569+00:00
+2026-12-19|liverpool|tottenham hotspur|HAD|D|,2026-12-19|liverpool|tottenham hotspur,2026-12-17T16:15:35.441572+00:00,EPL,2026-12-19,Liverpool,Tottenham Hotspur,HAD,D,,3.79,0.2863,8.51,0.0,1.0,SETTLED,LOSS,-1.0,2026-12-22T14:14:41.342569+00:00
+2026-12-19|manchester city|hull city|HAD|A|,2026-12-19|manchester city|hull city,2026-12-17T16:15:35.441572+00:00,EPL,2026-12-19,Manchester City,Hull City,HAD,A,,9.55,0.2743,161.96,0.0,1.0,SETTLED,LOSS,-1.0,2026-12-22T14:14:41.342569+00:00

@@ -201,6 +201,12 @@ def ensure_report_readme(report_dir: Path = DEFAULT_REPORT_DIR) -> Path:
 | `mode2_backtest_latest.csv` | `src/mode2_players/backtest_mode2.py` | 執行 Mode 2 當季逐輪無洩漏回測後自動覆寫 | 結構化 Mode 2 回測指標（`類別`、`市場`、`分層`、`LogLoss`、`Brier`、`準確率/勝率%`、`注數`、`ROI%`） |
 | `db_settlement_summary_latest.md` | `src/mode3_ai/settlement.py` | 每日賽果統一結算後自動覆寫 | `data/db/matches_results.csv` 場數與讓球覆蓋率，及 Mode 1 / Mode 2 / Mode 3 帳本實盤結算損益與 ROI |
 | `db_settlement_summary_latest.csv` | `src/mode3_ai/settlement.py` | 每日賽果統一結算後自動覆寫 | 結構化帳本結算表（`模式`、`總筆數`、`已結算`、`新增結算`、`勝/贏半數`、`走盤數`、`總損益(unit)`、`ROI%`） |
+| `mode1_above_fair_study_latest.md` | `src/mode1_odds/above_fair_study.py` | 執行 Mode 1 高於公價全買研究後自動覆寫 | `EV > 0%` 全樣本（1X2 / AH / O/U 2.5）口徑 A（首見）vs 口徑 B（臨場／Peak EV）實戰結算、盤口與 EV 區間拆解及逐筆明細 |
+| `mode1_above_fair_study_latest.csv` | `src/mode1_odds/above_fair_study.py` | 執行 Mode 1 高於公價全買研究後自動覆寫 | Mode 1 高於公價逐筆明細（開賽日、聯賽、對賽、盤口、方向、盤口線、首見／臨場／最高賠率與 EV%、收盤參考、CLV%、賽果與損益） |
+| `mode2_recent_review_latest.md` | `src/common/recent_review.py` | 執行近期三模式回顧後自動覆寫 | Mode 2 近期英超全預測方向（1X2 / O/U 2.5 / 衍生 AH）與正 EV 建議逐筆結算、實際比分與損益摘要 |
+| `mode2_recent_review_latest.csv` | `src/common/recent_review.py` | 執行近期三模式回顧後自動覆寫 | Mode 2 近期英超預測與正 EV 對策逐筆結算明細 |
+| `mode3_recent_review_latest.md` | `src/common/recent_review.py` | 執行近期三模式回顧後自動覆寫 | Mode 3 近期英超預測機率、對比市場參考 LogLoss/Brier、方向命中與損益結算摘要 |
+| `mode3_recent_review_latest.csv` | `src/common/recent_review.py` | 執行近期三模式回顧後自動覆寫 | Mode 3 近期英超預測與結算逐筆明細 |
 
 ## 手動從現有本地快照重建報表
 

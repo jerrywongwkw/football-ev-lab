@@ -1,0 +1,1107 @@
+{
+  "updated_at": "2026-12-22T14:14:26.222000+00:00",
+  "period": "2026-12-17..2026-12-22",
+  "snapshot_coverage": {
+    "start_date": "2026-12-17",
+    "end_date": "2026-12-22",
+    "expected_days": 6,
+    "available_days": 6,
+    "missing_dates": [],
+    "entries_by_day": {
+      "2026-12-17": 27,
+      "2026-12-18": 28,
+      "2026-12-19": 32,
+      "2026-12-20": 27,
+      "2026-12-21": 23,
+      "2026-12-22": 15
+    }
+  },
+  "scanned_dashboard_commits": 165,
+  "total_snapshot_triggers": 89,
+  "unique_opportunities": 14,
+  "methods": {
+    "first_seen": {
+      "overall": {
+        "opportunities": 14,
+        "settled": 14,
+        "pending": 0,
+        "counts": {
+          "WIN": 7,
+          "HALF_WIN": 0,
+          "PUSH": 1,
+          "HALF_LOSS": 1,
+          "LOSS": 5
+        },
+        "win_or_half_rate_pct": 50.0,
+        "avg_odds": 2.064,
+        "avg_ev_pct": 1.25,
+        "total_pnl_unit": 1.78,
+        "roi_pct": 12.71,
+        "avg_clv_pct": -3.13
+      },
+      "by_market": {
+        "1X2": {
+          "opportunities": 1,
+          "settled": 1,
+          "pending": 0,
+          "counts": {
+            "WIN": 1,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 0
+          },
+          "win_or_half_rate_pct": 100.0,
+          "avg_odds": 2.47,
+          "avg_ev_pct": 0.56,
+          "total_pnl_unit": 1.47,
+          "roi_pct": 147.0,
+          "avg_clv_pct": 1.81
+        },
+        "AH": {
+          "opportunities": 7,
+          "settled": 7,
+          "pending": 0,
+          "counts": {
+            "WIN": 4,
+            "HALF_WIN": 0,
+            "PUSH": 1,
+            "HALF_LOSS": 1,
+            "LOSS": 1
+          },
+          "win_or_half_rate_pct": 57.14,
+          "avg_odds": 2.034,
+          "avg_ev_pct": 0.84,
+          "total_pnl_unit": 2.81,
+          "roi_pct": 40.14,
+          "avg_clv_pct": -1.35
+        },
+        "OU25": {
+          "opportunities": 6,
+          "settled": 6,
+          "pending": 0,
+          "counts": {
+            "WIN": 2,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 4
+          },
+          "win_or_half_rate_pct": 33.33,
+          "avg_odds": 2.03,
+          "avg_ev_pct": 1.83,
+          "total_pnl_unit": -2.5,
+          "roi_pct": -41.67,
+          "avg_clv_pct": -6.03
+        }
+      },
+      "by_ev_bucket": {
+        "0-2%": {
+          "opportunities": 12,
+          "settled": 12,
+          "pending": 0,
+          "counts": {
+            "WIN": 6,
+            "HALF_WIN": 0,
+            "PUSH": 1,
+            "HALF_LOSS": 1,
+            "LOSS": 4
+          },
+          "win_or_half_rate_pct": 50.0,
+          "avg_odds": 2.028,
+          "avg_ev_pct": 0.79,
+          "total_pnl_unit": 1.66,
+          "roi_pct": 13.83,
+          "avg_clv_pct": -3.29
+        },
+        "2-3%": {
+          "opportunities": 1,
+          "settled": 1,
+          "pending": 0,
+          "counts": {
+            "WIN": 1,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 0
+          },
+          "win_or_half_rate_pct": 100.0,
+          "avg_odds": 2.12,
+          "avg_ev_pct": 2.09,
+          "total_pnl_unit": 1.12,
+          "roi_pct": 112.0,
+          "avg_clv_pct": 2.07
+        },
+        "3-5%": {
+          "opportunities": 0,
+          "settled": 0,
+          "pending": 0,
+          "counts": {
+            "WIN": 0,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 0
+          },
+          "win_or_half_rate_pct": 0.0,
+          "avg_odds": 0.0,
+          "avg_ev_pct": 0.0,
+          "total_pnl_unit": 0,
+          "roi_pct": 0.0,
+          "avg_clv_pct": null
+        },
+        ">5%": {
+          "opportunities": 1,
+          "settled": 1,
+          "pending": 0,
+          "counts": {
+            "WIN": 0,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 1
+          },
+          "win_or_half_rate_pct": 0.0,
+          "avg_odds": 2.43,
+          "avg_ev_pct": 5.87,
+          "total_pnl_unit": -1.0,
+          "roi_pct": -100.0,
+          "avg_clv_pct": -6.36
+        }
+      }
+    },
+    "last_seen": {
+      "overall": {
+        "opportunities": 14,
+        "settled": 14,
+        "pending": 0,
+        "counts": {
+          "WIN": 7,
+          "HALF_WIN": 0,
+          "PUSH": 1,
+          "HALF_LOSS": 1,
+          "LOSS": 5
+        },
+        "win_or_half_rate_pct": 50.0,
+        "avg_odds": 2.068,
+        "avg_ev_pct": 1.47,
+        "total_pnl_unit": 1.75,
+        "roi_pct": 12.5,
+        "avg_clv_pct": -3.01
+      },
+      "by_market": {
+        "1X2": {
+          "opportunities": 1,
+          "settled": 1,
+          "pending": 0,
+          "counts": {
+            "WIN": 1,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 0
+          },
+          "win_or_half_rate_pct": 100.0,
+          "avg_odds": 2.47,
+          "avg_ev_pct": 0.56,
+          "total_pnl_unit": 1.47,
+          "roi_pct": 147.0,
+          "avg_clv_pct": 1.81
+        },
+        "AH": {
+          "opportunities": 7,
+          "settled": 7,
+          "pending": 0,
+          "counts": {
+            "WIN": 4,
+            "HALF_WIN": 0,
+            "PUSH": 1,
+            "HALF_LOSS": 1,
+            "LOSS": 1
+          },
+          "win_or_half_rate_pct": 57.14,
+          "avg_odds": 2.03,
+          "avg_ev_pct": 0.64,
+          "total_pnl_unit": 2.78,
+          "roi_pct": 39.71,
+          "avg_clv_pct": -1.55
+        },
+        "OU25": {
+          "opportunities": 6,
+          "settled": 6,
+          "pending": 0,
+          "counts": {
+            "WIN": 2,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 4
+          },
+          "win_or_half_rate_pct": 33.33,
+          "avg_odds": 2.045,
+          "avg_ev_pct": 2.58,
+          "total_pnl_unit": -2.5,
+          "roi_pct": -41.67,
+          "avg_clv_pct": -5.51
+        }
+      },
+      "by_ev_bucket": {
+        "0-2%": {
+          "opportunities": 13,
+          "settled": 13,
+          "pending": 0,
+          "counts": {
+            "WIN": 7,
+            "HALF_WIN": 0,
+            "PUSH": 1,
+            "HALF_LOSS": 1,
+            "LOSS": 4
+          },
+          "win_or_half_rate_pct": 53.85,
+          "avg_odds": 2.031,
+          "avg_ev_pct": 0.73,
+          "total_pnl_unit": 2.75,
+          "roi_pct": 21.15,
+          "avg_clv_pct": -3.11
+        },
+        "2-3%": {
+          "opportunities": 0,
+          "settled": 0,
+          "pending": 0,
+          "counts": {
+            "WIN": 0,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 0
+          },
+          "win_or_half_rate_pct": 0.0,
+          "avg_odds": 0.0,
+          "avg_ev_pct": 0.0,
+          "total_pnl_unit": 0,
+          "roi_pct": 0.0,
+          "avg_clv_pct": null
+        },
+        "3-5%": {
+          "opportunities": 0,
+          "settled": 0,
+          "pending": 0,
+          "counts": {
+            "WIN": 0,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 0
+          },
+          "win_or_half_rate_pct": 0.0,
+          "avg_odds": 0.0,
+          "avg_ev_pct": 0.0,
+          "total_pnl_unit": 0,
+          "roi_pct": 0.0,
+          "avg_clv_pct": null
+        },
+        ">5%": {
+          "opportunities": 1,
+          "settled": 1,
+          "pending": 0,
+          "counts": {
+            "WIN": 0,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 1
+          },
+          "win_or_half_rate_pct": 0.0,
+          "avg_odds": 2.55,
+          "avg_ev_pct": 11.09,
+          "total_pnl_unit": -1.0,
+          "roi_pct": -100.0,
+          "avg_clv_pct": -1.73
+        }
+      }
+    },
+    "peak_ev": {
+      "overall": {
+        "opportunities": 14,
+        "settled": 14,
+        "pending": 0,
+        "counts": {
+          "WIN": 7,
+          "HALF_WIN": 0,
+          "PUSH": 1,
+          "HALF_LOSS": 1,
+          "LOSS": 5
+        },
+        "win_or_half_rate_pct": 50.0,
+        "avg_odds": 2.07,
+        "avg_ev_pct": 1.68,
+        "total_pnl_unit": 1.78,
+        "roi_pct": 12.71,
+        "avg_clv_pct": null
+      },
+      "by_market": {
+        "1X2": {
+          "opportunities": 1,
+          "settled": 1,
+          "pending": 0,
+          "counts": {
+            "WIN": 1,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 0
+          },
+          "win_or_half_rate_pct": 100.0,
+          "avg_odds": 2.47,
+          "avg_ev_pct": 0.56,
+          "total_pnl_unit": 1.47,
+          "roi_pct": 147.0,
+          "avg_clv_pct": null
+        },
+        "AH": {
+          "opportunities": 7,
+          "settled": 7,
+          "pending": 0,
+          "counts": {
+            "WIN": 4,
+            "HALF_WIN": 0,
+            "PUSH": 1,
+            "HALF_LOSS": 1,
+            "LOSS": 1
+          },
+          "win_or_half_rate_pct": 57.14,
+          "avg_odds": 2.034,
+          "avg_ev_pct": 0.84,
+          "total_pnl_unit": 2.81,
+          "roi_pct": 40.14,
+          "avg_clv_pct": null
+        },
+        "OU25": {
+          "opportunities": 6,
+          "settled": 6,
+          "pending": 0,
+          "counts": {
+            "WIN": 2,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 4
+          },
+          "win_or_half_rate_pct": 33.33,
+          "avg_odds": 2.045,
+          "avg_ev_pct": 2.84,
+          "total_pnl_unit": -2.5,
+          "roi_pct": -41.67,
+          "avg_clv_pct": null
+        }
+      },
+      "by_ev_bucket": {
+        "0-2%": {
+          "opportunities": 12,
+          "settled": 12,
+          "pending": 0,
+          "counts": {
+            "WIN": 6,
+            "HALF_WIN": 0,
+            "PUSH": 1,
+            "HALF_LOSS": 1,
+            "LOSS": 4
+          },
+          "win_or_half_rate_pct": 50.0,
+          "avg_odds": 2.026,
+          "avg_ev_pct": 0.86,
+          "total_pnl_unit": 1.66,
+          "roi_pct": 13.83,
+          "avg_clv_pct": null
+        },
+        "2-3%": {
+          "opportunities": 1,
+          "settled": 1,
+          "pending": 0,
+          "counts": {
+            "WIN": 1,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 0
+          },
+          "win_or_half_rate_pct": 100.0,
+          "avg_odds": 2.12,
+          "avg_ev_pct": 2.09,
+          "total_pnl_unit": 1.12,
+          "roi_pct": 112.0,
+          "avg_clv_pct": null
+        },
+        "3-5%": {
+          "opportunities": 0,
+          "settled": 0,
+          "pending": 0,
+          "counts": {
+            "WIN": 0,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 0
+          },
+          "win_or_half_rate_pct": 0.0,
+          "avg_odds": 0.0,
+          "avg_ev_pct": 0.0,
+          "total_pnl_unit": 0,
+          "roi_pct": 0.0,
+          "avg_clv_pct": null
+        },
+        ">5%": {
+          "opportunities": 1,
+          "settled": 1,
+          "pending": 0,
+          "counts": {
+            "WIN": 0,
+            "HALF_WIN": 0,
+            "PUSH": 0,
+            "HALF_LOSS": 0,
+            "LOSS": 1
+          },
+          "win_or_half_rate_pct": 0.0,
+          "avg_odds": 2.55,
+          "avg_ev_pct": 11.09,
+          "total_pnl_unit": -1.0,
+          "roi_pct": -100.0,
+          "avg_clv_pct": null
+        }
+      }
+    }
+  },
+  "opportunities": [
+    {
+      "match_date": "2026-12-19",
+      "kickoff_utc": "2026-12-19T22:30:00.000+08:00",
+      "league": "German Division 1",
+      "home_team": "Elversberg",
+      "away_team": "Hamburg",
+      "market": "AH",
+      "selection": "A",
+      "line": "-0.75",
+      "trigger_count": 2,
+      "first_seen": {
+        "timestamp": "2026-12-19T12:41:04.691729+00:00",
+        "hkjc_odds": 2.04,
+        "fair_odds": 2.011,
+        "ev_pct": 1.46,
+        "clv_pct": -3.73,
+        "outcome": "WIN",
+        "pnl_unit": 1.04
+      },
+      "last_seen": {
+        "timestamp": "2026-12-19T12:41:04.691729+00:00",
+        "hkjc_odds": 2.04,
+        "fair_odds": 2.011,
+        "ev_pct": 1.46,
+        "clv_pct": -3.73,
+        "outcome": "WIN",
+        "pnl_unit": 1.04
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-19T12:41:04.691729+00:00",
+        "hkjc_odds": 2.04,
+        "fair_odds": 2.011,
+        "ev_pct": 1.46,
+        "outcome": "WIN",
+        "pnl_unit": 1.04
+      },
+      "close_fair_odds": 2.119,
+      "ref_sources": [
+        "pinnacle"
+      ],
+      "status": "SETTLED",
+      "score": "1-1",
+      "home_goals": 1,
+      "away_goals": 1
+    },
+    {
+      "match_date": "2026-12-19",
+      "kickoff_utc": "2026-12-19T23:00:00.000+08:00",
+      "league": "EPL",
+      "home_team": "Manchester City",
+      "away_team": "Hull City",
+      "market": "AH",
+      "selection": "A",
+      "line": "-1.75",
+      "trigger_count": 2,
+      "first_seen": {
+        "timestamp": "2026-12-19T06:05:06.647273+00:00",
+        "hkjc_odds": 2.08,
+        "fair_odds": 2.067,
+        "ev_pct": 0.63,
+        "clv_pct": 0.63,
+        "outcome": "WIN",
+        "pnl_unit": 1.08
+      },
+      "last_seen": {
+        "timestamp": "2026-12-19T06:49:43.001614+00:00",
+        "hkjc_odds": 2.08,
+        "fair_odds": 2.067,
+        "ev_pct": 0.63,
+        "clv_pct": 0.63,
+        "outcome": "WIN",
+        "pnl_unit": 1.08
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-19T06:05:06.647273+00:00",
+        "hkjc_odds": 2.08,
+        "fair_odds": 2.067,
+        "ev_pct": 0.63,
+        "outcome": "WIN",
+        "pnl_unit": 1.08
+      },
+      "close_fair_odds": 2.067,
+      "ref_sources": [
+        "pinnacle"
+      ],
+      "status": "SETTLED",
+      "score": "2-1",
+      "home_goals": 2,
+      "away_goals": 1
+    },
+    {
+      "match_date": "2026-12-19",
+      "kickoff_utc": "2026-12-19T23:15:00.000+08:00",
+      "league": "Spanish Division 1",
+      "home_team": "Valencia",
+      "away_team": "Espanyol",
+      "market": "AH",
+      "selection": "A",
+      "line": "-0.25",
+      "trigger_count": 35,
+      "first_seen": {
+        "timestamp": "2026-12-17T16:39:29.111433+00:00",
+        "hkjc_odds": 2.07,
+        "fair_odds": 2.066,
+        "ev_pct": 0.19,
+        "clv_pct": 3.81,
+        "outcome": "WIN",
+        "pnl_unit": 1.07
+      },
+      "last_seen": {
+        "timestamp": "2026-12-18T20:33:08.158339+00:00",
+        "hkjc_odds": 2.07,
+        "fair_odds": 2.066,
+        "ev_pct": 0.19,
+        "clv_pct": 3.81,
+        "outcome": "WIN",
+        "pnl_unit": 1.07
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-17T16:39:29.111433+00:00",
+        "hkjc_odds": 2.07,
+        "fair_odds": 2.066,
+        "ev_pct": 0.19,
+        "outcome": "WIN",
+        "pnl_unit": 1.07
+      },
+      "close_fair_odds": 1.994,
+      "ref_sources": [
+        "pinnacle"
+      ],
+      "status": "SETTLED",
+      "score": "0-2",
+      "home_goals": 0,
+      "away_goals": 2
+    },
+    {
+      "match_date": "2026-12-19",
+      "kickoff_utc": "2026-12-19T12:00:00.000+08:00",
+      "league": "A-League Men",
+      "home_team": "Wellington Phoenix",
+      "away_team": "Auckland FC",
+      "market": "OU25",
+      "selection": "U",
+      "line": "2.5",
+      "trigger_count": 15,
+      "first_seen": {
+        "timestamp": "2026-12-18T04:45:28.353404+00:00",
+        "hkjc_odds": 2.05,
+        "fair_odds": 2.046,
+        "ev_pct": 0.2,
+        "clv_pct": 2.5,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "last_seen": {
+        "timestamp": "2026-12-18T19:42:40.075117+00:00",
+        "hkjc_odds": 2.02,
+        "fair_odds": 2.0,
+        "ev_pct": 1.0,
+        "clv_pct": 1.0,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-18T18:00:53.298976+00:00",
+        "hkjc_odds": 2.02,
+        "fair_odds": 2.0,
+        "ev_pct": 1.0,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "close_fair_odds": 2.0,
+      "ref_sources": [
+        "espn"
+      ],
+      "status": "SETTLED",
+      "score": "1-3",
+      "home_goals": 1,
+      "away_goals": 3
+    },
+    {
+      "match_date": "2026-12-20",
+      "kickoff_utc": "2026-12-20T02:00:00.000+08:00",
+      "league": "Portuguese Premier",
+      "home_team": "Alverca",
+      "away_team": "Gil Vicente",
+      "market": "OU25",
+      "selection": "U",
+      "line": "2.5",
+      "trigger_count": 2,
+      "first_seen": {
+        "timestamp": "2026-12-19T08:37:54.061840+00:00",
+        "hkjc_odds": 1.72,
+        "fair_odds": 1.689,
+        "ev_pct": 1.85,
+        "clv_pct": -0.17,
+        "outcome": "WIN",
+        "pnl_unit": 0.72
+      },
+      "last_seen": {
+        "timestamp": "2026-12-19T17:57:06.925770+00:00",
+        "hkjc_odds": 1.72,
+        "fair_odds": 1.714,
+        "ev_pct": 0.33,
+        "clv_pct": -0.17,
+        "outcome": "WIN",
+        "pnl_unit": 0.72
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-19T08:37:54.061840+00:00",
+        "hkjc_odds": 1.72,
+        "fair_odds": 1.689,
+        "ev_pct": 1.85,
+        "outcome": "WIN",
+        "pnl_unit": 0.72
+      },
+      "close_fair_odds": 1.723,
+      "ref_sources": [
+        "espn"
+      ],
+      "status": "SETTLED",
+      "score": "0-1",
+      "home_goals": 0,
+      "away_goals": 1
+    },
+    {
+      "match_date": "2026-12-20",
+      "kickoff_utc": "2026-12-20T04:30:00.000+08:00",
+      "league": "Portuguese Premier",
+      "home_team": "Arouca",
+      "away_team": "Casa Pia AC",
+      "market": "OU25",
+      "selection": "U",
+      "line": "2.5",
+      "trigger_count": 12,
+      "first_seen": {
+        "timestamp": "2026-12-18T22:04:37.565649+00:00",
+        "hkjc_odds": 1.78,
+        "fair_odds": 1.755,
+        "ev_pct": 1.4,
+        "clv_pct": -9.69,
+        "outcome": "WIN",
+        "pnl_unit": 0.78
+      },
+      "last_seen": {
+        "timestamp": "2026-12-19T06:05:06.647273+00:00",
+        "hkjc_odds": 1.78,
+        "fair_odds": 1.755,
+        "ev_pct": 1.4,
+        "clv_pct": -9.69,
+        "outcome": "WIN",
+        "pnl_unit": 0.78
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-18T22:04:37.565649+00:00",
+        "hkjc_odds": 1.78,
+        "fair_odds": 1.755,
+        "ev_pct": 1.4,
+        "outcome": "WIN",
+        "pnl_unit": 0.78
+      },
+      "close_fair_odds": 1.971,
+      "ref_sources": [
+        "espn"
+      ],
+      "status": "SETTLED",
+      "score": "1-1",
+      "home_goals": 1,
+      "away_goals": 1
+    },
+    {
+      "match_date": "2026-12-20",
+      "kickoff_utc": "2026-12-20T01:45:00.000+08:00",
+      "league": "Dutch Division 1",
+      "home_team": "Fortuna Sittard",
+      "away_team": "Sparta Rotterdam",
+      "market": "1X2",
+      "selection": "A",
+      "line": "",
+      "trigger_count": 1,
+      "first_seen": {
+        "timestamp": "2026-12-19T17:30:09.497265+00:00",
+        "hkjc_odds": 2.47,
+        "fair_odds": 2.456,
+        "ev_pct": 0.56,
+        "clv_pct": 1.81,
+        "outcome": "WIN",
+        "pnl_unit": 1.47
+      },
+      "last_seen": {
+        "timestamp": "2026-12-19T17:30:09.497265+00:00",
+        "hkjc_odds": 2.47,
+        "fair_odds": 2.456,
+        "ev_pct": 0.56,
+        "clv_pct": 1.81,
+        "outcome": "WIN",
+        "pnl_unit": 1.47
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-19T17:30:09.497265+00:00",
+        "hkjc_odds": 2.47,
+        "fair_odds": 2.456,
+        "ev_pct": 0.56,
+        "outcome": "WIN",
+        "pnl_unit": 1.47
+      },
+      "close_fair_odds": 2.426,
+      "ref_sources": [
+        "espn",
+        "polymarket"
+      ],
+      "status": "SETTLED",
+      "score": "1-2",
+      "home_goals": 1,
+      "away_goals": 2
+    },
+    {
+      "match_date": "2026-12-20",
+      "kickoff_utc": "2026-12-20T01:30:00.000+08:00",
+      "league": "EPL",
+      "home_team": "Liverpool",
+      "away_team": "Tottenham",
+      "market": "OU25",
+      "selection": "U",
+      "line": "2.5",
+      "trigger_count": 5,
+      "first_seen": {
+        "timestamp": "2026-12-19T15:30:35.149730+00:00",
+        "hkjc_odds": 2.5,
+        "fair_odds": 2.476,
+        "ev_pct": 0.96,
+        "clv_pct": -21.61,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "last_seen": {
+        "timestamp": "2026-12-19T17:04:50.685281+00:00",
+        "hkjc_odds": 2.5,
+        "fair_odds": 2.476,
+        "ev_pct": 0.96,
+        "clv_pct": -21.61,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-19T15:30:35.149730+00:00",
+        "hkjc_odds": 2.5,
+        "fair_odds": 2.476,
+        "ev_pct": 0.96,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "close_fair_odds": 3.189,
+      "ref_sources": [
+        "espn"
+      ],
+      "status": "SETTLED",
+      "score": "2-1",
+      "home_goals": 2,
+      "away_goals": 1
+    },
+    {
+      "match_date": "2026-12-20",
+      "kickoff_utc": "2026-12-20T21:00:00.000+08:00",
+      "league": "Spanish Division 1",
+      "home_team": "Vallecano",
+      "away_team": "Malaga",
+      "market": "AH",
+      "selection": "A",
+      "line": "-1.0",
+      "trigger_count": 1,
+      "first_seen": {
+        "timestamp": "2026-12-20T07:48:54.114394+00:00",
+        "hkjc_odds": 1.96,
+        "fair_odds": 1.953,
+        "ev_pct": 0.33,
+        "clv_pct": -6.93,
+        "outcome": "PUSH",
+        "pnl_unit": 0.0
+      },
+      "last_seen": {
+        "timestamp": "2026-12-20T07:48:54.114394+00:00",
+        "hkjc_odds": 1.96,
+        "fair_odds": 1.953,
+        "ev_pct": 0.33,
+        "clv_pct": -6.93,
+        "outcome": "PUSH",
+        "pnl_unit": 0.0
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-20T07:48:54.114394+00:00",
+        "hkjc_odds": 1.96,
+        "fair_odds": 1.953,
+        "ev_pct": 0.33,
+        "outcome": "PUSH",
+        "pnl_unit": 0.0
+      },
+      "close_fair_odds": 2.106,
+      "ref_sources": [
+        "pinnacle"
+      ],
+      "status": "SETTLED",
+      "score": "3-2",
+      "home_goals": 3,
+      "away_goals": 2
+    },
+    {
+      "match_date": "2026-12-20",
+      "kickoff_utc": "2026-12-20T01:30:00.000+08:00",
+      "league": "German Division 1",
+      "home_team": "RB Leipzig",
+      "away_team": "Dortmund",
+      "market": "AH",
+      "selection": "H",
+      "line": "-0.75",
+      "trigger_count": 3,
+      "first_seen": {
+        "timestamp": "2026-12-19T16:33:25.858141+00:00",
+        "hkjc_odds": 2.12,
+        "fair_odds": 2.077,
+        "ev_pct": 2.09,
+        "clv_pct": 2.07,
+        "outcome": "WIN",
+        "pnl_unit": 1.12
+      },
+      "last_seen": {
+        "timestamp": "2026-12-19T17:04:50.685281+00:00",
+        "hkjc_odds": 2.09,
+        "fair_odds": 2.077,
+        "ev_pct": 0.65,
+        "clv_pct": 0.63,
+        "outcome": "WIN",
+        "pnl_unit": 1.09
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-19T16:33:25.858141+00:00",
+        "hkjc_odds": 2.12,
+        "fair_odds": 2.077,
+        "ev_pct": 2.09,
+        "outcome": "WIN",
+        "pnl_unit": 1.12
+      },
+      "close_fair_odds": 2.077,
+      "ref_sources": [
+        "pinnacle"
+      ],
+      "status": "SETTLED",
+      "score": "2-0",
+      "home_goals": 2,
+      "away_goals": 0
+    },
+    {
+      "match_date": "2026-12-20",
+      "kickoff_utc": "2026-12-20T22:00:00.000+08:00",
+      "league": "EPL",
+      "home_team": "Sunderland",
+      "away_team": "Crystal Palace",
+      "market": "AH",
+      "selection": "H",
+      "line": "-0.25",
+      "trigger_count": 6,
+      "first_seen": {
+        "timestamp": "2026-12-20T04:38:14.540440+00:00",
+        "hkjc_odds": 2.09,
+        "fair_odds": 2.088,
+        "ev_pct": 0.1,
+        "clv_pct": -6.36,
+        "outcome": "HALF_LOSS",
+        "pnl_unit": -0.5
+      },
+      "last_seen": {
+        "timestamp": "2026-12-20T07:48:54.114394+00:00",
+        "hkjc_odds": 2.09,
+        "fair_odds": 2.088,
+        "ev_pct": 0.1,
+        "clv_pct": -6.36,
+        "outcome": "HALF_LOSS",
+        "pnl_unit": -0.5
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-20T04:38:14.540440+00:00",
+        "hkjc_odds": 2.09,
+        "fair_odds": 2.088,
+        "ev_pct": 0.1,
+        "outcome": "HALF_LOSS",
+        "pnl_unit": -0.5
+      },
+      "close_fair_odds": 2.232,
+      "ref_sources": [
+        "pinnacle"
+      ],
+      "status": "SETTLED",
+      "score": "2-2",
+      "home_goals": 2,
+      "away_goals": 2
+    },
+    {
+      "match_date": "2026-12-20",
+      "kickoff_utc": "2026-12-20T22:00:00.000+08:00",
+      "league": "EPL",
+      "home_team": "Sunderland",
+      "away_team": "Crystal Palace",
+      "market": "OU25",
+      "selection": "U",
+      "line": "2.5",
+      "trigger_count": 1,
+      "first_seen": {
+        "timestamp": "2026-12-20T13:51:00.069001+00:00",
+        "hkjc_odds": 1.7,
+        "fair_odds": 1.688,
+        "ev_pct": 0.73,
+        "clv_pct": -0.87,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "last_seen": {
+        "timestamp": "2026-12-20T13:51:00.069001+00:00",
+        "hkjc_odds": 1.7,
+        "fair_odds": 1.688,
+        "ev_pct": 0.73,
+        "clv_pct": -0.87,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-20T13:51:00.069001+00:00",
+        "hkjc_odds": 1.7,
+        "fair_odds": 1.688,
+        "ev_pct": 0.73,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "close_fair_odds": 1.715,
+      "ref_sources": [
+        "espn"
+      ],
+      "status": "SETTLED",
+      "score": "2-2",
+      "home_goals": 2,
+      "away_goals": 2
+    },
+    {
+      "match_date": "2026-12-21",
+      "kickoff_utc": "2026-12-21T01:30:00.000+08:00",
+      "league": "Spanish Division 1",
+      "home_team": "Alaves",
+      "away_team": "CF Elche",
+      "market": "AH",
+      "selection": "A",
+      "line": "-0.75",
+      "trigger_count": 2,
+      "first_seen": {
+        "timestamp": "2026-12-20T17:28:17.558168+00:00",
+        "hkjc_odds": 1.88,
+        "fair_odds": 1.86,
+        "ev_pct": 1.09,
+        "clv_pct": 1.08,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "last_seen": {
+        "timestamp": "2026-12-20T17:28:17.558168+00:00",
+        "hkjc_odds": 1.88,
+        "fair_odds": 1.86,
+        "ev_pct": 1.09,
+        "clv_pct": 1.08,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-20T17:28:17.558168+00:00",
+        "hkjc_odds": 1.88,
+        "fair_odds": 1.86,
+        "ev_pct": 1.09,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "close_fair_odds": 1.86,
+      "ref_sources": [
+        "pinnacle"
+      ],
+      "status": "SETTLED",
+      "score": "2-0",
+      "home_goals": 2,
+      "away_goals": 0
+    },
+    {
+      "match_date": "2026-12-22",
+      "kickoff_utc": "2026-12-22T04:00:00.000+08:00",
+      "league": "Spanish Division 1",
+      "home_team": "Bilbao",
+      "away_team": "Betis",
+      "market": "OU25",
+      "selection": "U",
+      "line": "2.5",
+      "trigger_count": 2,
+      "first_seen": {
+        "timestamp": "2026-12-21T16:45:20.214733+00:00",
+        "hkjc_odds": 2.43,
+        "fair_odds": 2.295,
+        "ev_pct": 5.87,
+        "clv_pct": -6.36,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "last_seen": {
+        "timestamp": "2026-12-21T17:40:38.733727+00:00",
+        "hkjc_odds": 2.55,
+        "fair_odds": 2.295,
+        "ev_pct": 11.09,
+        "clv_pct": -1.73,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "peak_ev": {
+        "timestamp": "2026-12-21T17:40:38.733727+00:00",
+        "hkjc_odds": 2.55,
+        "fair_odds": 2.295,
+        "ev_pct": 11.09,
+        "outcome": "LOSS",
+        "pnl_unit": -1.0
+      },
+      "close_fair_odds": 2.595,
+      "ref_sources": [
+        "espn"
+      ],
+      "status": "SETTLED",
+      "score": "2-1",
+      "home_goals": 2,
+      "away_goals": 1
+    }
+  ]
+}

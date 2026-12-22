@@ -597,13 +597,21 @@ def _evaluate_subset(
     open_p_sub = open_p_all[mask]
     close_p_sub = p_mkt[mask]
 
+    mkt_accuracy = evaluate_predictions(close_p_sub, y_sub, open_sub)
+    mkt_same_ts = evaluate_predictions(open_p_sub, y_sub, open_sub)
     metrics = {
         "model_a_dc": evaluate_predictions(p_a[mask], y_sub, open_sub),
         "model_b_tree": evaluate_predictions(p_b[mask], y_sub, open_sub),
         "ensemble_raw": evaluate_predictions(p_ens[mask], y_sub, open_sub),
         "ensemble_calibrated": evaluate_predictions(p_cal[mask], y_sub, open_sub),
         "model_c_market_anchored": evaluate_predictions(p_c[mask], y_sub, open_sub),
-        "market_baseline": evaluate_predictions(close_p_sub, y_sub, open_sub),
+        # Closing probs benchmark accuracy only; betting sim strictly uses same-timestamp open probs
+        "market_baseline": {
+            "log_loss": mkt_accuracy["log_loss"],
+            "brier_score": mkt_accuracy["brier_score"],
+            "sim_bets": mkt_same_ts["sim_bets"],
+            "sim_roi_pct": mkt_same_ts["sim_roi_pct"],
+        },
     }
     strat = evaluate_same_timestamp_ev(
         p_c[mask], y_sub, open_sub, open_p_sub, close_p_sub
@@ -623,6 +631,8 @@ def run_walk_forward_backtest(
     lgbm_params: dict[str, Any] | None = None,
     exp_decay_halflife: float | None = None,
     eval_start_date: str | None = None,
+    l2_reg: float = 0.05,
+    max_logit_shift: float = 0.25,
 ) -> dict[str, Any]:
     """Execute strict Walk-Forward OOS backtest with same-timestamp EV and subset isolation."""
     X, y, meta = build_pre_match_features(df)
@@ -661,10 +671,14 @@ def run_walk_forward_backtest(
             p_va_ens = dc_weight * p_va_a + (1.0 - dc_weight) * p_va_b
             scaler = TemperatureScaler().fit(p_va_ens, y[sub_va])
             p_va_ref = X.iloc[sub_va][["mkt_open_pH", "mkt_open_pD", "mkt_open_pA"]].to_numpy(dtype=float)
-            mc_model = MarketAnchoredModel().fit(p_va_ref, p_va_a, p_va_b, y[sub_va])
+            mc_model = MarketAnchoredModel(
+                max_logit_shift=max_logit_shift, l2_reg=l2_reg
+            ).fit(p_va_ref, p_va_a, p_va_b, y[sub_va])
         else:
             scaler = TemperatureScaler(1.0)
-            mc_model = MarketAnchoredModel()
+            mc_model = MarketAnchoredModel(
+                max_logit_shift=max_logit_shift, l2_reg=l2_reg
+            )
 
         temps.append(round(scaler.temperature, 4))
         alphas_a.append(round(mc_model.alpha_a, 4))
