@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-12-22T14:47:48.157834+00:00",
-  "last_slot": "2026-12-22_22",
-  "remaining_credits": 468,
-  "used_credits": 32,
+  "fetched_at": "2026-12-23T10:47:39.856165+00:00",
+  "last_slot": "2026-12-23_18",
+  "remaining_credits": 467,
+  "used_credits": 33,
   "by_league": {
     "soccer_epl": {
-      "fetched_at": "2026-12-22T14:47:48.157834+00:00",
-      "last_slot": "2026-12-22_22",
+      "fetched_at": "2026-12-23T10:47:39.856165+00:00",
+      "last_slot": "2026-12-23_18",
       "odds_by_match": {}
     },
     "soccer_germany_bundesliga": {
