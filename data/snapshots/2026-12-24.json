@@ -3660,5 +3660,372 @@
         "ah": null
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-24T14:47:05.441372+00:00",
+    "matches": [
+      {
+        "match_id": "50082772",
+        "league": "Egyptian Premier League",
+        "home_team": "Al Ittihad Alexandria",
+        "away_team": "ZED FC",
+        "kickoff_utc": "2026-12-24T23:00:00.000+08:00",
+        "had": {
+          "H": 3.1,
+          "D": 2.6,
+          "A": 2.34
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.58,
+          "U": 1.44
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.58,
+          "U": 1.44
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.75,
+          "A": 2.03
+        }
+      },
+      {
+        "match_id": "50082799",
+        "league": "UAE Pro League",
+        "home_team": "Sharjah FC",
+        "away_team": "Al Ain",
+        "kickoff_utc": "2026-12-24T23:35:00.000+08:00",
+        "had": {
+          "H": 3.65,
+          "D": 3.7,
+          "A": 1.7
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.53,
+          "U": 2.33
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.53,
+          "U": 2.33
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.75,
+          "A": 2.03
+        }
+      },
+      {
+        "match_id": "50082801",
+        "league": "Egyptian Premier League",
+        "home_team": "Petrojet FC",
+        "away_team": "Modern Sport FC",
+        "kickoff_utc": "2026-12-25T02:00:00.000+08:00",
+        "had": {
+          "H": 3.1,
+          "D": 2.85,
+          "A": 2.17
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.2,
+          "U": 1.59
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.2,
+          "U": 1.59
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.82,
+          "A": 1.95
+        }
+      },
+      {
+        "match_id": "50082800",
+        "league": "Egyptian Premier League",
+        "home_team": "Ceramica Cleopatra",
+        "away_team": "Al Ahly",
+        "kickoff_utc": "2026-12-25T02:00:00.000+08:00",
+        "had": {
+          "H": 3.8,
+          "D": 3.15,
+          "A": 1.81
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.0,
+          "U": 1.72
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.0,
+          "U": 1.72
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.65,
+          "A": 2.17
+        }
+      },
+      {
+        "match_id": "50082804",
+        "league": "UAE Pro League",
+        "home_team": "Al Jazira",
+        "away_team": "Al Dhafra",
+        "kickoff_utc": "2026-12-25T20:50:00.000+08:00",
+        "had": {
+          "H": 1.1,
+          "D": 6.9,
+          "A": 12.5
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.93,
+          "U": 1.77
+        },
+        "ou25": null,
+        "ah": {
+          "line": -2.0,
+          "H": 1.92,
+          "A": 1.84
+        }
+      },
+      {
+        "match_id": "50082805",
+        "league": "UAE Pro League",
+        "home_team": "Shabab Al Ahli",
+        "away_team": "Al Wahda",
+        "kickoff_utc": "2026-12-25T23:35:00.000+08:00",
+        "had": {
+          "H": 1.88,
+          "D": 3.35,
+          "A": 3.3
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.77,
+          "U": 1.93
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.77,
+          "U": 1.93
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.74,
+          "A": 2.05
+        }
+      },
+      {
+        "match_id": "50082570",
+        "league": "A-League Men",
+        "home_team": "Western Sydney Wanderers",
+        "away_team": "Newcastle Jets",
+        "kickoff_utc": "2026-12-26T16:40:00.000+08:00",
+        "had": {
+          "H": 1.55,
+          "D": 4.2,
+          "A": 4.0
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.86,
+          "U": 1.84
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.75,
+          "H": 1.8,
+          "A": 1.97
+        }
+      },
+      {
+        "match_id": "50082486",
+        "league": "Thai League 1",
+        "home_team": "Buriram Utd",
+        "away_team": "Bangkok Utd",
+        "kickoff_utc": "2026-12-26T19:00:00.000+08:00",
+        "had": {
+          "H": 1.49,
+          "D": 3.85,
+          "A": 4.9
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.64,
+          "U": 2.12
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.64,
+          "U": 2.12
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.75,
+          "A": 2.03
+        }
+      },
+      {
+        "match_id": "50082487",
+        "league": "Thai League 1",
+        "home_team": "Prachuap",
+        "away_team": "Ayutthaya Utd",
+        "kickoff_utc": "2026-12-26T19:30:00.000+08:00",
+        "had": {
+          "H": 1.56,
+          "D": 3.65,
+          "A": 4.6
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.72,
+          "U": 2.0
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.72,
+          "U": 2.0
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.84,
+          "A": 1.92
+        }
+      },
+      {
+        "match_id": "50082488",
+        "league": "Thai League 1",
+        "home_team": "Port FC",
+        "away_team": "Uthai Thani",
+        "kickoff_utc": "2026-12-26T20:00:00.000+08:00",
+        "had": {
+          "H": 1.21,
+          "D": 5.2,
+          "A": 8.5
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.35,
+          "U": 1.52
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.25,
+          "H": 1.67,
+          "A": 2.14
+        }
+      },
+      {
+        "match_id": "50082528",
+        "league": "EPL",
+        "home_team": "Aston Villa",
+        "away_team": "Leeds",
+        "kickoff_utc": "2026-12-26T20:30:00.000+08:00",
+        "had": {
+          "H": 2.03,
+          "D": 3.2,
+          "A": 3.1
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.83,
+          "U": 1.87
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.83,
+          "U": 1.87
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.85,
+          "A": 1.91
+        }
+      },
+      {
+        "match_id": "50082826",
+        "league": "English Championship",
+        "home_team": "Bolton",
+        "away_team": "Burnley",
+        "kickoff_utc": "2026-12-26T20:30:00.000+08:00",
+        "had": {
+          "H": 2.21,
+          "D": 3.25,
+          "A": 2.68
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.64,
+          "U": 2.12
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.64,
+          "U": 2.12
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 2.03,
+          "A": 1.75
+        }
+      },
+      {
+        "match_id": "50082827",
+        "league": "English Championship",
+        "home_team": "Sheff Utd",
+        "away_team": "Middlesbrough",
+        "kickoff_utc": "2026-12-26T20:30:00.000+08:00",
+        "had": {
+          "H": 2.98,
+          "D": 3.3,
+          "A": 2.02
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.72,
+          "U": 2.0
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.72,
+          "U": 2.0
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.89,
+          "A": 1.87
+        }
+      },
+      {
+        "match_id": "50082489",
+        "league": "Thai League 1",
+        "home_team": "Chiangrai Utd",
+        "away_team": "Rayong",
+        "kickoff_utc": "2026-12-26T20:30:00.000+08:00",
+        "had": {
+          "H": 1.63,
+          "D": 3.6,
+          "A": 4.1
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.63,
+          "U": 2.13
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.63,
+          "U": 2.13
+        },
+        "ah": null
+      }
+    ]
   }
 ]
