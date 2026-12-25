@@ -30,5 +30,21 @@
     "close_devig_odds": null,
     "clv_pct": null,
     "closed_at": null
+  },
+  {
+    "match_id": "50082841",
+    "league": "English Championship",
+    "home_team": "Wolves",
+    "away_team": "Swansea",
+    "kickoff_utc": "2026-12-26T23:00:00.000+08:00",
+    "market": "HILO",
+    "selection": "O",
+    "recommended_at": "2026-12-25T22:09:23.629510+00:00",
+    "hkjc_odds": 1.74,
+    "ev_pct": 3.81,
+    "kelly_stake_pct": 1.29,
+    "close_devig_odds": null,
+    "clv_pct": null,
+    "closed_at": null
   }
 ]
