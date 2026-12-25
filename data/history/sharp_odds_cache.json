@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2026-12-25T10:43:05.964381+00:00",
-  "last_slot": "2026-12-25_18",
-  "remaining_credits": 462,
-  "used_credits": 38,
+  "fetched_at": "2026-12-25T14:44:19.081537+00:00",
+  "last_slot": "2026-12-25_22",
+  "remaining_credits": 460,
+  "used_credits": 40,
   "by_league": {
     "soccer_epl": {
-      "fetched_at": "2026-12-25T10:43:05.964381+00:00",
-      "last_slot": "2026-12-25_18",
+      "fetched_at": "2026-12-25T14:44:19.081537+00:00",
+      "last_slot": "2026-12-25_22",
       "odds_by_match": {
         "50082528": {
           "source": "pinnacle",
@@ -14,8 +14,8 @@
             "line": -0.25,
             "home_point": -0.25,
             "away_point": 0.25,
-            "H": 1.92,
-            "A": 1.99
+            "H": 1.9,
+            "A": 2.0
           },
           "had": null,
           "hilo": null,
@@ -40,8 +40,8 @@
             "line": -0.5,
             "home_point": -0.5,
             "away_point": 0.5,
-            "H": 1.91,
-            "A": 2.0
+            "H": 1.9,
+            "A": 2.01
           },
           "had": null,
           "hilo": null,
@@ -53,7 +53,7 @@
             "line": 0.75,
             "home_point": 0.75,
             "away_point": -0.75,
-            "H": 2.04,
+            "H": 2.03,
             "A": 1.88
           },
           "had": null,
@@ -66,8 +66,8 @@
             "line": 1.0,
             "home_point": 1.0,
             "away_point": -1.0,
-            "H": 2.01,
-            "A": 1.89
+            "H": 2.06,
+            "A": 1.85
           },
           "had": null,
           "hilo": null,
@@ -81,6 +81,19 @@
             "away_point": -0.5,
             "H": 2.01,
             "A": 1.89
+          },
+          "had": null,
+          "hilo": null,
+          "ou25": null
+        },
+        "50082531": {
+          "source": "pinnacle",
+          "ah": {
+            "line": 0.75,
+            "home_point": 0.75,
+            "away_point": -0.75,
+            "H": 2.05,
+            "A": 1.86
           },
           "had": null,
           "hilo": null,
@@ -107,8 +120,8 @@
       "odds_by_match": {}
     },
     "soccer_spain_la_liga": {
-      "fetched_at": "2026-12-25T10:43:05.964381+00:00",
-      "last_slot": "2026-12-25_18",
+      "fetched_at": "2026-12-25T14:44:19.081537+00:00",
+      "last_slot": "2026-12-25_22",
       "odds_by_match": {}
     }
   },
@@ -119,8 +132,8 @@
         "line": -0.25,
         "home_point": -0.25,
         "away_point": 0.25,
-        "H": 1.92,
-        "A": 1.99
+        "H": 1.9,
+        "A": 2.0
       },
       "had": null,
       "hilo": null,
@@ -145,8 +158,8 @@
         "line": -0.5,
         "home_point": -0.5,
         "away_point": 0.5,
-        "H": 1.91,
-        "A": 2.0
+        "H": 1.9,
+        "A": 2.01
       },
       "had": null,
       "hilo": null,
@@ -158,7 +171,7 @@
         "line": 0.75,
         "home_point": 0.75,
         "away_point": -0.75,
-        "H": 2.04,
+        "H": 2.03,
         "A": 1.88
       },
       "had": null,
@@ -171,8 +184,8 @@
         "line": 1.0,
         "home_point": 1.0,
         "away_point": -1.0,
-        "H": 2.01,
-        "A": 1.89
+        "H": 2.06,
+        "A": 1.85
       },
       "had": null,
       "hilo": null,
@@ -199,6 +212,19 @@
         "away_point": -0.5,
         "H": 2.01,
         "A": 1.9
+      },
+      "had": null,
+      "hilo": null,
+      "ou25": null
+    },
+    "50082531": {
+      "source": "pinnacle",
+      "ah": {
+        "line": 0.75,
+        "home_point": 0.75,
+        "away_point": -0.75,
+        "H": 2.05,
+        "A": 1.86
       },
       "had": null,
       "hilo": null,
