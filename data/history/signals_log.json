@@ -59,8 +59,8 @@
     "hkjc_odds": 2.68,
     "ev_pct": 5.99,
     "kelly_stake_pct": 0.89,
-    "close_devig_odds": null,
-    "clv_pct": null,
-    "closed_at": null
+    "close_devig_odds": 1.7006,
+    "clv_pct": 57.6,
+    "closed_at": "2026-12-26T17:06:30.331991+00:00"
   }
 ]
