@@ -46,5 +46,21 @@
     "close_devig_odds": null,
     "clv_pct": null,
     "closed_at": null
+  },
+  {
+    "match_id": "50082533",
+    "league": "EPL",
+    "home_team": "Hull City",
+    "away_team": "Liverpool",
+    "kickoff_utc": "2026-12-27T01:30:00.000+08:00",
+    "market": "HILO",
+    "selection": "U",
+    "recommended_at": "2026-12-26T05:39:32.571821+00:00",
+    "hkjc_odds": 2.68,
+    "ev_pct": 5.99,
+    "kelly_stake_pct": 0.89,
+    "close_devig_odds": null,
+    "clv_pct": null,
+    "closed_at": null
   }
 ]
