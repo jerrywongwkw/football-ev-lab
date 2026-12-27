@@ -81,6 +81,10 @@
     "kelly_stake_pct": 0.81,
     "close_devig_odds": null,
     "clv_pct": null,
-    "closed_at": null
+    "closed_at": null,
+    "outcome": "LOSS",
+    "final_score": "1-1",
+    "pnl_units": -1.0,
+    "settled_at": "2026-12-27T22:27:14.079835+00:00"
   }
 ]
