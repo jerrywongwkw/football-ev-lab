@@ -1,47 +1,21 @@
 {
-  "fetched_at": "2026-12-26T14:31:08.329327+00:00",
-  "last_slot": "2026-12-26_22",
-  "remaining_credits": 456,
-  "used_credits": 44,
+  "fetched_at": "2026-12-27T10:12:58.859211+00:00",
+  "last_slot": "2026-12-27_18",
+  "remaining_credits": 454,
+  "used_credits": 46,
   "by_league": {
     "soccer_epl": {
-      "fetched_at": "2026-12-26T14:31:08.329327+00:00",
-      "last_slot": "2026-12-26_22",
+      "fetched_at": "2026-12-27T10:12:58.859211+00:00",
+      "last_slot": "2026-12-27_18",
       "odds_by_match": {
-        "50082535": {
-          "source": "pinnacle",
-          "ah": {
-            "line": -0.25,
-            "home_point": -0.25,
-            "away_point": 0.25,
-            "H": 1.94,
-            "A": 1.98
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50082526": {
-          "source": "pinnacle",
-          "ah": {
-            "line": -0.5,
-            "home_point": -0.5,
-            "away_point": 0.5,
-            "H": 1.82,
-            "A": 2.13
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
         "50082531": {
           "source": "pinnacle",
           "ah": {
             "line": 0.75,
             "home_point": 0.75,
             "away_point": -0.75,
-            "H": 2.04,
-            "A": 1.87
+            "H": 2.08,
+            "A": 1.85
           },
           "had": null,
           "hilo": null,
@@ -53,8 +27,8 @@
             "line": -0.5,
             "home_point": -0.5,
             "away_point": 0.5,
-            "H": 2.13,
-            "A": 1.8
+            "H": 2.11,
+            "A": 1.83
           },
           "had": null,
           "hilo": null,
@@ -66,60 +40,8 @@
             "line": 1.25,
             "home_point": 1.25,
             "away_point": -1.25,
-            "H": 2.04,
+            "H": 2.05,
             "A": 1.88
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50082527": {
-          "source": "pinnacle",
-          "ah": {
-            "line": 0.75,
-            "home_point": 0.75,
-            "away_point": -0.75,
-            "H": 1.97,
-            "A": 1.95
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50082524": {
-          "source": "pinnacle",
-          "ah": {
-            "line": 0.75,
-            "home_point": 0.75,
-            "away_point": -0.75,
-            "H": 2.04,
-            "A": 1.88
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50082533": {
-          "source": "pinnacle",
-          "ah": {
-            "line": 1.25,
-            "home_point": 1.25,
-            "away_point": -1.25,
-            "H": 1.88,
-            "A": 2.05
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50082532": {
-          "source": "pinnacle",
-          "ah": {
-            "line": 0.5,
-            "home_point": 0.5,
-            "away_point": -0.5,
-            "H": 1.88,
-            "A": 2.05
           },
           "had": null,
           "hilo": null,
@@ -133,98 +55,20 @@
       "odds_by_match": {}
     },
     "soccer_spain_la_liga": {
-      "fetched_at": "2026-12-26T14:31:08.329327+00:00",
-      "last_slot": "2026-12-26_22",
+      "fetched_at": "2026-12-27T10:12:58.859211+00:00",
+      "last_slot": "2026-12-27_18",
       "odds_by_match": {}
     }
   },
   "odds_by_match": {
-    "50082535": {
-      "source": "pinnacle",
-      "ah": {
-        "line": -0.25,
-        "home_point": -0.25,
-        "away_point": 0.25,
-        "H": 1.94,
-        "A": 1.98
-      },
-      "had": null,
-      "hilo": null,
-      "ou25": null
-    },
-    "50082526": {
-      "source": "pinnacle",
-      "ah": {
-        "line": -0.5,
-        "home_point": -0.5,
-        "away_point": 0.5,
-        "H": 1.82,
-        "A": 2.13
-      },
-      "had": null,
-      "hilo": null,
-      "ou25": null
-    },
-    "50082524": {
-      "source": "pinnacle",
-      "ah": {
-        "line": 0.75,
-        "home_point": 0.75,
-        "away_point": -0.75,
-        "H": 2.04,
-        "A": 1.88
-      },
-      "had": null,
-      "hilo": null,
-      "ou25": null
-    },
-    "50082533": {
-      "source": "pinnacle",
-      "ah": {
-        "line": 1.25,
-        "home_point": 1.25,
-        "away_point": -1.25,
-        "H": 1.88,
-        "A": 2.05
-      },
-      "had": null,
-      "hilo": null,
-      "ou25": null
-    },
-    "50082532": {
-      "source": "pinnacle",
-      "ah": {
-        "line": 0.5,
-        "home_point": 0.5,
-        "away_point": -0.5,
-        "H": 1.88,
-        "A": 2.05
-      },
-      "had": null,
-      "hilo": null,
-      "ou25": null
-    },
-    "50082527": {
-      "source": "pinnacle",
-      "ah": {
-        "line": 0.75,
-        "home_point": 0.75,
-        "away_point": -0.75,
-        "H": 1.97,
-        "A": 1.95
-      },
-      "had": null,
-      "hilo": null,
-      "ou25": null
-    },
     "50082531": {
       "source": "pinnacle",
       "ah": {
         "line": 0.75,
         "home_point": 0.75,
         "away_point": -0.75,
-        "H": 2.04,
-        "A": 1.87
+        "H": 2.08,
+        "A": 1.85
       },
       "had": null,
       "hilo": null,
@@ -236,8 +80,8 @@
         "line": -0.5,
         "home_point": -0.5,
         "away_point": 0.5,
-        "H": 2.13,
-        "A": 1.8
+        "H": 2.11,
+        "A": 1.83
       },
       "had": null,
       "hilo": null,
@@ -249,7 +93,7 @@
         "line": 1.25,
         "home_point": 1.25,
         "away_point": -1.25,
-        "H": 2.04,
+        "H": 2.05,
         "A": 1.88
       },
       "had": null,
