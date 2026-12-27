@@ -1,6 +1,6 @@
 {
   "league": "EPL",
-  "updated_at": "2026-12-27T04:58:42.956773+00:00",
+  "updated_at": "2026-12-27T12:09:29.234269+00:00",
   "data_sources": [
     "fpl"
   ],
@@ -19629,8 +19629,8 @@
       "creativity": 75.4,
       "threat": 69.0,
       "ict_index": 48.5,
-      "status": "a",
-      "chance_of_playing_next_round": null,
+      "status": "d",
+      "chance_of_playing_next_round": 75,
       "fused_xg90": 0.0407,
       "fused_xa90": 0.0774,
       "xg_fpl": 0.6,
@@ -28090,7 +28090,7 @@
       "threat": 29.0,
       "ict_index": 11.0,
       "status": "d",
-      "chance_of_playing_next_round": 75,
+      "chance_of_playing_next_round": 25,
       "fused_xg90": 0.0563,
       "fused_xa90": 0.0387,
       "xg_fpl": 0.16,
