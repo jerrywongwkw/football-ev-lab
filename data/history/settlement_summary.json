@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-26T06:02:17.066206+00:00",
+  "updated_at": "2026-12-27T06:03:48.764332+00:00",
   "total_signals": 4,
-  "settled_bets": 0,
-  "newly_settled": 0,
-  "wins": 0,
-  "win_rate_pct": 0.0,
-  "total_pnl_units": 0,
-  "roi_pct": 0.0,
-  "avg_clv_pct": 0.0,
-  "log_loss": null,
-  "brier_score": null
+  "settled_bets": 1,
+  "newly_settled": 1,
+  "wins": 1,
+  "win_rate_pct": 100.0,
+  "total_pnl_units": 1.68,
+  "roi_pct": 168.0,
+  "avg_clv_pct": 57.6,
+  "log_loss": 0.9276,
+  "brier_score": 0.3654
 }
