@@ -1,6 +1,6 @@
 # Mode 3 AI Walk-Forward 與 Nested CV 回測報告
 
-- **更新時間**：`2026-12-22 22:15 HKT`（`2026-12-22T14:15:57.913897+00:00`）
+- **更新時間**：`2026-12-28 15:03 HKT`（`2026-12-28T07:03:41.090869+00:00`）
 - **聯賽 / 模型版本**：`EPL` / `v3-nested`（後端 `lightgbm`）
 - **市場基準狀態**：`BELOW_MARKET_CALIBRATING`
 - **歷史總場數**：`1,680` 場（賽季 `2223, 2324, 2425, 2526, 2627`）；樣本外 `1,300` 場（`2023-08-11..2026-12-21`）
@@ -45,3 +45,4 @@
 | 2026-12-17 22:53 | PROMOTED | v2-optuna | 0.9785 / 0.5831 | 0.9750 / 0.5807 | BELOW_MARKET_CALIBRATING | 25 |
 | 2026-12-17 23:24 | PROMOTED | v3-nested | 1.0350 / 0.6221 | 1.0341 / 0.6217 | BELOW_MARKET_CALIBRATING | 25 |
 | 2026-12-22 22:15 | REJECTED | v3-nested | 1.0329 / 0.6210 | 1.0331 / 0.6210 | BELOW_MARKET_CALIBRATING | 25 |
+| 2026-12-28 15:03 | REJECTED | v3-nested | 1.0329 / 0.6210 | 1.0331 / 0.6210 | BELOW_MARKET_CALIBRATING | 25 |
