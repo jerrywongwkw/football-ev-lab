@@ -1,34 +1,21 @@
 {
-  "fetched_at": "2026-12-28T10:51:48.369546+00:00",
-  "last_slot": "2026-12-28_18",
-  "remaining_credits": 452,
-  "used_credits": 48,
+  "fetched_at": "2026-12-28T14:00:57.349423+00:00",
+  "last_slot": "2026-12-28_22",
+  "remaining_credits": 451,
+  "used_credits": 49,
   "by_league": {
     "soccer_epl": {
-      "fetched_at": "2026-12-28T10:51:48.369546+00:00",
-      "last_slot": "2026-12-28_18",
+      "fetched_at": "2026-12-28T14:00:57.349423+00:00",
+      "last_slot": "2026-12-28_22",
       "odds_by_match": {
         "50082814": {
           "source": "pinnacle",
           "ah": {
-            "line": 0.25,
-            "home_point": 0.25,
-            "away_point": -0.25,
-            "H": 1.79,
-            "A": 2.15
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50082813": {
-          "source": "pinnacle",
-          "ah": {
-            "line": 0.5,
-            "home_point": 0.5,
-            "away_point": -0.5,
-            "H": 2.02,
-            "A": 1.89
+            "line": 0.0,
+            "home_point": 0.0,
+            "away_point": -0.0,
+            "H": 2.1,
+            "A": 1.83
           },
           "had": null,
           "hilo": null,
@@ -42,6 +29,19 @@
             "away_point": -0.75,
             "H": 2.13,
             "A": 1.81
+          },
+          "had": null,
+          "hilo": null,
+          "ou25": null
+        },
+        "50082813": {
+          "source": "pinnacle",
+          "ah": {
+            "line": 0.5,
+            "home_point": 0.5,
+            "away_point": -0.5,
+            "H": 2.05,
+            "A": 1.86
           },
           "had": null,
           "hilo": null,
@@ -64,11 +64,11 @@
     "50082814": {
       "source": "pinnacle",
       "ah": {
-        "line": 0.25,
-        "home_point": 0.25,
-        "away_point": -0.25,
-        "H": 1.79,
-        "A": 2.15
+        "line": 0.0,
+        "home_point": 0.0,
+        "away_point": -0.0,
+        "H": 2.1,
+        "A": 1.83
       },
       "had": null,
       "hilo": null,
@@ -80,8 +80,8 @@
         "line": 0.5,
         "home_point": 0.5,
         "away_point": -0.5,
-        "H": 2.02,
-        "A": 1.89
+        "H": 2.05,
+        "A": 1.86
       },
       "had": null,
       "hilo": null,
