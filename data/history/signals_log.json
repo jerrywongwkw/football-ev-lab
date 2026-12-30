@@ -102,5 +102,21 @@
     "close_devig_odds": null,
     "clv_pct": null,
     "closed_at": null
+  },
+  {
+    "match_id": "50082859",
+    "league": "EPL",
+    "home_team": "Manchester Utd",
+    "away_team": "Sunderland",
+    "kickoff_utc": "2026-12-31T03:30:00.000+08:00",
+    "market": "AH",
+    "selection": "A",
+    "recommended_at": "2026-12-30T12:51:00.451304+00:00",
+    "hkjc_odds": 1.98,
+    "ev_pct": 3.17,
+    "kelly_stake_pct": 0.81,
+    "close_devig_odds": null,
+    "clv_pct": null,
+    "closed_at": null
   }
 ]
