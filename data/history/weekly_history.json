@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T06:46:28.686206+00:00",
-  "updated_at_hkt": "2026-12-29 14:46 HKT",
+  "updated_at": "2026-12-30T06:14:47.822027+00:00",
+  "updated_at_hkt": "2026-12-30 14:14 HKT",
   "timezone": "Asia/Hong_Kong",
   "week_rule": "[Mon 06:00 HKT, next Mon 06:00 HKT)",
   "current_week_id": "2026-12-28",
@@ -20,9 +20,9 @@
           "week_end_hkt": "2027-01-04T06:00:00+08:00",
           "status": "CURRENT",
           "kpi": {
-            "total": 0,
+            "total": 1,
             "settled": 0,
-            "pending": 0,
+            "pending": 1,
             "wins": 0,
             "half_wins": 0,
             "pushes": 0,
@@ -33,7 +33,26 @@
             "roi_pct": 0.0,
             "avg_clv_pct": null
           },
-          "items": []
+          "items": [
+            {
+              "kickoff_hkt": "2026-12-30 13:50",
+              "league": "A-League Women",
+              "home_team": "Brisbane Roar Women",
+              "away_team": "Perth Glory Women",
+              "market": "HAD",
+              "selection": "H",
+              "line": "",
+              "odds": 3.2,
+              "prob_pct": 51.33,
+              "ev_pct": 64.27,
+              "score": "",
+              "status": "PENDING",
+              "outcome": "",
+              "pnl_unit": null,
+              "stake": 1.0,
+              "clv_pct": null
+            }
+          ]
         },
         {
           "week_id": "2026-12-21",
@@ -756,16 +775,16 @@
           "status": "CURRENT",
           "kpi": {
             "total": 2,
-            "settled": 0,
-            "pending": 2,
+            "settled": 2,
+            "pending": 0,
             "wins": 0,
             "half_wins": 0,
             "pushes": 0,
             "half_losses": 0,
-            "losses": 0,
+            "losses": 2,
             "win_or_half_rate_pct": 0.0,
-            "total_pnl_unit": 0.0,
-            "roi_pct": 0.0,
+            "total_pnl_unit": -2.0,
+            "roi_pct": -100.0,
             "avg_clv_pct": null
           },
           "items": [
@@ -780,10 +799,10 @@
               "odds": 5.1,
               "prob_pct": 24.98,
               "ev_pct": 27.4,
-              "score": "",
-              "status": "PENDING",
-              "outcome": "",
-              "pnl_unit": null,
+              "score": "0-0",
+              "status": "SETTLED",
+              "outcome": "LOSS",
+              "pnl_unit": -1.0,
               "stake": 1.0,
               "clv_pct": null
             },
@@ -798,10 +817,10 @@
               "odds": 3.9,
               "prob_pct": 26.4,
               "ev_pct": 2.96,
-              "score": "",
-              "status": "PENDING",
-              "outcome": "",
-              "pnl_unit": null,
+              "score": "0-5",
+              "status": "SETTLED",
+              "outcome": "LOSS",
+              "pnl_unit": -1.0,
               "stake": 1.0,
               "clv_pct": null
             }
