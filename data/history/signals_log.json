@@ -86,5 +86,21 @@
     "final_score": "1-1",
     "pnl_units": -1.0,
     "settled_at": "2026-12-27T22:27:14.079835+00:00"
+  },
+  {
+    "match_id": "50082776",
+    "league": "A-League Women",
+    "home_team": "Brisbane Roar Women",
+    "away_team": "Perth Glory Women",
+    "kickoff_utc": "2026-12-30T13:50:00.000+08:00",
+    "market": "HAD",
+    "selection": "H",
+    "recommended_at": "2026-12-30T02:48:56.332791+00:00",
+    "hkjc_odds": 3.15,
+    "ev_pct": 61.7,
+    "kelly_stake_pct": 5.0,
+    "close_devig_odds": null,
+    "clv_pct": null,
+    "closed_at": null
   }
 ]
