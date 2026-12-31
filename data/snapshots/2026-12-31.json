@@ -4626,5 +4626,1091 @@
         }
       }
     ]
+  },
+  {
+    "timestamp": "2026-12-31T07:02:35.154990+00:00",
+    "matches": [
+      {
+        "match_id": "50082780",
+        "league": "A-League Men",
+        "home_team": "Central Coast Mariners",
+        "away_team": "Melbourne City",
+        "kickoff_utc": "2026-12-31T16:00:00.000+08:00",
+        "had": {
+          "H": 4.55,
+          "D": 3.95,
+          "A": 1.51
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.25,
+          "U": 1.57
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.52,
+          "U": 2.35
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 2.02,
+          "A": 1.76
+        }
+      },
+      {
+        "match_id": "50083042",
+        "league": "Portuguese Cup",
+        "home_team": "FC Felgueiras",
+        "away_team": "Amadora",
+        "kickoff_utc": "2026-12-31T19:00:00.000+08:00",
+        "had": {
+          "H": 3.05,
+          "D": 2.96,
+          "A": 2.14
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.07,
+          "U": 1.67
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.07,
+          "U": 1.67
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.84,
+          "A": 1.92
+        }
+      },
+      {
+        "match_id": "50083225",
+        "league": "International Matches",
+        "home_team": "Iraq U20",
+        "away_team": "Iran U20",
+        "kickoff_utc": "2026-12-31T20:00:00.000+08:00",
+        "had": {
+          "H": 2.92,
+          "D": 3.05,
+          "A": 2.12
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.94,
+          "U": 1.76
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.94,
+          "U": 1.76
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.81,
+          "A": 1.91
+        }
+      },
+      {
+        "match_id": "50083161",
+        "league": "Cup Competition",
+        "home_team": "Pyramids FC",
+        "away_team": "National Bank of Egypt",
+        "kickoff_utc": "2026-12-31T21:00:00.000+08:00",
+        "had": {
+          "H": 1.31,
+          "D": 4.15,
+          "A": 7.75
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.86,
+          "U": 1.84
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.86,
+          "U": 1.84
+        },
+        "ah": {
+          "line": -1.25,
+          "H": 1.93,
+          "A": 1.83
+        }
+      },
+      {
+        "match_id": "50083193",
+        "league": "Cup Competition",
+        "home_team": "Zamalek",
+        "away_team": "ENPPI SC",
+        "kickoff_utc": "2026-12-31T21:00:00.000+08:00",
+        "had": {
+          "H": 1.7,
+          "D": 3.0,
+          "A": 4.75
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.4,
+          "U": 1.5
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.4,
+          "U": 1.5
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 2.07,
+          "A": 1.72
+        }
+      },
+      {
+        "match_id": "50082953",
+        "league": "Saudi Pro League",
+        "home_team": "Al Ettifaq",
+        "away_team": "Al Fayha",
+        "kickoff_utc": "2026-12-31T21:10:00.000+08:00",
+        "had": {
+          "H": 1.71,
+          "D": 3.65,
+          "A": 3.65
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 2.05,
+          "A": 1.74
+        }
+      },
+      {
+        "match_id": "50082952",
+        "league": "Saudi Pro League",
+        "home_team": "Al Kholood",
+        "away_team": "Al Hazem",
+        "kickoff_utc": "2026-12-31T23:10:00.000+08:00",
+        "had": {
+          "H": 1.86,
+          "D": 3.6,
+          "A": 3.15
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.52,
+          "U": 2.35
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.52,
+          "U": 2.35
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.74,
+          "A": 2.05
+        }
+      },
+      {
+        "match_id": "50083040",
+        "league": "Saudi Pro League",
+        "home_team": "Al Ittihad",
+        "away_team": "Al Taawoun",
+        "kickoff_utc": "2027-01-01T01:00:00.000+08:00",
+        "had": {
+          "H": 1.38,
+          "D": 4.2,
+          "A": 5.8
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.6,
+          "U": 2.19
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.6,
+          "U": 2.19
+        },
+        "ah": {
+          "line": -1.0,
+          "H": 1.78,
+          "A": 1.99
+        }
+      },
+      {
+        "match_id": "50083031",
+        "league": "Empress's Cup",
+        "home_team": "Mynavi Sendai Women",
+        "away_team": "Albirex Niigata Women",
+        "kickoff_utc": "2027-01-01T09:05:00.000+08:00",
+        "had": {
+          "H": 2.9,
+          "D": 2.75,
+          "A": 2.3
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.4,
+          "U": 1.5
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.4,
+          "U": 1.5
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.7,
+          "A": 2.02
+        }
+      },
+      {
+        "match_id": "50082802",
+        "league": "A-League Men",
+        "home_team": "Auckland FC",
+        "away_team": "Adelaide Utd",
+        "kickoff_utc": "2027-01-01T12:00:00.000+08:00",
+        "had": {
+          "H": 2.05,
+          "D": 3.5,
+          "A": 2.77
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.27,
+          "U": 1.56
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.25,
+          "H": 1.91,
+          "A": 1.85
+        }
+      },
+      {
+        "match_id": "50083195",
+        "league": "Emperor's Cup",
+        "home_team": "Kashima Antlers",
+        "away_team": "Gamba Osaka",
+        "kickoff_utc": "2027-01-01T12:45:00.000+08:00",
+        "had": {
+          "H": 2.07,
+          "D": 3.05,
+          "A": 3.1
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.95,
+          "U": 1.75
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.95,
+          "U": 1.75
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.88,
+          "A": 1.88
+        }
+      },
+      {
+        "match_id": "50082803",
+        "league": "A-League Women",
+        "home_team": "Newcastle Jets Women",
+        "away_team": "Wellington Phoenix Women",
+        "kickoff_utc": "2027-01-01T14:00:00.000+08:00",
+        "had": {
+          "H": 4.7,
+          "D": 4.05,
+          "A": 1.46
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ah": {
+          "line": 1.0,
+          "H": 1.76,
+          "A": 1.94
+        }
+      },
+      {
+        "match_id": "50082806",
+        "league": "A-League Men",
+        "home_team": "Western Sydney Wanderers",
+        "away_team": "Macarthur FC",
+        "kickoff_utc": "2027-01-01T16:00:00.000+08:00",
+        "had": {
+          "H": 1.46,
+          "D": 4.3,
+          "A": 4.65
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.04,
+          "U": 1.69
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.0,
+          "H": 1.9,
+          "A": 1.86
+        }
+      },
+      {
+        "match_id": "50082977",
+        "league": "Saudi Pro League",
+        "home_team": "Abha FC",
+        "away_team": "Al Fateh",
+        "kickoff_utc": "2027-01-01T20:50:00.000+08:00",
+        "had": {
+          "H": 2.19,
+          "D": 3.05,
+          "A": 2.87
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.91,
+          "U": 1.79
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.91,
+          "U": 1.79
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.99,
+          "A": 1.78
+        }
+      },
+      {
+        "match_id": "50082976",
+        "league": "Saudi Pro League",
+        "home_team": "NEOM SC",
+        "away_team": "Al Ahli Jeddah",
+        "kickoff_utc": "2027-01-01T22:00:00.000+08:00",
+        "had": {
+          "H": 2.98,
+          "D": 3.45,
+          "A": 1.97
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.93,
+          "A": 1.83
+        }
+      },
+      {
+        "match_id": "50083194",
+        "league": "Cup Competition",
+        "home_team": "Al Ahly",
+        "away_team": "Petrojet FC",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 1.29,
+          "D": 4.25,
+          "A": 8.0
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083102",
+        "league": "English Championship",
+        "home_team": "Southampton",
+        "away_team": "Cardiff",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 1.73,
+          "D": 3.95,
+          "A": 3.3
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.81,
+          "U": 1.89
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.75,
+          "H": 2.06,
+          "A": 1.73
+        }
+      },
+      {
+        "match_id": "50082980",
+        "league": "Saudi Pro League",
+        "home_team": "Al Nassr",
+        "away_team": "Al Hilal",
+        "kickoff_utc": "2027-01-02T00:30:00.000+08:00",
+        "had": {
+          "H": 3.2,
+          "D": 3.9,
+          "A": 1.77
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.01,
+          "U": 1.71
+        },
+        "ou25": null,
+        "ah": {
+          "line": 0.75,
+          "H": 1.69,
+          "A": 2.11
+        }
+      },
+      {
+        "match_id": "50083123",
+        "league": "EPL",
+        "home_team": "Leeds",
+        "away_team": "Everton",
+        "kickoff_utc": "2027-01-02T04:00:00.000+08:00",
+        "had": {
+          "H": 1.71,
+          "D": 3.3,
+          "A": 4.15
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.0,
+          "U": 1.72
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.0,
+          "U": 1.72
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 2.07,
+          "A": 1.72
+        }
+      },
+      {
+        "match_id": "50082820",
+        "league": "A-League Men",
+        "home_team": "Wellington Phoenix",
+        "away_team": "Newcastle Jets",
+        "kickoff_utc": "2027-01-02T12:00:00.000+08:00",
+        "had": {
+          "H": 1.78,
+          "D": 3.85,
+          "A": 3.2
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 1.98,
+          "U": 1.73
+        },
+        "ou25": null,
+        "ah": {
+          "line": -0.75,
+          "H": 2.11,
+          "A": 1.69
+        }
+      },
+      {
+        "match_id": "50083104",
+        "league": "English Championship",
+        "home_team": "Millwall",
+        "away_team": "Wolves",
+        "kickoff_utc": "2027-01-01T20:30:00.000+08:00",
+        "had": {
+          "H": 3.15,
+          "D": 3.15,
+          "A": 2.01
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.93,
+          "A": 1.83
+        }
+      },
+      {
+        "match_id": "50083165",
+        "league": "Qatar Amir Cup",
+        "home_team": "Muaither SC",
+        "away_team": "Mesaimeer",
+        "kickoff_utc": "2027-01-01T21:15:00.000+08:00",
+        "had": {
+          "H": 2.05,
+          "D": 3.4,
+          "A": 2.85
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.65,
+          "U": 2.1
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.65,
+          "U": 2.1
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.89,
+          "A": 1.87
+        }
+      },
+      {
+        "match_id": "50083109",
+        "league": "English Championship",
+        "home_team": "Wrexham",
+        "away_team": "Bolton",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 1.76,
+          "D": 3.35,
+          "A": 3.75
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.85,
+          "U": 1.85
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 2.12,
+          "A": 1.68
+        }
+      },
+      {
+        "match_id": "50083100",
+        "league": "English Championship",
+        "home_team": "Bristol City",
+        "away_team": "West Ham",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 4.55,
+          "D": 3.6,
+          "A": 1.57
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.75,
+          "U": 1.95
+        },
+        "ah": {
+          "line": 0.75,
+          "H": 1.92,
+          "A": 1.84
+        }
+      },
+      {
+        "match_id": "50083108",
+        "league": "English Championship",
+        "home_team": "Middlesbrough",
+        "away_team": "Preston",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 1.2,
+          "D": 5.4,
+          "A": 8.75
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.12,
+          "U": 1.64
+        },
+        "ou25": null,
+        "ah": {
+          "line": -1.75,
+          "H": 2.03,
+          "A": 1.75
+        }
+      },
+      {
+        "match_id": "50083111",
+        "league": "English Championship",
+        "home_team": "West Bromwich",
+        "away_team": "Stoke",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 2.01,
+          "D": 3.05,
+          "A": 3.25
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 2.1,
+          "U": 1.65
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 2.1,
+          "U": 1.65
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.83,
+          "A": 1.93
+        }
+      },
+      {
+        "match_id": "50083099",
+        "league": "English Championship",
+        "home_team": "Birmingham",
+        "away_team": "Portsmouth",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 1.59,
+          "D": 3.5,
+          "A": 4.6
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.89,
+          "U": 1.81
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.89,
+          "U": 1.81
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.88,
+          "A": 1.88
+        }
+      },
+      {
+        "match_id": "50083101",
+        "league": "English Championship",
+        "home_team": "Derby",
+        "away_team": "Blackburn",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 2.16,
+          "D": 3.05,
+          "A": 2.92
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.95,
+          "U": 1.75
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.95,
+          "U": 1.75
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083103",
+        "league": "English Championship",
+        "home_team": "Norwich",
+        "away_team": "Lincoln City",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 1.56,
+          "D": 3.65,
+          "A": 4.55
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.71,
+          "U": 2.01
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.71,
+          "U": 2.01
+        },
+        "ah": {
+          "line": -0.75,
+          "H": 1.85,
+          "A": 1.91
+        }
+      },
+      {
+        "match_id": "50083106",
+        "league": "English Championship",
+        "home_team": "Swansea",
+        "away_team": "Charlton",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 1.48,
+          "D": 3.8,
+          "A": 5.1
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.72,
+          "U": 2.0
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.72,
+          "U": 2.0
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083114",
+        "league": "English Championship",
+        "home_team": "Watford",
+        "away_team": "QPR",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 2.65,
+          "D": 3.1,
+          "A": 2.31
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.8,
+          "U": 1.9
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.8,
+          "U": 1.9
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083115",
+        "league": "English League 1",
+        "home_team": "AFC Wimbledon",
+        "away_team": "Peterborough",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 2.72,
+          "D": 3.55,
+          "A": 2.07
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.55,
+          "U": 2.29
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.55,
+          "U": 2.29
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083118",
+        "league": "English League 1",
+        "home_team": "Barnsley",
+        "away_team": "Notts County",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 2.65,
+          "D": 3.45,
+          "A": 2.15
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.61,
+          "U": 2.17
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.61,
+          "U": 2.17
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083126",
+        "league": "English League 1",
+        "home_team": "Blackpool",
+        "away_team": "Doncaster",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 2.6,
+          "D": 3.45,
+          "A": 2.18
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.61,
+          "U": 2.17
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.61,
+          "U": 2.17
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083121",
+        "league": "English League 1",
+        "home_team": "Bromley",
+        "away_team": "Stevenage",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 3.05,
+          "D": 3.1,
+          "A": 2.06
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.97,
+          "U": 1.74
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.97,
+          "U": 1.74
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083127",
+        "league": "English League 1",
+        "home_team": "Reading",
+        "away_team": "Milton Keynes Dons",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 1.83,
+          "D": 3.65,
+          "A": 3.2
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.56,
+          "U": 2.27
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083124",
+        "league": "English League 1",
+        "home_team": "Sheff Wednesday",
+        "away_team": "Huddersfield",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 3.2,
+          "D": 3.5,
+          "A": 1.87
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.61,
+          "U": 2.17
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.61,
+          "U": 2.17
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083119",
+        "league": "English League 1",
+        "home_team": "Wycombe",
+        "away_team": "Leicester",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 2.86,
+          "D": 3.7,
+          "A": 1.95
+        },
+        "hilo": {
+          "line": 3.5,
+          "O": 2.25,
+          "U": 1.57
+        },
+        "ou25": null,
+        "ah": null
+      },
+      {
+        "match_id": "50083105",
+        "league": "English Championship",
+        "home_team": "Burnley",
+        "away_team": "Sheff Utd",
+        "kickoff_utc": "2027-01-02T01:30:00.000+08:00",
+        "had": {
+          "H": 2.82,
+          "D": 3.05,
+          "A": 2.22
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.9,
+          "U": 1.8
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.9,
+          "U": 1.8
+        },
+        "ah": {
+          "line": 0.25,
+          "H": 1.76,
+          "A": 2.02
+        }
+      },
+      {
+        "match_id": "50082821",
+        "league": "A-League Women",
+        "home_team": "Sydney FC Women",
+        "away_team": "Brisbane Roar Women",
+        "kickoff_utc": "2027-01-02T13:50:00.000+08:00",
+        "had": {
+          "H": 1.87,
+          "D": 3.55,
+          "A": 3.05
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.59,
+          "U": 2.2
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 1.72,
+          "A": 2.0
+        }
+      },
+      {
+        "match_id": "50083129",
+        "league": "English League 1",
+        "home_team": "Leyton Orient",
+        "away_team": "Oxford Utd",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 2.8,
+          "D": 3.45,
+          "A": 2.06
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.58,
+          "U": 2.22
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.58,
+          "U": 2.22
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083128",
+        "league": "English League 1",
+        "home_team": "Wigan",
+        "away_team": "Bradford",
+        "kickoff_utc": "2027-01-01T23:00:00.000+08:00",
+        "had": {
+          "H": 3.15,
+          "D": 3.1,
+          "A": 2.02
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.95,
+          "U": 1.75
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.95,
+          "U": 1.75
+        },
+        "ah": null
+      },
+      {
+        "match_id": "50083200",
+        "league": "Qatar Amir Cup",
+        "home_team": "Al Kharaitiyat",
+        "away_team": "Al Waab",
+        "kickoff_utc": "2027-01-02T00:00:00.000+08:00",
+        "had": {
+          "H": 2.22,
+          "D": 3.15,
+          "A": 2.74
+        },
+        "hilo": {
+          "line": 2.5,
+          "O": 1.89,
+          "U": 1.81
+        },
+        "ou25": {
+          "line": 2.5,
+          "O": 1.89,
+          "U": 1.81
+        },
+        "ah": {
+          "line": -0.25,
+          "H": 2.02,
+          "A": 1.76
+        }
+      }
+    ]
   }
 ]
