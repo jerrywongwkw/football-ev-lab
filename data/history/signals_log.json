@@ -118,5 +118,21 @@
     "close_devig_odds": null,
     "clv_pct": null,
     "closed_at": null
+  },
+  {
+    "match_id": "50082780",
+    "league": "A-League Men",
+    "home_team": "Central Coast Mariners",
+    "away_team": "Melbourne City",
+    "kickoff_utc": "2026-12-31T16:00:00.000+08:00",
+    "market": "HILO",
+    "selection": "U",
+    "recommended_at": "2026-12-31T05:51:24.719591+00:00",
+    "hkjc_odds": 2.43,
+    "ev_pct": 7.24,
+    "kelly_stake_pct": 1.27,
+    "close_devig_odds": null,
+    "clv_pct": null,
+    "closed_at": null
   }
 ]
