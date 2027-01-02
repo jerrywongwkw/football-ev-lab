@@ -182,5 +182,21 @@
     "close_devig_odds": null,
     "clv_pct": null,
     "closed_at": null
+  },
+  {
+    "match_id": "50082811",
+    "league": "EPL",
+    "home_team": "Brighton",
+    "away_team": "Manchester Utd",
+    "kickoff_utc": "2027-01-02T20:30:00.000+08:00",
+    "market": "AH",
+    "selection": "A",
+    "recommended_at": "2027-01-02T12:00:18.761453+00:00",
+    "hkjc_odds": 1.96,
+    "ev_pct": 2.88,
+    "kelly_stake_pct": 0.75,
+    "close_devig_odds": null,
+    "clv_pct": null,
+    "closed_at": null
   }
 ]
