@@ -1,12 +1,12 @@
 {
-  "fetched_at": "2027-01-02T10:10:53.378926+00:00",
-  "last_slot": "2027-01-02_18",
-  "remaining_credits": 494,
-  "used_credits": 6,
+  "fetched_at": "2027-01-02T14:32:50.458522+00:00",
+  "last_slot": "2027-01-02_22",
+  "remaining_credits": 492,
+  "used_credits": 8,
   "by_league": {
     "soccer_epl": {
-      "fetched_at": "2027-01-02T10:10:53.378926+00:00",
-      "last_slot": "2027-01-02_18",
+      "fetched_at": "2027-01-02T14:32:50.458522+00:00",
+      "last_slot": "2027-01-02_22",
       "odds_by_match": {
         "50082810": {
           "source": "pinnacle",
@@ -14,8 +14,21 @@
             "line": -2.0,
             "home_point": -2.0,
             "away_point": 2.0,
-            "H": 2.03,
-            "A": 1.88
+            "H": 1.95,
+            "A": 1.95
+          },
+          "had": null,
+          "hilo": null,
+          "ou25": null
+        },
+        "50083148": {
+          "source": "pinnacle",
+          "ah": {
+            "line": -2.0,
+            "home_point": -2.0,
+            "away_point": 2.0,
+            "H": 2.1,
+            "A": 1.83
           },
           "had": null,
           "hilo": null,
@@ -27,8 +40,8 @@
             "line": -1.0,
             "home_point": -1.0,
             "away_point": 1.0,
-            "H": 1.93,
-            "A": 1.99
+            "H": 1.92,
+            "A": 2.01
           },
           "had": null,
           "hilo": null,
@@ -40,8 +53,21 @@
             "line": -0.5,
             "home_point": -0.5,
             "away_point": 0.5,
-            "H": 1.91,
-            "A": 2.01
+            "H": 2.0,
+            "A": 1.93
+          },
+          "had": null,
+          "hilo": null,
+          "ou25": null
+        },
+        "50082817": {
+          "source": "pinnacle",
+          "ah": {
+            "line": -0.5,
+            "home_point": -0.5,
+            "away_point": 0.5,
+            "H": 1.95,
+            "A": 1.97
           },
           "had": null,
           "hilo": null,
@@ -53,7 +79,7 @@
             "line": -0.25,
             "home_point": -0.25,
             "away_point": 0.25,
-            "H": 1.89,
+            "H": 1.88,
             "A": 2.04
           },
           "had": null,
@@ -66,47 +92,8 @@
             "line": -0.5,
             "home_point": -0.5,
             "away_point": 0.5,
-            "H": 1.81,
-            "A": 2.12
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50083148": {
-          "source": "pinnacle",
-          "ah": {
-            "line": -2.0,
-            "home_point": -2.0,
-            "away_point": 2.0,
-            "H": 1.88,
-            "A": 2.04
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50082817": {
-          "source": "pinnacle",
-          "ah": {
-            "line": -0.5,
-            "home_point": -0.5,
-            "away_point": 0.5,
-            "H": 2.1,
-            "A": 1.84
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50082811": {
-          "source": "pinnacle",
-          "ah": {
-            "line": -0.75,
-            "home_point": -0.75,
-            "away_point": 0.75,
-            "H": 2.06,
-            "A": 1.87
+            "H": 1.79,
+            "A": 2.14
           },
           "had": null,
           "hilo": null,
@@ -118,8 +105,8 @@
             "line": -0.75,
             "home_point": -0.75,
             "away_point": 0.75,
-            "H": 1.92,
-            "A": 1.99
+            "H": 1.91,
+            "A": 2.0
           },
           "had": null,
           "hilo": null,
@@ -133,22 +120,9 @@
       "odds_by_match": {}
     },
     "soccer_spain_la_liga": {
-      "fetched_at": "2027-01-02T10:10:53.378926+00:00",
-      "last_slot": "2027-01-02_18",
+      "fetched_at": "2027-01-02T14:32:50.458522+00:00",
+      "last_slot": "2027-01-02_22",
       "odds_by_match": {
-        "50082596": {
-          "source": "pinnacle",
-          "ah": {
-            "line": 0.75,
-            "home_point": 0.75,
-            "away_point": -0.75,
-            "H": 2.07,
-            "A": 1.87
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
         "50082597": {
           "source": "pinnacle",
           "ah": {
@@ -181,34 +155,8 @@
             "line": 0.0,
             "home_point": 0.0,
             "away_point": -0.0,
-            "H": 2.01,
-            "A": 1.92
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50082605": {
-          "source": "pinnacle",
-          "ah": {
-            "line": 0.0,
-            "home_point": 0.0,
-            "away_point": -0.0,
-            "H": 1.85,
-            "A": 2.06
-          },
-          "had": null,
-          "hilo": null,
-          "ou25": null
-        },
-        "50082601": {
-          "source": "pinnacle",
-          "ah": {
-            "line": -0.5,
-            "home_point": -0.5,
-            "away_point": 0.5,
-            "H": 1.92,
-            "A": 1.99
+            "H": 1.94,
+            "A": 1.98
           },
           "had": null,
           "hilo": null,
@@ -221,7 +169,7 @@
             "home_point": -0.75,
             "away_point": 0.75,
             "H": 1.85,
-            "A": 2.09
+            "A": 2.08
           },
           "had": null,
           "hilo": null,
@@ -240,6 +188,19 @@
           "hilo": null,
           "ou25": null
         },
+        "50082605": {
+          "source": "pinnacle",
+          "ah": {
+            "line": 0.0,
+            "home_point": 0.0,
+            "away_point": -0.0,
+            "H": 1.87,
+            "A": 2.05
+          },
+          "had": null,
+          "hilo": null,
+          "ou25": null
+        },
         "50082604": {
           "source": "pinnacle",
           "ah": {
@@ -252,45 +213,32 @@
           "had": null,
           "hilo": null,
           "ou25": null
+        },
+        "50082601": {
+          "source": "pinnacle",
+          "ah": {
+            "line": -0.5,
+            "home_point": -0.5,
+            "away_point": 0.5,
+            "H": 1.95,
+            "A": 1.95
+          },
+          "had": null,
+          "hilo": null,
+          "ou25": null
         }
       }
     }
   },
   "odds_by_match": {
-    "50082811": {
-      "source": "pinnacle",
-      "ah": {
-        "line": -0.75,
-        "home_point": -0.75,
-        "away_point": 0.75,
-        "H": 2.06,
-        "A": 1.87
-      },
-      "had": null,
-      "hilo": null,
-      "ou25": null
-    },
-    "50082596": {
-      "source": "pinnacle",
-      "ah": {
-        "line": 0.75,
-        "home_point": 0.75,
-        "away_point": -0.75,
-        "H": 2.07,
-        "A": 1.87
-      },
-      "had": null,
-      "hilo": null,
-      "ou25": null
-    },
     "50082810": {
       "source": "pinnacle",
       "ah": {
         "line": -2.0,
         "home_point": -2.0,
         "away_point": 2.0,
-        "H": 2.03,
-        "A": 1.88
+        "H": 1.95,
+        "A": 1.95
       },
       "had": null,
       "hilo": null,
@@ -302,8 +250,8 @@
         "line": -2.0,
         "home_point": -2.0,
         "away_point": 2.0,
-        "H": 1.88,
-        "A": 2.04
+        "H": 2.1,
+        "A": 1.83
       },
       "had": null,
       "hilo": null,
@@ -315,8 +263,8 @@
         "line": -1.0,
         "home_point": -1.0,
         "away_point": 1.0,
-        "H": 1.93,
-        "A": 1.99
+        "H": 1.92,
+        "A": 2.01
       },
       "had": null,
       "hilo": null,
@@ -328,8 +276,8 @@
         "line": -0.5,
         "home_point": -0.5,
         "away_point": 0.5,
-        "H": 1.91,
-        "A": 2.01
+        "H": 2.0,
+        "A": 1.93
       },
       "had": null,
       "hilo": null,
@@ -341,8 +289,8 @@
         "line": -0.5,
         "home_point": -0.5,
         "away_point": 0.5,
-        "H": 2.1,
-        "A": 1.84
+        "H": 1.95,
+        "A": 1.97
       },
       "had": null,
       "hilo": null,
@@ -354,7 +302,7 @@
         "line": -0.25,
         "home_point": -0.25,
         "away_point": 0.25,
-        "H": 1.89,
+        "H": 1.88,
         "A": 2.04
       },
       "had": null,
@@ -367,8 +315,8 @@
         "line": 0.0,
         "home_point": 0.0,
         "away_point": -0.0,
-        "H": 2.01,
-        "A": 1.92
+        "H": 1.94,
+        "A": 1.98
       },
       "had": null,
       "hilo": null,
@@ -381,7 +329,7 @@
         "home_point": -0.75,
         "away_point": 0.75,
         "H": 1.85,
-        "A": 2.09
+        "A": 2.08
       },
       "had": null,
       "hilo": null,
@@ -406,8 +354,8 @@
         "line": -0.5,
         "home_point": -0.5,
         "away_point": 0.5,
-        "H": 1.81,
-        "A": 2.12
+        "H": 1.79,
+        "A": 2.14
       },
       "had": null,
       "hilo": null,
@@ -432,8 +380,8 @@
         "line": -0.75,
         "home_point": -0.75,
         "away_point": 0.75,
-        "H": 1.92,
-        "A": 1.99
+        "H": 1.91,
+        "A": 2.0
       },
       "had": null,
       "hilo": null,
@@ -458,8 +406,8 @@
         "line": 0.0,
         "home_point": 0.0,
         "away_point": -0.0,
-        "H": 1.85,
-        "A": 2.06
+        "H": 1.87,
+        "A": 2.05
       },
       "had": null,
       "hilo": null,
@@ -471,8 +419,8 @@
         "line": -0.5,
         "home_point": -0.5,
         "away_point": 0.5,
-        "H": 1.92,
-        "A": 1.99
+        "H": 1.95,
+        "A": 1.95
       },
       "had": null,
       "hilo": null,
