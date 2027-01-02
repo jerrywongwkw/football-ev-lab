@@ -134,5 +134,53 @@
     "close_devig_odds": null,
     "clv_pct": null,
     "closed_at": null
+  },
+  {
+    "match_id": "50082821",
+    "league": "A-League Women",
+    "home_team": "Sydney FC Women",
+    "away_team": "Brisbane Roar Women",
+    "kickoff_utc": "2027-01-02T13:50:00.000+08:00",
+    "market": "HILO",
+    "selection": "U",
+    "recommended_at": "2027-01-02T05:40:03.363400+00:00",
+    "hkjc_odds": 2.33,
+    "ev_pct": 10.07,
+    "kelly_stake_pct": 1.89,
+    "close_devig_odds": 2.1168,
+    "clv_pct": 10.07,
+    "closed_at": "2027-01-02T05:40:03.363400+00:00"
+  },
+  {
+    "match_id": "50082821",
+    "league": "A-League Women",
+    "home_team": "Sydney FC Women",
+    "away_team": "Brisbane Roar Women",
+    "kickoff_utc": "2027-01-02T13:50:00.000+08:00",
+    "market": "HAD",
+    "selection": "H",
+    "recommended_at": "2027-01-02T05:40:03.363400+00:00",
+    "hkjc_odds": 1.89,
+    "ev_pct": 5.13,
+    "kelly_stake_pct": 1.44,
+    "close_devig_odds": 1.798,
+    "clv_pct": 5.12,
+    "closed_at": "2027-01-02T05:40:03.363400+00:00"
+  },
+  {
+    "match_id": "50082554",
+    "league": "Serie A",
+    "home_team": "Fiorentina",
+    "away_team": "Lazio",
+    "kickoff_utc": "2027-01-02T22:00:00.000+08:00",
+    "market": "HILO",
+    "selection": "U",
+    "recommended_at": "2027-01-02T05:40:03.363400+00:00",
+    "hkjc_odds": 2.33,
+    "ev_pct": 3.88,
+    "kelly_stake_pct": 0.73,
+    "close_devig_odds": null,
+    "clv_pct": null,
+    "closed_at": null
   }
 ]
